@@ -1,0 +1,496 @@
+{
+  "protocol_version": "1.0",
+  "sequence": 1,
+  "world_version": 1,
+  "run_id": "demo",
+  "branch_id": "main",
+  "simulation_minute": 420,
+  "message_type": "WORLD_SNAPSHOT",
+  "payload": {
+    "world_id": "eden",
+    "time": {
+      "absolute_minute": 420,
+      "day": 1,
+      "hour": 7,
+      "minute": 0,
+      "speed": 1.0,
+      "status": "ready"
+    },
+    "residents": {
+      "A01": {
+        "resident_id": "A01",
+        "name": "林远",
+        "physical": {
+          "location_id": "BEDROOM_A01",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A02": {
+        "resident_id": "A02",
+        "name": "陈浩",
+        "physical": {
+          "location_id": "BEDROOM_A02",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A03": {
+        "resident_id": "A03",
+        "name": "周言",
+        "physical": {
+          "location_id": "BEDROOM_A03",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A04": {
+        "resident_id": "A04",
+        "name": "顾辰",
+        "physical": {
+          "location_id": "BEDROOM_A04",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A05": {
+        "resident_id": "A05",
+        "name": "沈川",
+        "physical": {
+          "location_id": "BEDROOM_A05",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A06": {
+        "resident_id": "A06",
+        "name": "许安",
+        "physical": {
+          "location_id": "BEDROOM_A06",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A07": {
+        "resident_id": "A07",
+        "name": "林晚",
+        "physical": {
+          "location_id": "BEDROOM_A07",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A08": {
+        "resident_id": "A08",
+        "name": "苏晴",
+        "physical": {
+          "location_id": "BEDROOM_A08",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A09": {
+        "resident_id": "A09",
+        "name": "江宁",
+        "physical": {
+          "location_id": "BEDROOM_A09",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A10": {
+        "resident_id": "A10",
+        "name": "叶澜",
+        "physical": {
+          "location_id": "BEDROOM_A10",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A11": {
+        "resident_id": "A11",
+        "name": "唐悦",
+        "physical": {
+          "location_id": "BEDROOM_A11",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      },
+      "A12": {
+        "resident_id": "A12",
+        "name": "白露",
+        "physical": {
+          "location_id": "BEDROOM_A12",
+          "destination_id": null,
+          "movement_state": "idle",
+          "current_activity": "idle",
+          "energy": 1.0,
+          "hunger": 0.0
+        }
+      }
+    },
+    "rooms": {
+      "BEDROOM_A01": {
+        "room_id": "BEDROOM_A01",
+        "room_type": "bedroom",
+        "display_name": "林远的卧室",
+        "capacity": 2,
+        "owner_id": "A01",
+        "privacy_level": "private",
+        "occupants": [
+          "A01"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A02": {
+        "room_id": "BEDROOM_A02",
+        "room_type": "bedroom",
+        "display_name": "陈浩的卧室",
+        "capacity": 2,
+        "owner_id": "A02",
+        "privacy_level": "private",
+        "occupants": [
+          "A02"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A03": {
+        "room_id": "BEDROOM_A03",
+        "room_type": "bedroom",
+        "display_name": "周言的卧室",
+        "capacity": 2,
+        "owner_id": "A03",
+        "privacy_level": "private",
+        "occupants": [
+          "A03"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A04": {
+        "room_id": "BEDROOM_A04",
+        "room_type": "bedroom",
+        "display_name": "顾辰的卧室",
+        "capacity": 2,
+        "owner_id": "A04",
+        "privacy_level": "private",
+        "occupants": [
+          "A04"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A05": {
+        "room_id": "BEDROOM_A05",
+        "room_type": "bedroom",
+        "display_name": "沈川的卧室",
+        "capacity": 2,
+        "owner_id": "A05",
+        "privacy_level": "private",
+        "occupants": [
+          "A05"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A06": {
+        "room_id": "BEDROOM_A06",
+        "room_type": "bedroom",
+        "display_name": "许安的卧室",
+        "capacity": 2,
+        "owner_id": "A06",
+        "privacy_level": "private",
+        "occupants": [
+          "A06"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A07": {
+        "room_id": "BEDROOM_A07",
+        "room_type": "bedroom",
+        "display_name": "林晚的卧室",
+        "capacity": 2,
+        "owner_id": "A07",
+        "privacy_level": "private",
+        "occupants": [
+          "A07"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A08": {
+        "room_id": "BEDROOM_A08",
+        "room_type": "bedroom",
+        "display_name": "苏晴的卧室",
+        "capacity": 2,
+        "owner_id": "A08",
+        "privacy_level": "private",
+        "occupants": [
+          "A08"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A09": {
+        "room_id": "BEDROOM_A09",
+        "room_type": "bedroom",
+        "display_name": "江宁的卧室",
+        "capacity": 2,
+        "owner_id": "A09",
+        "privacy_level": "private",
+        "occupants": [
+          "A09"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A10": {
+        "room_id": "BEDROOM_A10",
+        "room_type": "bedroom",
+        "display_name": "叶澜的卧室",
+        "capacity": 2,
+        "owner_id": "A10",
+        "privacy_level": "private",
+        "occupants": [
+          "A10"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A11": {
+        "room_id": "BEDROOM_A11",
+        "room_type": "bedroom",
+        "display_name": "唐悦的卧室",
+        "capacity": 2,
+        "owner_id": "A11",
+        "privacy_level": "private",
+        "occupants": [
+          "A11"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "BEDROOM_A12": {
+        "room_id": "BEDROOM_A12",
+        "room_type": "bedroom",
+        "display_name": "白露的卧室",
+        "capacity": 2,
+        "owner_id": "A12",
+        "privacy_level": "private",
+        "occupants": [
+          "A12"
+        ],
+        "connected_rooms": [
+          "LIVING_ROOM"
+        ],
+        "resources": []
+      },
+      "LIVING_ROOM": {
+        "room_id": "LIVING_ROOM",
+        "room_type": "public",
+        "display_name": "客厅",
+        "capacity": 12,
+        "owner_id": null,
+        "privacy_level": "public",
+        "occupants": [],
+        "connected_rooms": [
+          "BEDROOM_A01",
+          "BEDROOM_A02",
+          "BEDROOM_A03",
+          "BEDROOM_A04",
+          "BEDROOM_A05",
+          "BEDROOM_A06",
+          "BEDROOM_A07",
+          "BEDROOM_A08",
+          "BEDROOM_A09",
+          "BEDROOM_A10",
+          "BEDROOM_A11",
+          "BEDROOM_A12",
+          "KITCHEN_DINING",
+          "STUDY",
+          "GARDEN",
+          "BALCONY"
+        ],
+        "resources": [
+          "TV"
+        ]
+      },
+      "KITCHEN_DINING": {
+        "room_id": "KITCHEN_DINING",
+        "room_type": "public",
+        "display_name": "厨房餐厅",
+        "capacity": 12,
+        "owner_id": null,
+        "privacy_level": "public",
+        "occupants": [],
+        "connected_rooms": [
+          "LIVING_ROOM",
+          "STUDY",
+          "GARDEN",
+          "BALCONY"
+        ],
+        "resources": [
+          "COOK",
+          "DINING"
+        ]
+      },
+      "STUDY": {
+        "room_id": "STUDY",
+        "room_type": "public",
+        "display_name": "书房",
+        "capacity": 4,
+        "owner_id": null,
+        "privacy_level": "public",
+        "occupants": [],
+        "connected_rooms": [
+          "LIVING_ROOM",
+          "KITCHEN_DINING",
+          "GARDEN",
+          "BALCONY"
+        ],
+        "resources": [
+          "DESK"
+        ]
+      },
+      "GARDEN": {
+        "room_id": "GARDEN",
+        "room_type": "public",
+        "display_name": "庭院",
+        "capacity": 12,
+        "owner_id": null,
+        "privacy_level": "public",
+        "occupants": [],
+        "connected_rooms": [
+          "LIVING_ROOM",
+          "KITCHEN_DINING",
+          "STUDY",
+          "BALCONY"
+        ],
+        "resources": []
+      },
+      "BALCONY": {
+        "room_id": "BALCONY",
+        "room_type": "public",
+        "display_name": "阳台",
+        "capacity": 2,
+        "owner_id": null,
+        "privacy_level": "public",
+        "occupants": [],
+        "connected_rooms": [
+          "LIVING_ROOM",
+          "KITCHEN_DINING",
+          "STUDY",
+          "GARDEN"
+        ],
+        "resources": [
+          "SEAT"
+        ]
+      }
+    },
+    "resources": {
+      "COOK": {
+        "resource_id": "COOK",
+        "resource_type": "厨房操作位",
+        "room_id": "KITCHEN_DINING",
+        "capacity": 3,
+        "holders": [],
+        "acquired_at": {},
+        "release_at": {}
+      },
+      "DINING": {
+        "resource_id": "DINING",
+        "resource_type": "餐桌座位",
+        "room_id": "KITCHEN_DINING",
+        "capacity": 8,
+        "holders": [],
+        "acquired_at": {},
+        "release_at": {}
+      },
+      "TV": {
+        "resource_id": "TV",
+        "resource_type": "电视",
+        "room_id": "LIVING_ROOM",
+        "capacity": 1,
+        "holders": [],
+        "acquired_at": {},
+        "release_at": {}
+      },
+      "DESK": {
+        "resource_id": "DESK",
+        "resource_type": "工作位",
+        "room_id": "STUDY",
+        "capacity": 4,
+        "holders": [],
+        "acquired_at": {},
+        "release_at": {}
+      },
+      "SEAT": {
+        "resource_id": "SEAT",
+        "resource_type": "阳台座位",
+        "room_id": "BALCONY",
+        "capacity": 2,
+        "holders": [],
+        "acquired_at": {},
+        "release_at": {}
+      }
+    }
+  }
+}

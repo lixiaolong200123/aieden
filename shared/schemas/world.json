@@ -1,0 +1,756 @@
+{
+  "$defs": {
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "Failure": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "simulation_minute": {
+          "title": "Simulation Minute",
+          "type": "integer"
+        },
+        "message_type": {
+          "const": "ERROR",
+          "default": "ERROR",
+          "title": "Message Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Error"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "sequence",
+        "world_version",
+        "run_id",
+        "branch_id",
+        "simulation_minute",
+        "message_type",
+        "payload"
+      ],
+      "title": "Failure",
+      "type": "object"
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        }
+      ]
+    },
+    "Person": {
+      "additionalProperties": false,
+      "properties": {
+        "resident_id": {
+          "minLength": 1,
+          "title": "Resident Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "physical": {
+          "$ref": "#/$defs/PhysicalState"
+        }
+      },
+      "required": [
+        "resident_id",
+        "name",
+        "physical"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "PhysicalState": {
+      "additionalProperties": false,
+      "properties": {
+        "location_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Location Id"
+        },
+        "destination_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Id"
+        },
+        "movement_state": {
+          "default": "idle",
+          "enum": [
+            "idle",
+            "moving"
+          ],
+          "title": "Movement State",
+          "type": "string"
+        },
+        "current_activity": {
+          "default": "idle",
+          "minLength": 1,
+          "title": "Current Activity",
+          "type": "string"
+        },
+        "energy": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Energy",
+          "type": "number"
+        },
+        "hunger": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Hunger",
+          "type": "number"
+        }
+      },
+      "required": [
+        "location_id",
+        "destination_id",
+        "movement_state",
+        "current_activity",
+        "energy",
+        "hunger"
+      ],
+      "title": "PhysicalState",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "scheduled_minute": {
+          "minimum": 0,
+          "title": "Scheduled Minute",
+          "type": "integer"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "sequence_number": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence Number",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "payload": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Payload",
+          "type": "object"
+        },
+        "category": {
+          "enum": [
+            "business",
+            "control"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "scheduled_minute",
+        "priority",
+        "sequence_number",
+        "actor_id",
+        "target_id",
+        "location_id",
+        "payload",
+        "category",
+        "world_version"
+      ],
+      "title": "Record",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "minLength": 1,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "resource_type": {
+          "minLength": 1,
+          "title": "Resource Type",
+          "type": "string"
+        },
+        "room_id": {
+          "minLength": 1,
+          "title": "Room Id",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "holders": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Holders",
+          "type": "array"
+        },
+        "acquired_at": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Acquired At",
+          "type": "object"
+        },
+        "release_at": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Release At",
+          "type": "object"
+        }
+      },
+      "required": [
+        "resource_id",
+        "resource_type",
+        "room_id",
+        "capacity",
+        "holders",
+        "acquired_at",
+        "release_at"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": false,
+      "properties": {
+        "room_id": {
+          "minLength": 1,
+          "title": "Room Id",
+          "type": "string"
+        },
+        "room_type": {
+          "enum": [
+            "bedroom",
+            "public"
+          ],
+          "title": "Room Type",
+          "type": "string"
+        },
+        "display_name": {
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Id"
+        },
+        "privacy_level": {
+          "enum": [
+            "private",
+            "public"
+          ],
+          "title": "Privacy Level",
+          "type": "string"
+        },
+        "occupants": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Occupants",
+          "type": "array"
+        },
+        "connected_rooms": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Connected Rooms",
+          "type": "array"
+        },
+        "resources": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Resources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "room_id",
+        "room_type",
+        "display_name",
+        "capacity",
+        "owner_id",
+        "privacy_level",
+        "occupants",
+        "connected_rooms",
+        "resources"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "simulation_minute": {
+          "title": "Simulation Minute",
+          "type": "integer"
+        },
+        "message_type": {
+          "const": "WORLD_SNAPSHOT",
+          "default": "WORLD_SNAPSHOT",
+          "title": "Message Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/View"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "sequence",
+        "world_version",
+        "run_id",
+        "branch_id",
+        "simulation_minute",
+        "message_type",
+        "payload"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "Sync": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "simulation_minute": {
+          "title": "Simulation Minute",
+          "type": "integer"
+        },
+        "message_type": {
+          "enum": [
+            "SIMULATION_STATUS",
+            "TIME_SYNC",
+            "HEARTBEAT"
+          ],
+          "title": "Message Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "sequence",
+        "world_version",
+        "run_id",
+        "branch_id",
+        "simulation_minute",
+        "message_type",
+        "payload"
+      ],
+      "title": "Sync",
+      "type": "object"
+    },
+    "Time": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_minute": {
+          "title": "Absolute Minute",
+          "type": "integer"
+        },
+        "day": {
+          "title": "Day",
+          "type": "integer"
+        },
+        "hour": {
+          "title": "Hour",
+          "type": "integer"
+        },
+        "minute": {
+          "title": "Minute",
+          "type": "integer"
+        },
+        "speed": {
+          "title": "Speed",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "running",
+            "paused",
+            "finished"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "absolute_minute",
+        "day",
+        "hour",
+        "minute",
+        "speed",
+        "status"
+      ],
+      "title": "Time",
+      "type": "object"
+    },
+    "Update": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "simulation_minute": {
+          "title": "Simulation Minute",
+          "type": "integer"
+        },
+        "message_type": {
+          "const": "WORLD_EVENT",
+          "default": "WORLD_EVENT",
+          "title": "Message Type",
+          "type": "string"
+        },
+        "event_type": {
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Record"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "sequence",
+        "world_version",
+        "run_id",
+        "branch_id",
+        "simulation_minute",
+        "message_type",
+        "event_type",
+        "payload"
+      ],
+      "title": "Update",
+      "type": "object"
+    },
+    "View": {
+      "additionalProperties": false,
+      "properties": {
+        "world_id": {
+          "minLength": 1,
+          "title": "World Id",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        },
+        "residents": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Person"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Residents",
+          "type": "object"
+        },
+        "rooms": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Room"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Rooms",
+          "type": "object"
+        },
+        "resources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Resource"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Resources",
+          "type": "object"
+        }
+      },
+      "required": [
+        "world_id",
+        "time",
+        "residents",
+        "rooms",
+        "resources"
+      ],
+      "title": "View",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "ERROR": "#/$defs/Failure",
+      "HEARTBEAT": "#/$defs/Sync",
+      "SIMULATION_STATUS": "#/$defs/Sync",
+      "TIME_SYNC": "#/$defs/Sync",
+      "WORLD_EVENT": "#/$defs/Update",
+      "WORLD_SNAPSHOT": "#/$defs/Snapshot"
+    },
+    "propertyName": "message_type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Snapshot"
+    },
+    {
+      "$ref": "#/$defs/Update"
+    },
+    {
+      "$ref": "#/$defs/Sync"
+    },
+    {
+      "$ref": "#/$defs/Failure"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+import argparse
+import os
+import time
+from pathlib import Path
+
+import yaml
+
+from .config import Config, load
+from .engine import Engine
+from .persistence import Store
+from .scenario import exercise
+from .world import check, create
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--config", type=Path, default=os.getenv("EDEN_CONFIG", "configs")
+    )
+    subs = parser.add_subparsers(dest="action", required=True)
+    for name in ("init", "serve", "validate"):
+        subs.add_parser(name)
+    sim = subs.add_parser("simulate")
+    sim.add_argument("--days", type=int)
+    sim.add_argument("--seed", type=int)
+    subs.add_parser("snapshot").add_argument("operation", choices=["list"])
+    subs.add_parser("restore").add_argument("--snapshot-id", default="latest")
+    args = parser.parse_args()
+    try:
+        c = load(args.config)
+        match args.action:
+            case "validate":
+                check(create(c))
+                print("配置有效", c.digest())
+                return
+            case "serve":
+                import uvicorn
+
+                from .api import app_for
+
+                uvicorn.run(app_for(c), host=c.server.host, port=c.server.port)
+                return
+            case "snapshot":
+                for row in Store(c.database.path).snapshots():
+                    print(row)
+                return
+            case "simulate":
+                if args.days is not None:
+                    c.simulation.duration_days = args.days
+                if args.seed is not None:
+                    c.simulation.seed = args.seed
+                c = Config.model_validate(c.model_dump())
+        start = time.perf_counter()
+        engine = Engine(c)
+        if args.action == "restore":
+            engine.execute("restore", snapshot_id=args.snapshot_id)
+        else:
+            engine.execute("create")
+            if args.action == "simulate":
+                engine.execute("start")
+                exercise(engine, c.simulation.duration_days)
+            if (
+                engine.state.current_time
+                != engine.state.next_save - c.simulation.auto_save_interval_minutes
+                or args.action == "init"
+            ):
+                engine.execute("snapshot")
+        s = engine.state
+        print(
+            s.run_id,
+            s.simulation_status,
+            s.current_time,
+            len(s.residents),
+            len(s.rooms),
+            f"{time.perf_counter() - start:.3f}s",
+        )
+        print(
+            engine.store.query(
+                "SELECT kind,count(*) AS n FROM events WHERE run_id=? GROUP BY kind",
+                (s.run_id,),
+            )
+        )
+        print("快照", len(engine.store.snapshots(s.run_id)))
+    except (ValueError, KeyError, OSError, yaml.YAMLError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

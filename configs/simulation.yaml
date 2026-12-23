@@ -1,0 +1,24 @@
+config_version: "1.0"
+simulation:
+  name: Project Eden
+  population: 12
+  seed: 1
+  start_day: 1
+  start_hour: 7
+  start_minute: 0
+  duration_days: 30
+  tick_minutes: 1
+  speed: 1
+  auto_save_interval_minutes: 60
+  max_events_per_minute: 1000
+server:
+  host: 127.0.0.1
+  port: 8000
+  debug: false
+  queue_limit: 128
+  heartbeat_seconds: 10
+database:
+  path: data/eden.sqlite3
+llm:
+  enabled: false
+  provider: mock

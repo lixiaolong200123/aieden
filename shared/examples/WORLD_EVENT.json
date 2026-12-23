@@ -1,0 +1,27 @@
+{
+  "protocol_version": "1.0",
+  "sequence": 2,
+  "world_version": 2,
+  "run_id": "demo",
+  "branch_id": "main",
+  "simulation_minute": 420,
+  "message_type": "WORLD_EVENT",
+  "event_type": "RESIDENT_MOVE_STARTED",
+  "payload": {
+    "event_id": "e2",
+    "event_type": "RESIDENT_MOVE_STARTED",
+    "scheduled_minute": 420,
+    "priority": 0,
+    "sequence_number": 2,
+    "actor_id": "A01",
+    "target_id": "LIVING_ROOM",
+    "location_id": "BEDROOM_A01",
+    "payload": {
+      "from_room": "BEDROOM_A01",
+      "to_room": "LIVING_ROOM",
+      "duration_minutes": 1
+    },
+    "category": "business",
+    "world_version": 2
+  }
+}

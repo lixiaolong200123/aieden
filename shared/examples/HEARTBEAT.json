@@ -1,0 +1,17 @@
+{
+  "protocol_version": "1.0",
+  "sequence": 2,
+  "world_version": 2,
+  "run_id": "demo",
+  "branch_id": "main",
+  "simulation_minute": 420,
+  "message_type": "HEARTBEAT",
+  "payload": {
+    "absolute_minute": 420,
+    "day": 1,
+    "hour": 7,
+    "minute": 0,
+    "speed": 1.0,
+    "status": "ready"
+  }
+}

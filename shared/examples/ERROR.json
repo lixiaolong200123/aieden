@@ -1,0 +1,13 @@
+{
+  "protocol_version": "1.0",
+  "sequence": 2,
+  "world_version": 2,
+  "run_id": "demo",
+  "branch_id": "main",
+  "simulation_minute": 420,
+  "message_type": "ERROR",
+  "payload": {
+    "code": "READ_ONLY",
+    "detail": "请重连获取快照"
+  }
+}

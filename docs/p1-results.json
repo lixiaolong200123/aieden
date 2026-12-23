@@ -1,0 +1,167 @@
+{
+  "0": {
+    "run": "0c09017bf25047fc876c3a94d2ce21ee",
+    "seconds": 0.1037,
+    "minute": 420,
+    "events": 2,
+    "world_snapshots": 1,
+    "residents": 12,
+    "rooms": 17,
+    "resources": 5,
+    "stats": {
+      "SNAPSHOT_CREATED": 1,
+      "WORLD_CREATED": 1
+    }
+  },
+  "7": {
+    "run": "163289149ca540089757380449122ef0",
+    "seconds": 0.3784,
+    "minute": 10500,
+    "events": 710,
+    "world_snapshots": 168,
+    "residents": 12,
+    "rooms": 17,
+    "resources": 5,
+    "stats": {
+      "DAY_CHANGED": 7,
+      "RESIDENT_MOVE_COMPLETED": 168,
+      "RESIDENT_MOVE_STARTED": 168,
+      "RESOURCE_ACQUIRED": 7,
+      "RESOURCE_CONFLICT": 77,
+      "RESOURCE_RELEASED": 7,
+      "RESOURCE_REQUESTED": 84,
+      "SNAPSHOT_CREATED": 168,
+      "TIME_ADVANCED": 21,
+      "WORLD_CREATED": 1,
+      "WORLD_FINISHED": 1,
+      "WORLD_STARTED": 1
+    }
+  },
+  "30": {
+    "run": "887d13906759453b931d3d4754645659",
+    "seconds": 1.3983,
+    "minute": 43620,
+    "events": 3033,
+    "world_snapshots": 720,
+    "residents": 12,
+    "rooms": 17,
+    "resources": 5,
+    "stats": {
+      "DAY_CHANGED": 30,
+      "RESIDENT_MOVE_COMPLETED": 720,
+      "RESIDENT_MOVE_STARTED": 720,
+      "RESOURCE_ACQUIRED": 30,
+      "RESOURCE_CONFLICT": 330,
+      "RESOURCE_RELEASED": 30,
+      "RESOURCE_REQUESTED": 360,
+      "SNAPSHOT_CREATED": 720,
+      "TIME_ADVANCED": 90,
+      "WORLD_CREATED": 1,
+      "WORLD_FINISHED": 1,
+      "WORLD_STARTED": 1
+    }
+  },
+  "100": {
+    "run": "88d59caa9e644f60a8352fc03c526c47",
+    "seconds": 4.5407,
+    "minute": 144420,
+    "events": 10103,
+    "world_snapshots": 2400,
+    "residents": 12,
+    "rooms": 17,
+    "resources": 5,
+    "stats": {
+      "DAY_CHANGED": 100,
+      "RESIDENT_MOVE_COMPLETED": 2400,
+      "RESIDENT_MOVE_STARTED": 2400,
+      "RESOURCE_ACQUIRED": 100,
+      "RESOURCE_CONFLICT": 1100,
+      "RESOURCE_RELEASED": 100,
+      "RESOURCE_REQUESTED": 1200,
+      "SNAPSHOT_CREATED": 2400,
+      "TIME_ADVANCED": 300,
+      "WORLD_CREATED": 1,
+      "WORLD_FINISHED": 1,
+      "WORLD_STARTED": 1
+    }
+  },
+  "split": {
+    "business": 518,
+    "seconds": 0.4724,
+    "parent": "578792507aeb498ca6a5b8f6d77f83a6",
+    "child": "c4f1f08893724c0b994389c34a6018ee"
+  },
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "network": {
+    "http": [
+      [
+        "health",
+        200
+      ],
+      [
+        "world/create",
+        201
+      ],
+      [
+        "world/state",
+        200
+      ],
+      [
+        "simulation/advance",
+        422
+      ],
+      [
+        "debug/move",
+        200
+      ],
+      [
+        "simulation/step",
+        200
+      ],
+      [
+        "simulation/speed",
+        200
+      ],
+      [
+        "simulation/start",
+        200
+      ],
+      [
+        "simulation/start",
+        409
+      ],
+      [
+        "simulation/pause",
+        200
+      ],
+      [
+        "debug/resource/acquire",
+        200
+      ],
+      [
+        "debug/resource/release",
+        200
+      ],
+      [
+        "snapshots",
+        201
+      ],
+      [
+        "snapshots/f049ed4dc51c43738a66c21de6ffc6c3/restore",
+        200
+      ]
+    ],
+    "ws_pair": [
+      "WORLD_SNAPSHOT",
+      "RESIDENT_MOVE_STARTED",
+      "SIMULATION_STATUS",
+      "RESIDENT_MOVE_COMPLETED",
+      "TIME_ADVANCED",
+      "TIME_SYNC"
+    ]
+  }
+}

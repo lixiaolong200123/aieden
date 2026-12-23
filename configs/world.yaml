@@ -1,0 +1,24 @@
+rooms:
+  - {room_id: BEDROOM_A01, room_type: bedroom, display_name: 林远的卧室, owner_id: A01, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A02, room_type: bedroom, display_name: 陈浩的卧室, owner_id: A02, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A03, room_type: bedroom, display_name: 周言的卧室, owner_id: A03, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A04, room_type: bedroom, display_name: 顾辰的卧室, owner_id: A04, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A05, room_type: bedroom, display_name: 沈川的卧室, owner_id: A05, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A06, room_type: bedroom, display_name: 许安的卧室, owner_id: A06, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A07, room_type: bedroom, display_name: 林晚的卧室, owner_id: A07, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A08, room_type: bedroom, display_name: 苏晴的卧室, owner_id: A08, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A09, room_type: bedroom, display_name: 江宁的卧室, owner_id: A09, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A10, room_type: bedroom, display_name: 叶澜的卧室, owner_id: A10, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A11, room_type: bedroom, display_name: 唐悦的卧室, owner_id: A11, capacity: 2, privacy_level: private}
+  - {room_id: BEDROOM_A12, room_type: bedroom, display_name: 白露的卧室, owner_id: A12, capacity: 2, privacy_level: private}
+  - {room_id: LIVING_ROOM, room_type: public, display_name: 客厅, capacity: 12, privacy_level: public}
+  - {room_id: KITCHEN_DINING, room_type: public, display_name: 厨房餐厅, capacity: 12, privacy_level: public}
+  - {room_id: STUDY, room_type: public, display_name: 书房, capacity: 4, privacy_level: public}
+  - {room_id: GARDEN, room_type: public, display_name: 庭院, capacity: 12, privacy_level: public}
+  - {room_id: BALCONY, room_type: public, display_name: 阳台, capacity: 2, privacy_level: public}
+resources:
+  - {resource_id: COOK, resource_type: 厨房操作位, room_id: KITCHEN_DINING, capacity: 3}
+  - {resource_id: DINING, resource_type: 餐桌座位, room_id: KITCHEN_DINING, capacity: 8}
+  - {resource_id: TV, resource_type: 电视, room_id: LIVING_ROOM, capacity: 1}
+  - {resource_id: DESK, resource_type: 工作位, room_id: STUDY, capacity: 4}
+  - {resource_id: SEAT, resource_type: 阳台座位, room_id: BALCONY, capacity: 2}
