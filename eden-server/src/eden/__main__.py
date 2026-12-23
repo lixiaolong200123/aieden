@@ -1,12 +1,15 @@
 import argparse
+import json
 import os
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
 from .config import Config, load
 from .engine import Engine
+from .metrics import summarize
 from .persistence import Store
 from .scenario import exercise
 from .world import check, create
@@ -18,13 +21,21 @@ def main() -> None:
         "--config", type=Path, default=os.getenv("EDEN_CONFIG", "configs")
     )
     subs = parser.add_subparsers(dest="action", required=True)
-    for name in ("init", "serve", "validate"):
+    subs.add_parser("init").add_argument("--life", action="store_true")
+    for name in ("serve", "validate"):
         subs.add_parser(name)
+    life = subs.add_parser("life")
+    life.add_argument("--days", type=int, default=7)
+    life.add_argument("--seed", type=int)
+    life.add_argument("--db", type=Path)
+    life.add_argument("--trace", type=Path)
     sim = subs.add_parser("simulate")
     sim.add_argument("--days", type=int)
     sim.add_argument("--seed", type=int)
     subs.add_parser("snapshot").add_argument("operation", choices=["list"])
-    subs.add_parser("restore").add_argument("--snapshot-id", default="latest")
+    restore = subs.add_parser("restore")
+    restore.add_argument("--source-run")
+    restore.add_argument("--snapshot-id", default="latest")
     args = parser.parse_args()
     try:
         c = load(args.config)
@@ -44,18 +55,38 @@ def main() -> None:
                 for row in Store(c.database.path).snapshots():
                     print(row)
                 return
-            case "simulate":
+            case "simulate" | "life":
                 if args.days is not None:
                     c.simulation.duration_days = args.days
                 if args.seed is not None:
                     c.simulation.seed = args.seed
                 c = Config.model_validate(c.model_dump())
         start = time.perf_counter()
+        if args.action == "life":
+            with TemporaryDirectory() as tmp:
+                c.database.path = str(args.db or Path(tmp) / "life.db")
+                engine = Engine(c)
+                engine.execute("create")
+                engine.execute("start")
+                engine.execute("life")
+                engine.execute("advance", target=engine.limit)
+                elapsed = time.perf_counter() - start
+                report = summarize(engine, c.simulation.start, args.days, args.trace)
+                print(
+                    json.dumps(
+                        dict(report, seconds=round(elapsed, 4)), ensure_ascii=False
+                    )
+                )
+                return
         engine = Engine(c)
         if args.action == "restore":
-            engine.execute("restore", snapshot_id=args.snapshot_id)
+            engine.execute(
+                "restore", snapshot_id=args.snapshot_id, source_run=args.source_run
+            )
         else:
             engine.execute("create")
+            if args.action == "init" and args.life:
+                engine.execute("life")
             if args.action == "simulate":
                 engine.execute("start")
                 exercise(engine, c.simulation.duration_days)

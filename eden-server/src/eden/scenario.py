@@ -25,3 +25,32 @@ def exercise(engine: Engine, days: int) -> None:
             engine.execute("move", actors=[a], room=homes[a])
         engine.execute("advance", minutes=1434)
         check(engine.state)
+
+
+class ReadingPlanner:
+    """Controlled P2 interruption fixture. Use with initial hunger 0.684."""
+
+    def plan_day(self, m):
+        from .models import DayPlan, Item
+
+        return DayPlan(
+            version=m.version,
+            items=[
+                Item(
+                    goal="read",
+                    room=m.home,
+                    earliest=m.minute,
+                    latest=m.minute + 180,
+                    duration=60,
+                ),
+                Item(
+                    goal="sleep",
+                    room=m.home,
+                    earliest=m.minute + 900,
+                    latest=m.minute + 1500,
+                    duration=480,
+                    main=True,
+                    adjustable=False,
+                ),
+            ],
+        )

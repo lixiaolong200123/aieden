@@ -19,6 +19,10 @@ CREATE INDEX IF NOT EXISTS saves ON world_snapshots(run_id,minute);
 CREATE TABLE IF NOT EXISTS events(
  run_id TEXT REFERENCES runs,sequence INTEGER,minute INTEGER,kind TEXT,category TEXT,body TEXT,
  PRIMARY KEY(run_id,sequence));
+CREATE TABLE IF NOT EXISTS private_log(
+ run_id TEXT REFERENCES runs,ordinal INTEGER,owner_id TEXT,minute INTEGER,kind TEXT,
+ source_sequence INTEGER,body TEXT,PRIMARY KEY(run_id,ordinal));
+CREATE INDEX IF NOT EXISTS personal ON private_log(run_id,owner_id,kind,ordinal);
 CREATE INDEX IF NOT EXISTS timeline ON events(run_id,minute);
 """
 TABLES = ("residents", "rooms", "resources")
@@ -49,6 +53,7 @@ class Store:
         saves: list[tuple],
         previous: tuple | None,
         parent: str | None,
+        audit=(),
     ) -> None:
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -81,6 +86,7 @@ class Store:
                         for k, v in getattr(s, table).items()
                     ],
                 )
+            db.executemany("INSERT INTO private_log VALUES(?,?,?,?,?,?,?)", audit)
             db.executemany(
                 "INSERT INTO events VALUES(?,?,?,?,?,?)",
                 [
@@ -128,7 +134,7 @@ class Store:
             for key in RandomManager.streams:
                 RandomManager.draw(s.random_states, key, [])
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
-            raise Conflict("存档格式、版本或随机流无效") from exc
+            raise Conflict("需要 v2 存档，格式、版本或随机流无效") from exc
         cfg = c.simulation
         if (
             not cfg.start <= s.current_time <= cfg.end

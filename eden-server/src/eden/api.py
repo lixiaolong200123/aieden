@@ -16,6 +16,7 @@ from .core import Conflict
 from .engine import Engine
 from .models import Model, Record, Resource, Room
 from .protocol import (
+    ActivityRecord,
     Error,
     Failure,
     Person,
@@ -23,6 +24,7 @@ from .protocol import (
     Time,
     clock,
     header,
+    public_record,
     snapshot,
     sync,
     update,
@@ -67,6 +69,7 @@ class Controller:
         self.clients: set[asyncio.Queue] = set()
         self.changed = asyncio.Event()
         self.reset()
+        self.cursor = None
 
     def reset(self) -> None:
         self.last = time.monotonic()
@@ -75,6 +78,23 @@ class Controller:
 
     def command(self, cmd: str, **args) -> Snapshot:
         events = self.engine.execute(cmd, **args)
+        return self.publish(cmd, events)
+
+    async def advance(self, cmd, **args):
+        if not self.engine.state.routines:
+            return self.command(cmd, **args)
+        # Leave the event loop available to pause or switch runs during a provider call.
+        run = self.engine.state.run_id
+        events = await asyncio.to_thread(self.engine.execute, cmd, **args)
+        s = self.engine.state
+        self.last = time.monotonic()
+        if run != s.run_id or events[-1].world_version != s.world_version:
+            return snapshot(s)
+        result = self.publish(cmd, events)
+        self.changed.set()
+        return result
+
+    def publish(self, cmd, events):
         s = self.engine.state
         view = snapshot(s)
         if cmd in ("create", "restore", "start", "pause", "resume", "speed"):
@@ -90,6 +110,7 @@ class Controller:
             for q in self.clients:
                 if (
                     cmd in ("create", "restore")
+                    or self.cursor != (s.run_id, events[0].sequence_number - 1)
                     or q.qsize() + len(messages) > q.maxsize
                 ):
                     while not q.empty():
@@ -98,6 +119,7 @@ class Controller:
                 else:
                     for m in messages:
                         q.put_nowait(m)
+        self.cursor = (s.run_id, s.event_sequence)
         return view
 
     async def run(self) -> None:
@@ -108,12 +130,21 @@ class Controller:
                 if s.simulation_status != "running":
                     await self.changed.wait()
                     continue
+                pending = self.engine.pending
+                if (
+                    pending
+                    and not self.engine.active
+                    and pending[0] in ("step", "advance")
+                ):
+                    await self.advance(pending[0], **pending[1])
+                    self.reset()
+                    continue
                 now = time.monotonic()
                 self.credit += (now - self.last) * s.speed
                 self.last = now
                 if self.credit >= 1:
                     n = min(int(self.credit), self.engine.limit - s.current_time)
-                    self.command("advance", minutes=n)
+                    await self.advance("advance", minutes=n)
                     self.credit -= n
                     await asyncio.sleep(0)
                 else:
@@ -190,6 +221,8 @@ def app_for(c: Config) -> FastAPI:
 
     def register(name: str) -> None:
         async def action() -> Snapshot:
+            if name == "step":
+                return await ctrl.advance(name)
             return ctrl.command(name)
 
         router.add_api_route("/simulation/" + name, action, methods=["POST"], name=name)
@@ -199,7 +232,7 @@ def app_for(c: Config) -> FastAPI:
 
     @router.post("/simulation/advance")
     async def advance(body: Advance) -> Snapshot:
-        return ctrl.command("advance", **body.model_dump())
+        return await ctrl.advance("advance", **body.model_dump())
 
     @router.post("/simulation/speed")
     async def speed(body: Speed) -> Snapshot:
@@ -232,13 +265,16 @@ def app_for(c: Config) -> FastAPI:
         end: int = Query(2**63 - 1, ge=0, lt=2**63),
         limit: int = Query(100, ge=1, le=1000),
         offset: int = Query(0, ge=0, lt=2**63),
-    ) -> list[Record]:
+    ) -> list[ActivityRecord | Record]:
         if end < start:
             raise HTTPException(422, "时间范围无效")
         rid = run_id or engine.state.run_id
         if not engine.store.query("SELECT 1 FROM runs WHERE run_id=?", (rid,)):
             raise KeyError(rid)
-        return engine.store.history(rid, start, end, limit, offset)
+        return [
+            public_record(e)
+            for e in engine.store.history(rid, start, end, limit, offset)
+        ]
 
     @router.post("/snapshots", status_code=201)
     async def save() -> Save:
@@ -274,7 +310,10 @@ def app_for(c: Config) -> FastAPI:
         await ws.accept()
         q = asyncio.Queue(maxsize=c.server.queue_limit)
         try:
-            q.put_nowait(snapshot(engine.state))
+            initial = snapshot(engine.state)
+            if not ctrl.clients:
+                ctrl.cursor = (initial.run_id, initial.sequence)
+            q.put_nowait(initial)
         except Conflict:
             await ws.close(code=1013, reason="Create world first")
             return

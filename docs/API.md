@@ -47,3 +47,7 @@ curl -X POST "$base/snapshots/latest/restore"
 |/debug/resource/release|`{"actor":"A01","resource":"TV"}`，actor 须换成实际持有者|
 
 调试路由共用同一引擎，无越权入口。观察和控制服务未实现身份认证，仅用于可信本机环境。
+
+## P2 运行与隐私
+
+执行 `python -m eden init --life` 后启动 serve 可载入自主生活世界。普通 create 创建 P1 世界。调试路由每次请求即时生效，多个 HTTP 请求不合批。生活模式拒绝这些命令，使用内部批次入口。latest 仅查当前运行，跨实验请给出快照 ID。提供者待定期间仍可暂停，存档返回 409。居民详情的 energy 和 hunger 为固定兼容值。events 只读公开序列，snapshots 只列元数据。

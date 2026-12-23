@@ -1,10 +1,13 @@
+import json
 from collections import Counter
 from uuid import uuid4
 
+from . import life
 from .config import Config
 from .core import Conflict, RandomManager, Scheduler, SimulationClock
 from .models import (
     Event,
+    Fact,
     PhysicalState,
     Record,
     Resident,
@@ -36,7 +39,11 @@ def create(c: Config) -> WorldState:
             p = next(p for p in c.residents if p.identity.resident_id == owner)
             people[owner] = Resident(
                 **p.model_dump(),
-                physical=PhysicalState(location_id=room.room_id),
+                physical=PhysicalState(
+                    location_id=room.room_id,
+                    hunger=cfg.physiology.initial_hunger,
+                    energy=cfg.physiology.initial_energy,
+                ),
                 runtime=RuntimeState(
                     available_at=cfg.start, last_updated_minute=cfg.start
                 ),
@@ -46,7 +53,7 @@ def create(c: Config) -> WorldState:
         rooms[item.room_id].resources.append(item.resource_id)
         resources[item.resource_id] = Resource(**item.model_dump())
     return WorldState(
-        snapshot_version=1,
+        snapshot_version=2,
         config_version=c.config_version,
         config_digest=c.digest(),
         world_id=uuid4().hex,
@@ -62,7 +69,7 @@ def create(c: Config) -> WorldState:
     )
 
 
-def check(s: WorldState) -> None:
+def check(s: WorldState, physiology=None) -> None:
     def require(ok: bool, message: str) -> None:
         if not ok:
             raise Conflict("状态不一致 " + message)
@@ -81,8 +88,53 @@ def check(s: WorldState) -> None:
                 and 0 <= since <= s.current_time,
                 key,
             )
+    for room, grants in s.permissions.items():
+        for guest, t in grants.items():
+            require(
+                t.room == room
+                and t.owner == s.rooms[room].owner_id
+                and t.owner in s.rooms[room].occupants
+                and guest == t.guest
+                and guest in s.residents
+                and guest != t.owner
+                and t.issued <= s.current_time < t.expires,
+                room,
+            )
+    for guest, t in s.admissions.items():
+        f = s.position(guest)
+        require(
+            guest == t.guest
+            and guest != t.owner
+            and t.owner == s.rooms[t.room].owner_id
+            and t.owner in s.rooms[t.room].occupants
+            and (f.location_id or f.destination_id) == t.room
+            and t.issued < t.expires,
+            guest,
+        )
     positions = Counter()
     expected = Counter()
+    require(s.routines.keys() <= s.residents.keys(), "日程主人")
+    for a, routine in s.routines.items():
+        require(
+            set(routine.armed) == {"hunger", "energy"}
+            and len(routine.recent) <= 5
+            and all(f.minute <= s.current_time for f in routine.recent),
+            a,
+        )
+        require(
+            s.simulation_status == "finished"
+            or (
+                s.residents[a].runtime.is_busy
+                and routine.plan
+                and routine.plan.version == routine.version
+            ),
+            a,
+        )
+        if routine.activity and routine.activity.planned:
+            require(routine.plan and routine.plan.items[0] == routine.activity.item, a)
+        if physiology:
+            for key, at in life.crossings(s, a, physiology):
+                expected[life.NEED, a, key, at] += 1
     for k, r in s.rooms.items():
         require(
             k == r.room_id
@@ -98,11 +150,36 @@ def check(s: WorldState) -> None:
                 r.owner_id in r.occupants or s.position(r.owner_id).destination_id == k,
                 k,
             )
-            require(set(r.occupants) - {r.owner_id} <= set(s.permissions.get(k, [])), k)
+            require(
+                set(r.occupants) - {r.owner_id}
+                <= {a for a, t in s.admissions.items() if t.room == k},
+                k,
+            )
     for a, p in s.residents.items():
         f = p.physical
         moving = f.movement_state == "moving"
-        require(a == p.identity.resident_id and moving == p.runtime.is_busy, a)
+        act = s.routines[a].activity if a in s.routines else None
+        require(
+            a == p.identity.resident_id and (moving or bool(act)) == p.runtime.is_busy,
+            a,
+        )
+        require(
+            f.current_activity
+            == p.runtime.current_action
+            == ("move" if moving else act.item.goal if act else "idle"),
+            a,
+        )
+        if act:
+            require(
+                not moving
+                and act.start <= s.current_time < act.end == p.runtime.available_at
+                and act.item.room == f.location_id
+                and act.version == s.routines[a].version,
+                a,
+            )
+            if act.item.resource:
+                require(s.resources[act.item.resource].release_at.get(a) == act.end, a)
+            expected[life.END, a, None, act.end] += 1
         if moving:
             require(
                 not positions[a]
@@ -115,7 +192,9 @@ def check(s: WorldState) -> None:
                 not r.owner_id
                 or r.owner_id == a
                 or (
-                    r.owner_id in r.occupants and a in s.permissions.get(r.room_id, [])
+                    r.owner_id in r.occupants
+                    and a in s.admissions
+                    and s.admissions[a].room == r.room_id
                 ),
                 a,
             )
@@ -142,7 +221,36 @@ def check(s: WorldState) -> None:
         require(
             e.scheduled_minute > s.current_time
             and e.sequence_number <= s.task_sequence
-            and e.event_type in (MOVE, FREE)
+            and e.event_id == f"q{e.sequence_number}"
+            and e.event_id not in seen,
+            e.event_id,
+        )
+        seen.add(e.event_id)
+        if e.event_type in (life.NEED, life.REMINDER, life.END):
+            require(
+                e.actor_id in s.routines
+                and e.priority == (1 if e.event_type == life.END else 2),
+                e.event_id,
+            )
+            if e.event_type == life.NEED:
+                if physiology:
+                    actual[
+                        e.event_type, e.actor_id, e.target_id, e.scheduled_minute
+                    ] += 1
+                require(
+                    e.target_id in ("energy", "hunger")
+                    and s.routines[e.actor_id].armed[e.target_id]
+                    and e.scheduled_minute
+                    <= s.residents[e.actor_id].runtime.available_at,
+                    e.event_id,
+                )
+                continue
+            if e.event_type == life.REMINDER:
+                continue
+            actual[e.event_type, e.actor_id, e.target_id, e.scheduled_minute] += 1
+            continue
+        require(
+            e.event_type in (MOVE, FREE)
             and (e.event_type == MOVE or e.target_id in s.resources)
             and e.priority == int(e.event_type == MOVE)
             and e.location_id
@@ -150,12 +258,9 @@ def check(s: WorldState) -> None:
                 e.target_id
                 if e.event_type == MOVE
                 else s.resources[e.target_id].room_id
-            )
-            and e.event_id == f"q{e.sequence_number}"
-            and e.event_id not in seen,
+            ),
             e.event_id,
         )
-        seen.add(e.event_id)
         actual[e.event_type, e.actor_id, e.target_id, e.scheduled_minute] += 1
     require(expected == actual, "待执行队列")
     require(s.random_states.keys() == set(RandomManager.streams), "随机流")
@@ -179,6 +284,23 @@ class Draft:
         )
         self.events: list[Record] = []
         self.saves: list[tuple] = []
+        self.audit = []
+        self.ask = None
+
+    def note(self, a, kind, **body):
+        s = self.s
+        s.audit_sequence += 1
+        self.audit.append(
+            (
+                s.run_id,
+                s.audit_sequence,
+                a,
+                s.current_time,
+                kind,
+                s.event_sequence,
+                json.dumps(body, ensure_ascii=False),
+            )
+        )
 
     def emit(
         self,
@@ -209,9 +331,32 @@ class Draft:
             )
         )
 
+        if actor in s.routines and kind in (
+            MOVE,
+            FREE,
+            "RESIDENT_MOVE_STARTED",
+            "RESOURCE_ACQUIRED",
+            "RESOURCE_CONFLICT",
+            "ROOM_FULL",
+            "ACTIVITY_STARTED",
+            "ACTIVITY_INTERRUPTED",
+            life.END,
+        ):
+            detail = payload.get("activity") or target or location
+            fact = Fact(
+                minute=s.current_time,
+                kind="unavailable"
+                if kind in ("ROOM_FULL", "RESOURCE_CONFLICT")
+                else kind,
+                detail=detail,
+            )
+            routine = s.routines[actor]
+            routine.recent = (routine.recent + [fact])[-5:]
+            self.note(actor, "experience", fact=fact.model_dump())
+
     def save(self) -> None:
         s = self.s
-        check(s)
+        check(s, self.cfg.physiology)
         self.emit("SNAPSHOT_CREATED", control=True)
         self.saves.append(
             (
@@ -238,33 +383,32 @@ class Draft:
         del r.release_at[actor], r.acquired_at[actor]
         self.emit(FREE, actor, key, r.room_id)
 
-    def compete(self, actors: list[str], key: str, duration: int | None = None) -> None:
+    def compete(
+        self,
+        actors: list[str],
+        key: str,
+        duration: int | dict[str, int] | None = None,
+        *,
+        slots: int | None = None,
+    ) -> None:
         s = self.s
         if not actors or len(set(actors)) != len(actors):
             raise Conflict("申请人为空或重复")
         moving = duration is None
         room = s.rooms[key] if moving else s.rooms[s.resources[key].room_id]
-        if not moving and (type(duration) != int or duration <= 0):
+        durations = (
+            duration if isinstance(duration, dict) else dict.fromkeys(actors, duration)
+        )
+        if not moving and any(
+            type(durations[a]) != int or durations[a] <= 0 for a in actors
+        ):
             raise Conflict("无效占用时长")
         for a in actors:
             src = s.position(a).location_id
             if moving:
-                if not src or key not in s.rooms[src].connected_rooms:
-                    raise Conflict("必须沿相邻房间移动")
-                if (
-                    room.owner_id
-                    and a != room.owner_id
-                    and (
-                        room.owner_id not in room.occupants
-                        or a not in s.permissions.get(key, [])
-                    )
-                ):
-                    raise Conflict("无卧室访问权限")
-                if (
-                    s.rooms[src].owner_id == a
-                    and s.remaining(src) < s.rooms[src].capacity - 1
-                ):
-                    raise Conflict("访客离开后房主才能离开")
+                reason = s.entry_reason(a, key, personal=True)
+                if reason != "TRY":
+                    raise Conflict(reason)
             elif src != room.room_id or a in s.resources[key].holders:
                 raise Conflict("不在房间或重复申请")
         order = RandomManager.draw(
@@ -274,9 +418,9 @@ class Draft:
             waiting = s.waiting_since.setdefault(key, {})
             # 稳定排序保留同等待时间的抽签顺序。
             order.sort(key=lambda a: waiting.get(a, s.current_time))
-        for a in order:
+        for index, a in enumerate(order):
             if moving:
-                if not s.can_enter(a, key):
+                if (slots is not None and index >= slots) or not s.can_enter(a, key):
                     self.emit("ROOM_FULL", a, key)
                     continue
                 p = s.residents[a]
@@ -285,6 +429,9 @@ class Draft:
                     s.waiting_since.get(rid, {}).pop(a, None)
                     if a in s.resources[rid].holders:
                         self.release(a, rid)
+                s.admissions.pop(a, None)
+                if room.owner_id and room.owner_id != a:
+                    s.admissions[a] = s.permissions[key].pop(a)
                 s.rooms[src].occupants.remove(a)
                 if s.rooms[src].owner_id == a:
                     s.permissions.pop(src, None)
@@ -316,6 +463,7 @@ class Draft:
                     duration_minutes=1,
                 )
             else:
+                duration = durations[a]
                 r = s.resources[key]
                 self.emit("RESOURCE_REQUESTED", a, key, r.room_id, duration=duration)
                 if len(r.holders) >= r.capacity:
@@ -338,6 +486,43 @@ class Draft:
                 )
         s.task_sequence = self.tasks.sequence
 
+    def resolve_batch(
+        self, moves: dict[str, str], claims: dict[str, tuple[str, int]]
+    ) -> dict[str, str]:
+        """Only engine-bound choices. Freeze eligibility before any departure."""
+        s = self.s
+        outcomes = {}
+        if moves.keys() & claims.keys():
+            raise Conflict("重复行动")
+        slots = {k: s.remaining(k) for k in moves.values()}
+        for room in sorted(slots):
+            actors = []
+            for a in sorted(moves):
+                if moves[a] != room:
+                    continue
+                reason = s.entry_reason(a, room)
+                if s.rooms[room].owner_id != a and s.rooms[room].owner_id in moves:
+                    reason = "ACCESS_DENIED"
+                if reason in ("OK", "ROOM_FULL"):
+                    actors.append(a)
+                else:
+                    outcomes[a] = reason
+            if actors:
+                # Reserve only frozen free slots, including earlier in-flight moves.
+                self.compete(actors, room, slots=slots[room])
+                for a in actors:
+                    outcomes[a] = (
+                        "OK" if s.position(a).destination_id == room else "ROOM_FULL"
+                    )
+        for key in sorted({key for key, _ in claims.values()}):
+            durations = {a: n for a, (k, n) in claims.items() if k == key}
+            self.compete(sorted(durations), key, durations)
+            for a in durations:
+                outcomes[a] = (
+                    "OK" if a in s.resources[key].holders else "RESOURCE_CONFLICT"
+                )
+        return outcomes
+
     def finish(self, e: Event) -> None:
         s = self.s
         a, key = e.actor_id, e.target_id
@@ -354,7 +539,7 @@ class Draft:
             s.rooms[key].occupants.append(a)
             self.emit(MOVE, a, key, key)
         else:
-            raise Conflict("未知事件")
+            life.handle(self, e)
 
     def advance(self, target: int) -> None:
         s = self.s
@@ -372,15 +557,23 @@ class Draft:
                     else target,
                 )
             )
+            if s.routines:
+                life.integrate(self, self.clock.absolute_minute - s.current_time)
             s.current_time = self.clock.absolute_minute
+            for grants in s.permissions.values():
+                for guest in list(grants):
+                    if grants[guest].expires <= s.current_time:
+                        del grants[guest]
             self.tasks.run(s.current_time, self.finish)
             if s.current_time == midnight:
                 self.emit("DAY_CHANGED", day=self.clock.day)
+            if s.routines and s.current_time < self.cfg.end:
+                life.boundary(self, self.ask)
             if s.current_time == self.cfg.end:
                 s.simulation_status = "finished"
                 self.emit("WORLD_FINISHED", control=True)
             if s.current_time == s.next_save:
                 s.next_save += self.cfg.auto_save_interval_minutes
                 self.save()
-            check(s)
+            check(s, self.cfg.physiology)
         self.emit("TIME_ADVANCED", control=True)

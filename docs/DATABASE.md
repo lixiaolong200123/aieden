@@ -14,9 +14,9 @@
 
 各子表的 run_id 引用 runs。parent_snapshot 是指向旧快照的逻辑关联。timeline 索引覆盖 events(run_id, minute)，saves 覆盖 world_snapshots(run_id, minute)。created_at 为 SQLite UTC 时间，仅作审计。配置副本为合并并经 CLI 覆盖后的 JSON，摘要为键排序 JSON 的 SHA-256。
 
-快照格式版本 1，配置版本 1.0。完整状态记录绝对分钟、速度、状态、下次自动保存点、所有实体、授权、在途目的地、等待起点、堆任务、两套序号和五条随机流。随机流由版本、整数数组、高斯缓存构成。通过 JSON 和 Pydantic 载入，检查摘要、时间、实体编号、随机流与队列。使用同一 Python 小版本复验。自动保存从起点每隔 60 虚拟分钟触发，也可在任意已提交状态手动保存。
+快照格式版本 2，配置版本 1.0。完整状态记录绝对分钟、速度、状态、下次自动保存点、所有实体、授权、在途目的地、等待起点、堆任务、两套序号和五条随机流。随机流由版本、整数数组、高斯缓存构成。通过 JSON 和 Pydantic 载入，检查摘要、时间、实体编号、随机流与队列。使用同一 Python 小版本复验。自动保存从起点每隔 60 虚拟分钟触发，也可在任意已提交状态手动保存。
 
-服务重启读取最新创建运行的 metadata。restore 则新建 run，沿用原 world_id 和序号，首条记录为 WORLD_RESTORED。旧事件仍归父运行。拼接历史时沿 parent_snapshot 追溯父 run 至快照的 sequence（含），再追加子运行，重复此过程可处理多次恢复。latest 指最后插入的存档。
+服务重启读取最新创建运行的 metadata。restore 则新建 run，沿用原 world_id 和序号，首条记录为 WORLD_RESTORED。旧事件仍归父运行。拼接历史时沿 parent_snapshot 追溯父 run 至快照的 sequence（含），再追加子运行，重复此过程可处理多次恢复。latest 只在活动 run 或显式 source_run 内取最后插入的存档。无存档直接报错。CLI 需给 --source-run 或具体快照 ID。
 
 ```sql
 SELECT run_id, category, kind, count(*) FROM events GROUP BY run_id, category, kind;
@@ -25,3 +25,9 @@ SELECT run_id, id, json_extract(body, '$.physical.location_id') FROM residents;
 PRAGMA integrity_check;
 PRAGMA foreign_key_check;
 ```
+
+## v2 生活状态
+
+新增 private_log，主键 (run_id, ordinal)，另存 owner_id、minute、kind、source_sequence、body。experience 的来源是同运行公开事件序号，其他审计项的序号为当时公开游标。索引 personal 按运行、主人、种类和序号组织。计划、阈值、选择、执行、失败和经历与实体、队列和公开 events 在同一事务提交。个人经历在写入时按主人分桶，快照只带每人最近五条可见事实。新分支继承当时的窗口，不查询父运行后续记录。全量私有历史沿 parent_snapshot 追溯，以对应 state.audit_sequence 为包含上界。
+
+快照含 routines、活动及剩余量、计划版本、需求值与布防、冷却、连续超限计数、最近经历、待用 permissions、独立 admissions 和任务堆。只保存已结算的批次边界。提供者等待或重试期间拒绝额外存档并写警告，未提交响应缓存仅驻内存。进程重启从最后成功事务继续。读取时校验任务与活动、阈值和随机流。旧 v1 或无来源授权会报错，无自动迁移，不可直接用于 v2 续跑。

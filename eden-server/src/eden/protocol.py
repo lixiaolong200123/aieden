@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 from pydantic import Field, TypeAdapter
 
 from .core import SimulationClock
-from .models import Model, PhysicalState, Record, Resource, Room, WorldState
+from .models import Goal, Model, PhysicalState, Record, Resource, Room, WorldState
 
 
 class Time(Model):
@@ -43,10 +43,25 @@ class Snapshot(Header):
     payload: View
 
 
+class ActivityStart(Model):
+    activity: Goal
+
+
+class ActivityStop(ActivityStart):
+    elapsed: int
+
+
+class ActivityRecord(Record):
+    event_type: Literal["ACTIVITY_STARTED", "ACTIVITY_INTERRUPTED", "ACTIVITY_ENDED"]
+    payload: ActivityStop | ActivityStart
+
+
 class Update(Header):
     message_type: Literal["WORLD_EVENT"] = "WORLD_EVENT"
-    event_type: str
-    payload: Record
+    event_type: (
+        Literal["ACTIVITY_STARTED", "ACTIVITY_INTERRUPTED", "ACTIVITY_ENDED"] | str
+    )
+    payload: ActivityRecord | Record
 
 
 class Sync(Header):
@@ -94,7 +109,11 @@ def clock(s: WorldState) -> Time:
 
 def snapshot(s: WorldState) -> Snapshot:
     people = {
-        k: Person(resident_id=k, name=p.identity.name, physical=p.physical)
+        k: Person(
+            resident_id=k,
+            name=p.identity.name,
+            physical=p.physical.model_copy(update={"energy": 1.0, "hunger": 0.0}),
+        )
         for k, p in s.residents.items()
     }
     return Snapshot(
@@ -109,6 +128,27 @@ def snapshot(s: WorldState) -> Snapshot:
     )
 
 
+def public_record(e: Record) -> Record:
+    # Private decisions never enter the public sequence. Redact legacy grants too.
+    fields = {
+        "ACTIVITY_STARTED": ("activity",),
+        "ACTIVITY_INTERRUPTED": ("activity", "elapsed"),
+        "ACTIVITY_ENDED": ("activity", "elapsed"),
+        "RESIDENT_MOVE_STARTED": ("from_room", "to_room", "duration_minutes"),
+        "RESOURCE_ACQUIRED": ("release_at",),
+        "RESOURCE_REQUESTED": ("duration",),
+        "SPEED_CHANGED": ("speed",),
+        "DAY_CHANGED": ("day",),
+    }
+    payload = {k: e.payload[k] for k in fields.get(e.event_type, ())}
+    result = e.model_copy(update={"payload": payload})
+    if e.event_type.startswith("ACCESS_"):
+        result.actor_id = result.target_id = result.location_id = None
+    if e.event_type.startswith("ACTIVITY_"):
+        return ActivityRecord.model_validate(result.model_dump())
+    return result
+
+
 def update(s: WorldState, e: Record) -> Update:
     h = header(s)
     h.update(
@@ -116,7 +156,7 @@ def update(s: WorldState, e: Record) -> Update:
         simulation_minute=e.scheduled_minute,
         world_version=e.world_version,
     )
-    return Update(**h, event_type=e.event_type, payload=e)
+    return Update(**h, event_type=e.event_type, payload=public_record(e))
 
 
 def sync(s: WorldState, kind: str) -> Sync:

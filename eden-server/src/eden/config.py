@@ -6,10 +6,47 @@ from typing import Annotated, Literal
 import yaml
 from pydantic import Field, PositiveInt, model_validator
 
-from .models import Facility, Model, Profile, Space
+from .models import Facility, Model, Profile, Space, Unit
+
+Rate = Annotated[int, Field(ge=-60000, le=60000)]
+
+
+class Physiology(Model):
+    # hourly changes in thousandths, one tick = 1/60000
+    rates: dict[str, list[Rate]] = Field(
+        default={
+            "sleep": [120, 15],
+            "eat": [24, -1200],
+            "work": [-60, 60],
+            "chore": [-72, 72],
+            "move": [-60, 60],
+            "read": [-36, 48],
+            "alone": [-36, 48],
+            "wait": [-36, 48],
+            "rest": [90, 36],
+        }
+    )
+    initial_hunger: Unit = 0.0
+    initial_energy: Unit = 1.0
+    hunger: Unit = 0.70
+    energy: Unit = 0.25
+    hunger_reset: Unit = 0.45
+    energy_reset: Unit = 0.45
+    cooldown: PositiveInt = 15
+
+    @model_validator(mode="after")
+    def valid(self):
+        if self.rates.keys() != self.__class__.model_fields[
+            "rates"
+        ].default.keys() or any(len(v) != 2 for v in self.rates.values()):
+            raise ValueError("每种活动需要精力和饥饿两项变化率")
+        if not self.energy < self.energy_reset or not self.hunger > self.hunger_reset:
+            raise ValueError("阈值与复位值顺序无效")
+        return self
 
 
 class Simulation(Model):
+    physiology: Physiology = Physiology()
     name: str
     population: PositiveInt
     seed: int

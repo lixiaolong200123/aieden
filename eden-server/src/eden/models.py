@@ -118,8 +118,65 @@ class Record(Event):
     world_version: int
 
 
+Goal = Literal["sleep", "eat", "work", "chore", "read", "alone", "wait", "rest"]
+
+
+class Item(Model):
+    goal: Goal
+    room: str
+    earliest: NonNegativeInt
+    latest: PositiveInt
+    duration: PositiveInt
+    adjustable: bool = True
+    main: bool = False
+    remaining: PositiveInt | None = None
+    resource: str | None = None
+
+
+class DayPlan(Model):
+    version: PositiveInt
+    items: list[Item] = Field(min_length=1)
+
+
+class Activity(Model):
+    start: NonNegativeInt
+    end: PositiveInt
+    item: Item
+    version: PositiveInt
+    interruptible: bool
+    planned: bool = True
+
+
+class Fact(Model):
+    minute: NonNegativeInt
+    kind: str
+    detail: str
+
+
+class Routine(Model):
+    plan: DayPlan | None = None
+    activity: Activity | None = None
+    version: NonNegativeInt = 0
+    armed: dict[str, bool] = {"hunger": True, "energy": True}
+    reasons: list[str] = []
+    cooldown: dict[str, int] = {}
+    recent: list[Fact] = []
+    streak: dict[str, int] = {"energy": 0, "hunger": 0}
+    maximum: dict[str, int] = {"energy": 0, "hunger": 0}
+    last_decision: int = -1
+
+
+class Permit(Model):
+    owner: str
+    guest: str
+    room: str
+    source: Literal["engine_test"]
+    issued: NonNegativeInt
+    expires: PositiveInt
+
+
 class WorldState(Model):
-    snapshot_version: Literal[1]
+    snapshot_version: Literal[2]
     config_version: str
     config_digest: str
     world_id: str
@@ -132,7 +189,8 @@ class WorldState(Model):
     residents: dict[str, Resident]
     rooms: dict[str, Room]
     resources: dict[str, Resource]
-    permissions: dict[str, list[str]] = {}
+    permissions: dict[str, dict[str, Permit]] = {}
+    admissions: dict[str, Permit] = {}
     waiting_since: dict[str, dict[str, int]] = {}
     pending_events: list[Event] = []
     seed: int
@@ -140,6 +198,8 @@ class WorldState(Model):
     task_sequence: int = 0
     random_states: dict[str, list[JsonValue]]
     next_save: int
+    routines: dict[str, Routine] = {}
+    audit_sequence: NonNegativeInt = 0
 
     def remaining(self, room: str) -> int:
         r = self.rooms[room]
@@ -157,19 +217,27 @@ class WorldState(Model):
             raise PermissionError("仅可观察所在房间")
         return self.rooms[room].model_copy(deep=True)
 
-    def can_enter(self, actor: str, room: str) -> bool:
-        dest = self.rooms[room]
+    def entry_reason(self, actor: str, room: str, *, personal: bool = False) -> str:
         source = self.position(actor).location_id
-        return bool(
-            source
-            and room in self.rooms[source].connected_rooms
-            and self.remaining(room) > 0
-            and (
-                not dest.owner_id
-                or actor == dest.owner_id
-                or (
-                    dest.owner_id in dest.occupants
-                    and actor in self.permissions.get(room, [])
-                )
-            )
-        )
+        if not source or room not in self.rooms[source].connected_rooms:
+            return "NOT_ADJACENT"
+        if (
+            self.rooms[source].owner_id == actor
+            and self.remaining(source) < self.rooms[source].capacity - 1
+        ):
+            return "HOST_REQUIRED"
+        dest = self.rooms[room]
+        if dest.owner_id and actor != dest.owner_id:
+            grant = self.permissions.get(room, {}).get(actor)
+            if (
+                not grant
+                or grant.expires <= self.current_time
+                or dest.owner_id not in dest.occupants
+            ):
+                return "ACCESS_DENIED"
+        if personal:
+            return "TRY"
+        return "OK" if self.remaining(room) > 0 else "ROOM_FULL"
+
+    def can_enter(self, actor: str, room: str) -> bool:
+        return self.entry_reason(actor, room) == "OK"

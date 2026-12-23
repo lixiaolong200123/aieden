@@ -1,6 +1,19 @@
-# Project Eden · P1 离线仿真
+# Project Eden · P2.2 离线仿真
 
-12 名陌生居民，17 个空间，5 类共享资源。P1 提供可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
+12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
+
+## 居民自主生活
+
+在仓库根目录激活 Python 3.11 环境后执行以下命令。life 默认使用独立临时数据库，结束后输出 JSON 统计并清理临时库。显式传入 --db 会在指定库追加新运行。
+
+```bash
+source .venv/bin/activate
+python -m eden life --days 7 --seed 1
+python -m eden life --days 30 --seed 1 --db data/life.db --trace data/A01.jsonl
+python scripts/life_acceptance.py
+```
+
+验收脚本在临时目录执行六次仿真，禁止 socket 外连，重建 [原始统计](docs/p2-results.json) 和 [A01 七日记录](docs/p2-A01.jsonl)。查看 [P2 验收报告](docs/P2_1_P2_2_ACCEPTANCE_REPORT.md)。要在观察端看生活模式，用 `python -m eden init --life` 新建运行，再运行 serve 并调用 start。普通 init、HTTP create 和 simulate 继续使用 P1 模式。v2 读取器会拒绝旧 v1 存档，旧数据保持原样。
 
 ## 快速启动
 
@@ -41,18 +54,18 @@ python -m eden simulate --days 7 --seed 1
 python -m eden simulate --days 30 --seed 1
 python -m eden simulate --days 100 --seed 1
 python -m eden snapshot list
-python -m eden restore --snapshot-id latest
+python -m eden restore --source-run RUN_ID --snapshot-id latest
 python -m pytest -q
 python scripts/contracts.py
 python scripts/acceptance.py
 ```
 
-将 `latest` 换成列表中的 snapshot_id 可指定历史快照。默认配置目录可用环境变量 EDEN_CONFIG 设置，命令行优先。数据库路径相对启动目录。simulate 会覆盖本次运行的天数和种子，保存实际配置。完整验收会在 data/p1-* 下新建约 160 MiB 的独立数据并临时绑定本机随机端口。测试无需密钥。
+将 RUN_ID 换成列表中的运行编号。也可直接用 `python -m eden restore --snapshot-id SNAPSHOT_ID`。CLI 无活动世界，单独指定 latest 会报错。默认配置目录可用环境变量 EDEN_CONFIG 设置，命令行优先。数据库路径相对启动目录。simulate 会覆盖本次运行的天数和种子，保存实际配置。完整验收会在 data/p1-* 下新建约 160 MiB 的独立数据并临时绑定本机随机端口。测试无需密钥。
 
 ## 常见问题
 
 - 时间不动时查 status。ready 用 start，paused 用 resume，finished 需要新建世界或恢复较早存档。手动 step 和 advance 可以在暂停时使用。
-- 只有时钟事件时，检查是否在使用 serve。服务不会自动执行离线测试动作。可通过 [API 调试说明](docs/API.md) 手动发起移动。
+- 只有时钟事件时，检查是否在使用 serve。普通 init 模式不会自动执行生活计划。可通过 [API 调试说明](docs/API.md) 手动发起移动。
 - 端口冲突时修改 configs/simulation.yaml 的 server.port，同步修改客户端 URL。仅支持单进程服务，不要让多个服务共同推进同一运行。
 - 配置报错时检查三份 YAML、ID 与人口数量。历史运行沿用旧配置，新配置需新建世界。不要把 data 目录公开给普通客户端。
 
@@ -68,6 +81,7 @@ Project-Eden/
 │   ├── src/eden/
 │   │   ├── __init__.py  __main__.py  config.py  models.py
 │   │   ├── core.py  world.py  engine.py  persistence.py
+│   │   ├── life.py  decisions.py  metrics.py
 │   │   └── api.py  protocol.py  scenario.py
 │   └── tests/  conftest.py  test_world.py  test_api.py
 ├── eden-client/README.md

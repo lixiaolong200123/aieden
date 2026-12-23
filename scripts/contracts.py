@@ -91,3 +91,18 @@ if __name__ == "__main__":
             if msg is first:
                 data["payload"]["world_id"] = "eden"
             write(shared / "examples" / (msg.message_type + ".json"), data)
+        from eden.scenario import ReadingPlanner
+
+        cfg.simulation.physiology.initial_hunger = 0.684
+        reader = Engine(cfg)
+        reader.planner = ReadingPlanner()
+        reader.execute("create")
+        rows = reader.execute("life", actors=["A01"])
+        rows.extend(reader.execute("advance", target=514))
+        messages = []
+        for row in rows:
+            data = update(reader.state, row).model_dump()
+            data["run_id"] = "reading"
+            messages.append(data)
+        (shared / "examples" / "activity").mkdir(exist_ok=True)
+        write(shared / "examples" / "activity" / "reading.json", messages)

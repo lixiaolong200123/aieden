@@ -1,4 +1,27 @@
 // 由 scripts/contracts.py 生成
+export type ActivityRecord = {
+  event_id: string;
+  event_type: "ACTIVITY_STARTED" | "ACTIVITY_INTERRUPTED" | "ACTIVITY_ENDED";
+  scheduled_minute: number;
+  priority: number;
+  sequence_number: number;
+  actor_id: string | null;
+  target_id: string | null;
+  location_id: string | null;
+  payload: ActivityStop | ActivityStart;
+  category: "business" | "control";
+  world_version: number;
+};
+
+export type ActivityStart = {
+  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest";
+};
+
+export type ActivityStop = {
+  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest";
+  elapsed: number;
+};
+
 export type Error = {
   code: string;
   detail: string;
@@ -107,8 +130,8 @@ export type Update = {
   branch_id: string;
   simulation_minute: number;
   message_type: "WORLD_EVENT";
-  event_type: string;
-  payload: Record;
+  event_type: "ACTIVITY_STARTED" | "ACTIVITY_INTERRUPTED" | "ACTIVITY_ENDED" | string;
+  payload: ActivityRecord | Record;
 };
 
 export type View = {

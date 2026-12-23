@@ -1,6 +1,25 @@
 config_version: "1.0"
 simulation:
   name: Project Eden
+  physiology:
+    initial_energy: 1.0
+    initial_hunger: 0.0
+    energy: 0.25
+    energy_reset: 0.45
+    hunger: 0.70
+    hunger_reset: 0.45
+    cooldown: 15
+    # Per hour in thousandths [energy, hunger]
+    rates:
+      sleep: [120, 15]
+      eat: [24, -1200]
+      work: [-60, 60]
+      chore: [-72, 72]
+      move: [-60, 60]
+      read: [-36, 48]
+      alone: [-36, 48]
+      wait: [-36, 48]
+      rest: [90, 36]
   population: 12
   seed: 1
   start_day: 1

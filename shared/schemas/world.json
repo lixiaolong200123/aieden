@@ -1,5 +1,168 @@
 {
   "$defs": {
+    "ActivityRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "ACTIVITY_STARTED",
+            "ACTIVITY_INTERRUPTED",
+            "ACTIVITY_ENDED"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "scheduled_minute": {
+          "minimum": 0,
+          "title": "Scheduled Minute",
+          "type": "integer"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "sequence_number": {
+          "exclusiveMinimum": 0,
+          "title": "Sequence Number",
+          "type": "integer"
+        },
+        "actor_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "location_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location Id"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivityStop"
+            },
+            {
+              "$ref": "#/$defs/ActivityStart"
+            }
+          ],
+          "title": "Payload"
+        },
+        "category": {
+          "enum": [
+            "business",
+            "control"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "world_version": {
+          "title": "World Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "scheduled_minute",
+        "priority",
+        "sequence_number",
+        "actor_id",
+        "target_id",
+        "location_id",
+        "payload",
+        "category",
+        "world_version"
+      ],
+      "title": "ActivityRecord",
+      "type": "object"
+    },
+    "ActivityStart": {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "enum": [
+            "sleep",
+            "eat",
+            "work",
+            "chore",
+            "read",
+            "alone",
+            "wait",
+            "rest"
+          ],
+          "title": "Activity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "activity"
+      ],
+      "title": "ActivityStart",
+      "type": "object"
+    },
+    "ActivityStop": {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "enum": [
+            "sleep",
+            "eat",
+            "work",
+            "chore",
+            "read",
+            "alone",
+            "wait",
+            "rest"
+          ],
+          "title": "Activity",
+          "type": "string"
+        },
+        "elapsed": {
+          "title": "Elapsed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "activity",
+        "elapsed"
+      ],
+      "title": "ActivityStop",
+      "type": "object"
+    },
     "Error": {
       "additionalProperties": false,
       "properties": {
@@ -653,12 +816,32 @@
           "type": "string"
         },
         "event_type": {
-          "minLength": 1,
-          "title": "Event Type",
-          "type": "string"
+          "anyOf": [
+            {
+              "enum": [
+                "ACTIVITY_STARTED",
+                "ACTIVITY_INTERRUPTED",
+                "ACTIVITY_ENDED"
+              ],
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Event Type"
         },
         "payload": {
-          "$ref": "#/$defs/Record"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActivityRecord"
+            },
+            {
+              "$ref": "#/$defs/Record"
+            }
+          ],
+          "title": "Payload"
         }
       },
       "required": [
