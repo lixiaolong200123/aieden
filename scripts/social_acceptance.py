@@ -16,7 +16,7 @@ from eden.world import check
 root = Path(__file__).resolve().parents[1]
 
 
-def trial(days, seed):
+def trial(days, seed, inspect_run=None):
     cfg = load(root / "configs")
     with TemporaryDirectory() as tmp:
         cfg.database.path = str(Path(tmp) / "trial.db")
@@ -51,6 +51,8 @@ def trial(days, seed):
             ), (a, p)
             assert data["social"]["max_wait"][a] < 1440
         assert data["cost_yuan"] == data["api_calls"] == 0
+        if inspect_run:
+            inspect_run(e, data)
         data["seconds"] = round(elapsed, 4)
         print(days, seed, data["seconds"], data["digest"], flush=True)
         return data

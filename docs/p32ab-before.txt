@@ -1,0 +1,20 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_parallel[A01] ______________________________
+eden-server/tests/test_p32.py:38: in test_parallel
+    with pytest.raises(Conflict):
+E   Failed: DID NOT RAISE Conflict
+______________________________ test_parallel[A03] ______________________________
+eden-server/tests/test_p32.py:38: in test_parallel
+    with pytest.raises(Conflict):
+E   Failed: DID NOT RAISE Conflict
+_________________________________ test_crowded _________________________________
+eden-server/tests/test_p32.py:71: in test_crowded
+    assert any(v.get("outcome")=="completed" for v in views)
+E   assert False
+E    +  where False = any(<generator object test_crowded.<locals>.<genexpr> at <address>>)
+=========================== short test summary info ============================
+FAILED eden-server/tests/test_p32.py::test_parallel[A01] - Failed: DID NOT RA...
+FAILED eden-server/tests/test_p32.py::test_parallel[A03] - Failed: DID NOT RA...
+FAILED eden-server/tests/test_p32.py::test_crowded - assert False
+3 failed in 0.31s

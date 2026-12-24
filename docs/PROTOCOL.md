@@ -30,3 +30,9 @@ Cocos Creator 3.8 Web Desktop 接入见 [客户端说明](../eden-client/README.
 协议仍为 1.0。[两条实际事件流](../shared/examples/activity/social.json) 分别来自共同散步和交谈夹具。活动枚举新增 walk 和 talk，复用 ACTIVITY_STARTED、ACTIVITY_INTERRUPTED 与 ACTIVITY_ENDED。共同用餐和共读仍用 eat、read。每个居民独立收发外显状态。公开交谈与私语的外观相同，不能从消息中获取会话 ID、名单、内容、来源或主题。无新增私有消息类型，普通客户端无权读取本地案例文件、存档或 private_log。
 
 按已有增量规则依次处理同分钟的多条事件。重连、恢复、慢连接丢帧后使用完整 WORLD_SNAPSHOT 重置游标。HTTP events 和 WS 共用 public_record 投影，未执行选项、邀请、答复、私人事实和分析指标不占公开序号。
+
+## P3.2 内部边界
+
+HTTP 和 WebSocket v1 的字段、白名单和序号语义不变。紧凑请求、短编号映射、私人经历、回放源与微元账本只留在本机，均无公开读取接口。提供者错误返回受控原因，原异常文本不进入观察消息。预算中止时没有部分批次可供广播。
+
+本机 fixture 接收 system、contract、item_fields、data 四个字段。data.options 按动作分组，行首整数仅在当前派发内有效，第二项为条件。计划与选项中的 item 数组按 item_fields 排列。卧室用 home 或主人视角的局部引用表示。决策返回 pick，可选 text、recall、recall_query、listen、leave_after。计划返回 version 和 items 对象列表。身份、请求、执行和结算编号均由服务器管理。

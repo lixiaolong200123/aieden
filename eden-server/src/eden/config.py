@@ -48,6 +48,9 @@ class Physiology(Model):
 
 
 class SocialConfig(Model):
+    quotas: list[PositiveInt] = Field(
+        default=[1, 1, 1, 2, 1], min_length=5, max_length=5
+    )
     memory_chars: Annotated[int, Field(ge=2)] = 1200
     windows: list[Annotated[int, Field(ge=0, lt=1440)]] = Field(
         default_factory=lambda: [660, 840, 1080]
@@ -104,7 +107,29 @@ class Database(Model):
 
 class LLM(Model):
     enabled: Literal[False]
-    provider: Literal["mock"]
+    provider: Literal["mock", "fixture", "replay"]
+    source: str | None = None
+    model: str = "offline-1"
+    prompt: str = "eden-32"
+    temperature: Unit = 0.0
+    request_chars: PositiveInt = 32000
+    retries: Annotated[int, Field(ge=0, le=10)] = 1
+    concurrency: PositiveInt = 4
+    timeout_ms: PositiveInt = 1000
+    total: PositiveInt = 30_000_000
+    phase: PositiveInt = 15_000_000
+    daily: PositiveInt = 1_000_000
+    attempts: PositiveInt = 300
+    warning: Unit = 0.8
+    max_output: PositiveInt | None = 4096
+
+    @model_validator(mode="after")
+    def local_source(self):
+        if self.model.lower().startswith(("live", "deepseek")):
+            raise ValueError("仅限离线模型")
+        if (self.provider == "replay") != bool(self.source):
+            raise ValueError("回放须指定唯一的本地来源运行")
+        return self
 
 
 class Config(Model):
@@ -146,9 +171,12 @@ class Config(Model):
         return self
 
     def digest(self) -> str:
-        return hashlib.sha256(
-            json.dumps(self.model_dump(), sort_keys=True).encode()
-        ).hexdigest()
+        value = self.model_dump()
+        value["llm"] = self.llm.model_dump(exclude_defaults=True)
+        social = value["simulation"]["social"]
+        if social["quotas"] == SocialConfig.model_fields["quotas"].default:
+            del social["quotas"]
+        return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
 def load(path: Path = Path("configs")) -> Config:

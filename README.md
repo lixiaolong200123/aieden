@@ -1,6 +1,22 @@
-# Project Eden · P3.1 离线仿真
+# Project Eden · P3.2A / P3.2B 离线仿真
 
 12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
+
+## P3.2A / P3.2B 离线验收
+
+根目录使用 Python 3.11 和已有依赖。验收脚本会阻断外连，在独立临时库中跑受控案例和六次仿真。不要用 -O 关闭断言。
+
+```bash
+source .venv/bin/activate
+export PYTHONPATH="$PWD/eden-server/src"
+python -m pytest -q
+ruff check eden-server scripts
+python scripts/contracts.py
+git diff --exit-code -- shared
+python scripts/p32ab_acceptance.py --output-dir reports/p32ab
+```
+
+[验收报告](docs/P3_2AB_ACCEPTANCE_REPORT.md) · [统计](docs/p32ab-results.json) · [脱敏案例](docs/p32ab-cases.json) · [配置与离线适配](docs/CONFIGURATION.md)。本轮只支持 mock、fixture 和显式本地 replay。世界库旁的 `*.gateway.sqlite3` 保存私有请求、响应和模拟账本，须与世界库配套保管。请使用新实验路径，勿提交本地库。
 
 ## P3.1 社会记忆与认知
 

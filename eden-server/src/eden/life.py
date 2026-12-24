@@ -208,7 +208,6 @@ def wait(room, t, n):
 def boundary(d, ask):
     s = d.s
     t = s.current_time
-    batch = f"{s.run_id}/{d.origin_version}/{t}"
     from .social import Batch
 
     social = Batch(d) if s.social else None
@@ -231,9 +230,8 @@ def boundary(d, ask):
             social.prepare(a)
         if r.reasons and r.last_decision != t:
             obs = observe(s, a)
-            if social:
-                batch = memory.reference(a, ("batch", t, r.version))
-            decision = memory.reference(a, batch) if social else f"{batch}/{a}"
+            batch = memory.reference(a, ("batch", t, r.version))
+            decision = memory.reference(a, batch)
             contexts[a] = DecisionContext(
                 decision_id=decision,
                 batch_id=batch,

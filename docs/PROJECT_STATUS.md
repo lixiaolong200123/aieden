@@ -1,5 +1,7 @@
-# P3.1 已实施，等待总设计师审查
+# P3.2A 与 P3.2B 已实施，等待总设计师审查
 
-显式 social 模式支持结构化个人经历、分支检索、限长认知输入、双方执行复核、持续活动和分层统计。详见[本轮验收报告](P3_1_ACCEPTANCE_REPORT.md)、[运行说明](../README.md)与[存储边界](DATABASE.md)。当前存档为 v4，公开展示协议仍为 v1。历史 v1 至 v3 存档保留，拒绝自动续跑。
+分层个人检索、紧凑输入、可逆行动编号和统一离线网关已接入 Engine。运行恢复使用新 run，只有显式 replay 可以按来源跨运行读取响应。模拟微元账本独立于世界事务。真实调用及真实费用均为零。
 
-保留 [P1](P1_ACCEPTANCE_REPORT.md)、[P2.1 / P2.2](P2_1_P2_2_ACCEPTANCE_REPORT.md)、[P2.3](P2_3_ACCEPTANCE_REPORT.md) 的历史报告与产物。停止在 P3.1，未启动 P3.2，未接入真实模型、关系评分、训练、计费或 Cocos 场景。
+[本轮验收与限制](P3_2AB_ACCEPTANCE_REPORT.md) · [离线配置](CONFIGURATION.md) · [存储](DATABASE.md) · [协议](PROTOCOL.md)。世界存档沿用 v4，观察协议 v1。没有进入 P3.2C。未接入真实模型、付费通道、人物印象、关系评分、向量库或 Cocos 场景。
+
+历史验收保留 [P1](P1_ACCEPTANCE_REPORT.md)、[P2.1 / P2.2](P2_1_P2_2_ACCEPTANCE_REPORT.md)、[P2.3](P2_3_ACCEPTANCE_REPORT.md) 和 [P3.1](P3_1_ACCEPTANCE_REPORT.md)。

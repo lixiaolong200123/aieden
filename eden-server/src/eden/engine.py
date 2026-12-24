@@ -1,7 +1,5 @@
-import asyncio
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from copy import deepcopy
 from random import Random
 from threading import RLock
 from uuid import uuid4
@@ -10,6 +8,7 @@ from . import life, memory
 from .config import Config
 from .core import Conflict
 from .decisions import MockDecider, MockPlanner
+from .gateway import Gateway
 from .models import Permit, Record, Routine, Social, WorldState
 from .persistence import Store
 from .world import Draft, check, create
@@ -25,6 +24,7 @@ class Engine:
         self.answers = {}
         self.failures = {}
         self.store = Store(c.database.path)
+        self.gateway = Gateway(self.store.path, c.llm)
         self._default = c.model_copy(deep=True)
         self._config = self._default
         self._state: WorldState | None = None
@@ -43,25 +43,21 @@ class Engine:
     def limit(self) -> int:
         return self._config.simulation.end
 
-    def recall(self, owner, peer, minute=None):
-        """Trusted local adapter. The caller supplies an owner-scoped reference."""
+    def recall(
+        self, owner, peer=None, minute=None, *, query="recent", kind=None, outcome=None
+    ):
+        """Trusted local query. References are always matched inside the owner's view."""
         with self.lock:
             s = self.state
-            if not s.social or owner not in s.routines:
-                raise Conflict("无个人记忆")
+            if not s.social or owner not in s.routines or peer == "":
+                return []
             t = s.current_time if minute is None else min(minute, s.current_time)
-            records = memory.MemoryStore(self.store, s).recent(
-                owner, t, "peer", [peer], 8
+            views = memory.MemoryRetriever(memory.MemoryStore(self.store, s)).query(
+                owner, t, query, peer, kind, outcome
             )
-            result = []
-            for _, view in records:
-                if (
-                    len(memory.compact([*result, view]))
-                    > self._config.simulation.social.memory_chars
-                ):
-                    break
-                result.append(view)
-            return result
+            if query == "commitments":
+                return views
+            return memory.fit(views, self._config.simulation.social.memory_chars)[0]
 
     def execute(self, command: str, **args) -> list[Record]:
         with self.lock:
@@ -120,68 +116,81 @@ class Engine:
                 raise Conflict("即时调试命令仅用于独立场景")
 
             def ask(kind, contexts):
-                responses = {}
-                missing = {}
-                for a, ctx in contexts.items():
-                    key = (kind, a, s.current_time)
-                    if key in self.answers:
-                        responses[a] = deepcopy(self.answers[key])
-                    else:
-                        missing[a] = ctx.model_copy(deep=True)
+                if not contexts:
+                    return {}
+                g = self.gateway
+
+                def prepare(a):
+                    return g.prepare(
+                        s,
+                        a,
+                        contexts[a],
+                        kind,
+                        previous[1],
+                        signature,
+                        c.simulation.start,
+                        c.simulation.social.memory_chars,
+                    )
+
+                requests = {a: prepare(a) for a in contexts}
                 for a in sorted(contexts):
                     if s.social:
-                        memory.measure(d, a, contexts[a])
-                    failures = self.failures.get((kind, a, s.current_time), 0)
+                        memory.measure(d, a, contexts[a], requests[a].view)
+                    failures = self.failures.get(requests[a].execution, 0)
                     if failures:
                         d.note(a, "provider_failure", provider=kind, count=failures)
-                if not missing:
-                    return responses
                 self.pending = signature
                 self.active = token
+
+                def current():
+                    return (
+                        self.active is token
+                        and self._state.run_id == s.run_id
+                        and previous[1] == self._state.world_version
+                    )
+
                 provider = (
                     self.planner.plan_day if kind == "plan" else self.decider.decide
                 )
-                failure = None
+
+                def invoke(a):
+                    return g.invoke(
+                        s, contexts[a], kind, requests[a], provider, current
+                    )
+
+                responses = {}
+                errors = {}
                 self.lock.release()
                 try:
-                    if len(missing) == 1:
-                        a, ctx = next(iter(missing.items()))
-                        responses[a] = provider(ctx)
+                    if len(contexts) == 1:
+                        a = next(iter(contexts))
+                        try:
+                            responses[a] = invoke(a)
+                        except Conflict as exc:
+                            errors[a] = exc
                     else:
-                        with ThreadPoolExecutor(max_workers=4) as pool:
-                            futures = {
-                                pool.submit(provider, ctx): a
-                                for a, ctx in missing.items()
-                            }
-                            for future in as_completed(futures):
+                        with ThreadPoolExecutor(
+                            max_workers=g.policy.concurrency
+                        ) as pool:
+                            jobs = {pool.submit(invoke, a): a for a in contexts}
+                            for job in as_completed(jobs):
+                                a = jobs[job]
                                 try:
-                                    responses[futures[future]] = future.result()
-                                except (Exception, asyncio.CancelledError) as exc:  # noqa: BLE001 - isolate provider failures
-                                    failure = exc
-                except (Exception, asyncio.CancelledError) as exc:  # noqa: BLE001 - isolate provider failures
-                    failure = exc
+                                    responses[a] = job.result()
+                                except Conflict as exc:
+                                    errors[a] = exc
                 finally:
                     self.lock.acquire()
-                    if self.active == token:
+                    valid = current()
+                    if self.active is token:
                         self.active = None
-                if (
-                    self._state.run_id != s.run_id
-                    or previous[1] != self._state.world_version
-                ):
+                if not valid or any(prepare(a) != requests[a] for a in contexts):
                     raise Conflict("批次响应已失效")
-                if kind == "plan":
-                    for a, response in responses.items():
-                        try:
-                            responses[a] = life.validate_plan(s, contexts[a], response)
-                        except ValueError:
-                            raise Conflict("无效日计划，请重试原命令") from None
-                for a, response in responses.items():
-                    self.answers[kind, a, s.current_time] = deepcopy(response)
-                if failure:
-                    for a in missing.keys() - responses.keys():
-                        key = (kind, a, s.current_time)
+                if errors:
+                    for a in errors:
+                        key = requests[a].execution
                         self.failures[key] = self.failures.get(key, 0) + 1
-                    raise Conflict("离线提供者失败，请重试原命令") from None
+                    raise Conflict(str(errors[min(errors)])) from None
                 return responses
 
             d.ask = ask

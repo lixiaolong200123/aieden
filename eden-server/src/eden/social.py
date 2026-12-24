@@ -493,7 +493,11 @@ class Batch:
                     reference(a, b) == option.recall for b in self.z.known.get(a, {})
                 )
             ):
-                self.z.recall[a] = option.recall
+                self.z.recall[a] = (
+                    (option.recall_query or "latest_shared_activity")
+                    + ":"
+                    + option.recall
+                )
         self.actions = {a: o.choice if o else "invalid" for a, o in choices.items()}
         order = sorted(contexts)
         Random(f"{self.s.seed}/arbitration/{self.t}").shuffle(order)
@@ -844,8 +848,24 @@ class Batch:
             if a not in self.busy and p.sender not in self.s.permissions.get(
                 p.room, {}
             ):
-                self.offer(a, "allow", p.sender, request=p.key, room=p.room)
-            self.offer(a, "silent", p.sender, request=p.key, room=p.room)
+                self.offer(
+                    a,
+                    "allow",
+                    p.sender,
+                    request=p.key,
+                    room=p.room,
+                    deadline=p.deadline,
+                    proposal_version=p.version,
+                )
+            self.offer(
+                a,
+                "silent",
+                p.sender,
+                request=p.key,
+                room=p.room,
+                deadline=p.deadline,
+                proposal_version=p.version,
+            )
             if a not in p.notified:
                 self.event(p, a, "door", "knock")
                 p.notified.append(a)
@@ -857,10 +877,22 @@ class Batch:
         for room, guests in self.s.permissions.items():
             for b, permit in guests.items():
                 if a == permit.owner:
-                    self.offer(a, "revoke", b, room=room, request=permit.request)
+                    self.offer(
+                        a,
+                        "revoke",
+                        b,
+                        room=room,
+                        request=permit.request,
+                        deadline=permit.expires,
+                    )
                 elif a == b and self.room(a) == "LIVING_ROOM":
                     self.offer(
-                        a, "enter", permit.owner, room=room, request=permit.request
+                        a,
+                        "enter",
+                        permit.owner,
+                        room=room,
+                        request=permit.request,
+                        deadline=permit.expires,
                     )
                 else:
                     continue
@@ -963,6 +995,9 @@ class Batch:
                     b,
                     request=h.key,
                     content=view["content"],
+                    origin=reference(
+                        a, (view["episode"], view["minute"], view["peer"])
+                    ),
                     source=ordinal,
                 )
         for fact in self.s.routines[a].recent:
@@ -973,6 +1008,7 @@ class Batch:
                     b,
                     request=h.key,
                     content=fact.detail,
+                    origin=reference(a, (fact.kind, fact.minute, fact.detail)),
                     source=fact.model_dump(),
                 )
 
@@ -1009,6 +1045,7 @@ class Batch:
             "speaker",
             "addressee",
             source=source,
+            channel="whisper" if h.private else "public",
             place=h.room,
             content=o.content,
         )
@@ -1025,6 +1062,7 @@ class Batch:
                 "speaker",
                 "reported" if o.choice == "relay" else "direct",
                 source=source,
+                channel="whisper" if h.private else "public",
                 place=h.room,
                 content=o.content,
                 statement=statement,

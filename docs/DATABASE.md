@@ -47,3 +47,11 @@ v3 的匿名事实无法可靠还原人物，加载器拒绝 v1 至 v3，不改�
 private_log 中 kind=episode 的行以 run_id、ordinal 唯一定位，owner_id、minute 约束可读范围。body.key 是内部关联键，source 是可沿当前祖先链追溯的私有序号，view 是居民可读投影。view.episode 按主人派生，可与本人的选项 request 对接。反提议有新的键并携带 previous，后续答复和履约追加行。input_size 仅存长度和截断标记，execution 记录执行受阻，opportunity.channels 记录实际提供的分渠道候选。
 
 MemoryStore 查询按 owner、kind 和私有上界使用现有索引，人物和约定引用在 SQLite 内筛选。先读本次草稿中已产生的个人行，再读本分支截至命令开始的行，父层上界逐级取快照 audit_sequence 的较小值。每组查询有 LIMIT，旧的八条窗口不承担历史检索。沿用 Store.commit 单事务写入状态、快照、公开事件及私有记录。agenda、recall、leave_after、review、alerts 与活动任务一同进快照。切勿向展示端分发存档或 private_log。
+
+## P3.2 独立账本 v1
+
+存档仍为 v4，旧配置缺省项按旧摘要口径校验。历史 private_log 不迁移，新增 episode.channel 与 input_size 配对字段只写新日志。没有添加世界库索引。每个实验路径独立创建同目录后缀为 .gateway.sqlite3 的本机私有库，PRAGMA user_version 为 1。拒绝未知版本。不得将库、WAL 或 SHM 文件发到客户端或纳入 Git。使用新路径复验，停机后一起备份世界和账本。
+
+attempts 以 attempt 为主键。logical、context、execution、run、mode 定位请求，day 为从实验起点算起的零基日。request 为紧凑请求，response 为经验证的标准化 JSON 回执，binding 校验来源与返回内容的一致性。唯一部分索引禁止同一执行两次完成。recovery 和 replay 索引只用于新账本。记录 rate、reserved、cost、input_units、output_units、status、reason、pid。金额为整数微元。
+
+预留用 BEGIN IMMEDIATE 在同一事务核算累计已结和未决费用、日额、次数和并发数。当前仅一个正式实验阶段，阶段额和总额都以整个实验库为范围。任何分支恢复都不会重置。held 表示在途，unknown 表示需核对，unsent 可释放，已知用量即使超额也照实入账。单进程重启发现其他 PID 的未闭合 fixture 记录，转入 unknown。仅可信本机可用 ledger.reconcile(attempt, (输入字节, 输出字节)) 补结算，不能补执行动作。不得并行启动多个世界写进程。摘要仅用于检测错配，不能防止具有本地数据库写权限的人伪造记录。

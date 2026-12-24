@@ -1,3 +1,4 @@
+from contextvars import ContextVar
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -7,6 +8,7 @@ from pydantic import (
     JsonValue,
     NonNegativeInt,
     PositiveInt,
+    PrivateAttr,
 )
 
 Unit = Annotated[float, Field(ge=0, le=1)]
@@ -136,7 +138,12 @@ class Item(Model):
     resource: str | None = None
 
 
+# Captured only during local provider dispatch and never serialized to world state.
+dispatch = ContextVar("dispatch", default=None)
+
+
 class DayPlan(Model):
+    _binding: tuple | None = PrivateAttr(default_factory=dispatch.get)
     version: PositiveInt
     items: list[Item] = Field(min_length=1)
 

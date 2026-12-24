@@ -4,7 +4,7 @@ from hashlib import sha256
 from random import Random
 from typing import Literal
 
-from pydantic import Field, PositiveInt, model_serializer
+from pydantic import Field, PositiveInt, field_serializer, model_serializer
 
 from .models import DayPlan, Fact, Item, Model, PhysicalState, Profile, WorldState
 
@@ -63,7 +63,14 @@ class Morning(CognitiveInput):
     draw: int
 
 
+RecallQuery = Literal[
+    "latest_shared_activity", "recent_dialogue", "commitments", "recent"
+]
+
+
 class ActionOption(Model):
+    origin: str | None = None
+
     @model_serializer(mode="wrap")
     def compact(self, handler):
         return {
@@ -74,6 +81,7 @@ class ActionOption(Model):
 
     option_id: str
     recall: str | None = None
+    recall_query: RecallQuery | None = None
     listen: bool = False
     leave_after: PositiveInt | None = None
     choice: str
@@ -91,6 +99,11 @@ class ActionOption(Model):
 
 
 class DecisionContext(CognitiveInput):
+    @field_serializer("decision_id")
+    def logical_only(self, value):
+        # Execution receipt stays in the trusted Mock adapter.
+        return value.split("|", 1)[0]
+
     decision_id: str
     batch_id: str
     actor_id: str = Field(exclude=True)
@@ -111,6 +124,7 @@ class ActionIntent(Model):
     decision_id: str
     option_id: str
     recall: str | None = None
+    recall_query: RecallQuery | None = None
     listen: bool = False
     leave_after: PositiveInt | None = None
 
@@ -346,8 +360,12 @@ def bind(c: DecisionContext, reply: object) -> ActionOption | None:
         None,
     )
 
+    if intent.recall_query and not intent.recall:
+        return None
     if intent.recall and option:
-        option = option.model_copy(update={"recall": intent.recall})
+        option = option.model_copy(
+            update={"recall": intent.recall, "recall_query": intent.recall_query}
+        )
     if intent.listen and option:
         option = option.model_copy(update={"listen": True})
     if intent.leave_after is not None:

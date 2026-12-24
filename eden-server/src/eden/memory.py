@@ -25,6 +25,7 @@ class PersonalMemoryView(Model):
     previous: str | None = None
     content: str | None = None
     statement: str | None = None
+    channel: str | None = None
 
 
 class SocialEpisode(Model):
@@ -96,68 +97,234 @@ class MemoryStore:
                 run, limit = rows[0]["run_id"], min(limit, rows[0]["cutoff"])
         return self.lineage
 
-    def recent(self, a, minute, field=None, values=(), limit=8):
+    def recent(
+        self, a, minute, field=None, values=(), limit=8, *, exclude=(), **filters
+    ):
         minute = min(minute, self.state.current_time)
+        if field:
+            filters[field] = values
+        if filters.keys() - {
+            "peer",
+            "episode",
+            "kind",
+            "outcome",
+            "knowledge",
+            "activity",
+        } or not all(filters.values()):
+            return []
 
         def matches():
             for seq, v in reversed(self.pending[a]):
-                if v["minute"] <= minute and (not field or v[field] in values):
+                if (
+                    v["minute"] <= minute
+                    and v["episode"] not in exclude
+                    and all(v.get(k) in vals for k, vals in filters.items())
+                ):
                     yield seq, v
             for run, cutoff in self.ancestors():
-                where = ""
-                args = (run, a, cutoff, minute)
-                if field:
-                    assert field in ("peer", "episode") and values
-                    where = f" AND json_extract(body,'$.view.{field}') IN ({','.join('?' for _ in values)})"
-                    args += tuple(values)
-                sql = (
-                    """SELECT ordinal,body FROM private_log WHERE run_id=? AND owner_id=?
+                sql = """SELECT ordinal,body FROM private_log WHERE run_id=? AND owner_id=?
                 AND kind='episode' AND ordinal<=? AND minute<=?"""
-                    + where
-                    + " ORDER BY ordinal DESC LIMIT ?"
-                )
-                yield from (
-                    (row["ordinal"], json.loads(row["body"])["view"])
-                    for row in self.store.query(sql, args + (limit,))
-                )
+                args = [run, a, cutoff, minute]
+                for k, vals in filters.items():
+                    sql += f" AND json_extract(body,'$.view.{k}') IN ({','.join('?' for _ in vals)})"
+                    args.extend(vals)
+                if exclude:
+                    sql += f" AND json_extract(body,'$.view.episode') NOT IN ({','.join('?' for _ in exclude)})"
+                    args.extend(sorted(exclude))
+                for row in self.store.query(
+                    sql + " ORDER BY ordinal DESC LIMIT ?", (*args, limit)
+                ):
+                    yield row["ordinal"], json.loads(row["body"])["view"]
 
         return list(islice(matches(), limit))
+
+
+DONE = {
+    "kind": ["shared_activity"],
+    "outcome": ["completed"],
+    "knowledge": ["experience"],
+}
+DIALOGUE = ["speech", "heard"]
+CHANGES = [
+    "cancelled",
+    "not_seen",
+    "exit",
+    "countered",
+    "withdrawn",
+    "expired",
+    "blocked",
+    "declined",
+]
 
 
 class MemoryRetriever:
     def __init__(self, store):
         self.store = store
 
-    def retrieve(self, owner, minute, peers=(), requests=()):
-        def group(field, values, n):
-            if field and not values:
-                return []
-            return self.store.recent(owner, minute, field, sorted(set(values)), n)
+    def dialogues(self, a, t, n, **filters):
+        seen = set()
+        for _ in range(n):
+            last = self.store.recent(a, t, limit=1, exclude=seen, **filters)
+            if not last:
+                return
+            seq, v = last[0]
+            seen.add(v["episode"])
+            lines = self.store.recent(a, t, limit=6, episode=[v["episode"]], **filters)
+            group = v.copy()
+            if len(lines) > 1:
+                group["earlier"] = [
+                    [
+                        x["minute"],
+                        "self" if x["kind"] == "speech" else x["peer"],
+                        x["knowledge"],
+                        x["content"],
+                    ]
+                    for _, x in reversed(lines[1:])
+                ]
+            yield seq, group
 
+    def query(self, a, t, q, peer=None, kind=None, outcome=None):
+        f = {
+            k: [v]
+            for k, v in {"peer": peer, "kind": kind, "outcome": outcome}.items()
+            if v is not None
+        }
+        if q == "commitments":
+            if t != self.store.state.current_time:
+                return []
+            return [
+                v.copy()
+                for v in self.store.state.social.agenda.get(a, {}).values()
+                if v["until"] > t and (peer is None or peer == v["peer"])
+            ]
+        if q == "recent_dialogue" and kind and kind not in DIALOGUE:
+            return []
+        if q == "recent_dialogue":
+            return [
+                v
+                for _, v in self.dialogues(
+                    a, t, 2, **dict(f, kind=[kind] if kind else DIALOGUE)
+                )
+            ]
+        if q == "latest_shared_activity":
+            if kind and kind != "shared_activity" or outcome and outcome != "completed":
+                return []
+            return [v for _, v in self.store.recent(a, t, limit=1, **dict(f, **DONE))]
+        if q != "recent":
+            return []
+        result = [v for _, v in self.store.recent(a, t, **f)]
+        if peer and not kind and not outcome and len(result) == 8:
+            done = self.query(a, t, "latest_shared_activity", peer)
+            if done and done[0] not in result:
+                result.insert(0, done[0])
+        return result
+
+    def retrieve(
+        self, owner, minute, peers=(), requests=(), focus=None, quotas=(1, 1, 1, 2, 1)
+    ):
+        explicit, shared, changes, talk, other = quotas
         selected = {}
-        activities = set()
-        for field, values, quota in (
-            ("episode", requests, 2),
-            ("peer", peers, 3),
-            (None, (), 2),
-        ):
-            # Fetch enough to skip duplicates from higher-priority groups.
-            for seq, view in group(field, values, 8):
-                if seq in selected:
+        used = set()
+
+        def add(n, **filters):
+            for seq, v in self.store.recent(
+                owner, minute, limit=n + len(selected), **filters
+            ):
+                if (
+                    seq in selected
+                    or v["episode"] in used
+                    and v["kind"] in (*DIALOGUE, "shared_activity")
+                ):
                     continue
-                if view["kind"] == "shared_activity":
-                    if view["episode"] in activities:
-                        continue
-                    activities.add(view["episode"])
-                selected[seq] = view
-                quota -= 1
-                if not quota:
+                selected[seq] = v
+                if v["kind"] in (*DIALOGUE, "shared_activity"):
+                    used.add(v["episode"])
+                n -= 1
+                if not n:
                     break
+
+        if focus:
+            query, _, peer = focus.rpartition(":")
+            if query == "recent_dialogue":
+                selected.update(
+                    self.dialogues(owner, minute, explicit, peer=[peer], kind=DIALOGUE)
+                )
+            elif query == "recent":
+                add(explicit, peer=[peer])
+            elif query != "commitments":
+                add(explicit, peer=[peer], **DONE)
+                if not selected:
+                    add(explicit, peer=[peer])
+        elif requests:
+            add(explicit, episode=requests)
+        if peers and not focus:
+            add(shared, peer=sorted(set(peers)), **DONE)
+        if not any(v.get("outcome") == "completed" for v in selected.values()):
+            add(shared, **DONE)
+        add(changes, outcome=CHANGES)
+        for seq, v in self.dialogues(owner, minute, talk, kind=DIALOGUE):
+            selected[seq] = v
+            used.add(v["episode"])
+        # Include the just-finished negotiation for the current encounter.
+        # Older outcomes already carry the actual interval and partner.
+        completed = [
+            v["episode"]
+            for v in selected.values()
+            if v.get("outcome") == "completed" and minute - v["minute"] <= 60
+        ]
+        if completed:
+            add(other, episode=completed, kind=["response"], outcome=["accepted"])
+            add(2, kind=["invitation", "counter"])
+        add(other)
         return list(selected.values())
 
 
 def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def fit(views, budget):
+    result = []
+    truncated = False
+    for v in views:
+        if len(compact([*result, v])) > budget:
+            truncated = True
+            if "earlier" in v:
+                v = {**v, "truncated": True}
+                v["earlier"] = v["earlier"].copy()
+                while v["earlier"] and len(compact([*result, v])) > budget:
+                    v["earlier"].pop(0)
+                if not v["earlier"]:
+                    v.pop("earlier")
+                if len(compact([*result, v])) <= budget:
+                    result.append(v)
+                    continue
+            if result:
+                continue
+            v = {
+                k: x
+                for k, x in v.items()
+                if k
+                in (
+                    "kind",
+                    "peer",
+                    "minute",
+                    "activity",
+                    "start",
+                    "end",
+                    "place",
+                    "outcome",
+                    "knowledge",
+                    "episode",
+                )
+            }
+            v["truncated"] = True
+            if len(compact([v])) > budget:
+                v = {k: v[k] for k in ("kind", "peer", "minute", "truncated") if k in v}
+            if len(compact([v])) > budget:
+                break
+        result.append(v.copy())
+    return result, truncated
 
 
 def build(d, a, c):
@@ -168,26 +335,32 @@ def build(d, a, c):
     c.commitments = [v.copy() for v in z.agenda.get(a, {}).values() if v["until"] > t]
     requests = [x["episode"] for x in c.commitments]
     peers = [x.ref for x in c.observation.peers] + [x["peer"] for x in c.commitments]
-    focus = z.recall.pop(a, None)
     views = MemoryRetriever(d.memory).retrieve(
-        a, t, [focus] if focus else peers, requests
+        a, t, peers, requests, z.recall.pop(a, None), d.cfg.social.quotas
     )
-    for view in views:
-        if len(compact([*c.episodes, view])) > d.cfg.social.memory_chars:
-            c.truncated = True
-            break
-        c.episodes.append(view.copy())
+    c.episodes, c.truncated = fit(views, d.cfg.social.memory_chars)
 
 
-def measure(d, a, c):
+def measure(d, a, c, view):
     payload = c.model_dump_json()
-    memory = compact(c.episodes)
+    envelope = json.loads(view.payload)
+    memory = compact(envelope["data"]["episodes"])
+    truncated = envelope["data"]["truncated"]
+    envelope["data"] = c.model_dump()
+    before = compact(envelope)
     d.note(
         a,
         "input_size",
+        request="decide" if hasattr(c, "options") else "plan",
+        before_chars=len(before),
+        before_bytes=len(before.encode()),
+        after_chars=len(view.payload),
+        after_bytes=len(view.payload.encode()),
+        options=len(view.ids),
+        semantic=view.semantic,
         chars=len(payload),
         bytes=len(payload.encode()),
         memory_chars=len(memory),
         memory_bytes=len(memory.encode()),
-        truncated=c.truncated,
+        truncated=truncated,
     )
