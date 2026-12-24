@@ -147,18 +147,24 @@ def morning(d, a, ask):
     home = next(k for k, v in s.rooms.items() if v.owner_id == a)
     m = Morning(
         profile=profile,
-        habit="work" if Random(a).randrange(2) else "chore",
+        habit=r.habit,
         observation=observe(s, a),
         home=home,
         minute=s.current_time,
         version=r.version + 1,
-        draw=Random(f"{s.seed}/schedule/{a}/{r.version + 1}").getrandbits(63),
+        draw=Random(
+            f"{s.seed if d.cfg.schedule_seed is None else d.cfg.schedule_seed}/schedule/{a}/{r.version + 1}"
+        ).getrandbits(63),
     )
     plan = ask("plan", {a: m})[a]
     r.version = m.version
     r.plan = plan
     d.note(
-        a, "plan", reason="wake" if r.version > 1 else "initial", plan=plan.model_dump()
+        a,
+        "plan",
+        habit=r.habit,
+        reason="wake" if r.version > 1 else "initial",
+        plan=plan.model_dump(),
     )
 
 
@@ -173,6 +179,7 @@ def validate_plan(s, m, response):
     for i, x in enumerate(plan.items):
         if (
             x.remaining is not None
+            or x.goal in ("talk", "walk")
             or x.room not in s.rooms
             or s.rooms[x.room].owner_id not in (None, a)
             or x.earliest + x.duration > x.latest
@@ -199,18 +206,31 @@ def wait(room, t, n):
 def boundary(d, ask):
     s = d.s
     t = s.current_time
-    batch = f"{s.run_id}/{t}"
+    batch = f"{s.run_id}/{d.origin_version}/{t}"
+    from .social import Batch
+
+    social = Batch(d) if s.social else None
     contexts = {}
     ready = []
     for a, r in sorted(s.routines.items()):
         p = s.residents[a]
-        if p.physical.destination_id or (r.activity and not r.activity.interruptible):
+        if p.physical.destination_id or (
+            r.activity
+            and not r.activity.interruptible
+            and not (social and a in social.busy and not r.activity.planned)
+        ):
             continue
         if not r.plan:
             morning(d, a, ask)
         x = r.plan.items[0]
-        if t + (x.remaining or x.duration) > x.latest and not r.activity:
+        if (
+            t + (x.remaining or x.duration) > x.latest
+            and not r.activity
+            and not (social and a in social.busy)
+        ):
             r.reasons.append("expired")
+        if social:
+            social.prepare(a)
         if r.reasons and r.last_decision != t:
             obs = observe(s, a)
             decision = f"{batch}/{a}"
@@ -224,9 +244,11 @@ def boundary(d, ask):
                 physical=s.position(a),
                 observation=obs,
                 plan=r.plan,
-                options=build_options(r.plan, obs, t, decision, r.cooldown),
+                options=build_options(r.plan, obs, t, decision, r.cooldown, r.activity),
                 recent=r.recent[-5:],
             ).model_copy(deep=True)
+            if social:
+                social.extend(contexts[a])
         if not r.activity or a in contexts:
             ready.append(a)
     # Collect every reply before applying any choice.
@@ -235,6 +257,8 @@ def boundary(d, ask):
     moves = {}
     claims = {}
     starts = {}
+    if social:
+        social.resolve(contexts, choices, moves, starts, claims)
     for a in ready:
         r = s.routines[a]
         room = s.position(a).location_id
@@ -246,6 +270,17 @@ def boundary(d, ask):
             o = choices[a]
             choice = o.choice if o else "invalid"
             d.note(a, "decide", reasons=c.reasons, choice=choice)
+            if social and a in social.handled:
+                continue
+            if social and choice not in (
+                "continue",
+                "replace",
+                "abandon",
+                "postpone",
+                "wait",
+                "invalid",
+            ):
+                choice = "continue"
             if r.activity:
                 if choice in ("continue", "invalid"):
                     continue
@@ -258,6 +293,8 @@ def boundary(d, ask):
                 r.plan.items.insert(0, o.item)
             if choice in ("wait", "invalid"):
                 pause = d.cfg.physiology.cooldown
+        if social and a in social.handled:
+            continue
         while r.plan.items:
             x = r.plan.items[0]
             if t + (x.remaining or x.duration) <= x.latest:
@@ -288,8 +325,10 @@ def boundary(d, ask):
             if x.resource:
                 claims[a] = (x.resource, x.remaining or x.duration)
         d.note(a, "local", goal="move" if a in moves else starts[a][0].goal)
-    outcomes = d.resolve_batch(moves, claims)
-    for a in ready:
+    outcomes = d.resolve_batch(moves, claims, social.groups if social else None)
+    if social:
+        social.after(outcomes, starts)
+    for a in sorted(set(ready) | set(starts) | set(moves)):
         r = s.routines[a]
         result = outcomes.get(a, "OK")
         if result != "OK":
@@ -302,5 +341,7 @@ def boundary(d, ask):
         elif a in moves:
             schedule(d, a)
         if a in starts:
+            if social and a in social.handled:
+                d.note(a, "local", goal=starts[a][0].goal)
             start(d, a, *starts[a])
     s.task_sequence = d.tasks.sequence

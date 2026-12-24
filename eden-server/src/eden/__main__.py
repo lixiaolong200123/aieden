@@ -24,11 +24,12 @@ def main() -> None:
     subs.add_parser("init").add_argument("--life", action="store_true")
     for name in ("serve", "validate"):
         subs.add_parser(name)
-    life = subs.add_parser("life")
-    life.add_argument("--days", type=int, default=7)
-    life.add_argument("--seed", type=int)
-    life.add_argument("--db", type=Path)
-    life.add_argument("--trace", type=Path)
+    for mode in ("life", "social"):
+        life = subs.add_parser(mode)
+        life.add_argument("--days", type=int, default=7)
+        life.add_argument("--seed", type=int)
+        life.add_argument("--db", type=Path)
+        life.add_argument("--trace", type=Path)
     sim = subs.add_parser("simulate")
     sim.add_argument("--days", type=int)
     sim.add_argument("--seed", type=int)
@@ -55,20 +56,20 @@ def main() -> None:
                 for row in Store(c.database.path).snapshots():
                     print(row)
                 return
-            case "simulate" | "life":
+            case "simulate" | "life" | "social":
                 if args.days is not None:
                     c.simulation.duration_days = args.days
                 if args.seed is not None:
                     c.simulation.seed = args.seed
                 c = Config.model_validate(c.model_dump())
         start = time.perf_counter()
-        if args.action == "life":
+        if args.action in ("life", "social"):
             with TemporaryDirectory() as tmp:
                 c.database.path = str(args.db or Path(tmp) / "life.db")
                 engine = Engine(c)
                 engine.execute("create")
                 engine.execute("start")
-                engine.execute("life")
+                engine.execute(args.action)
                 engine.execute("advance", target=engine.limit)
                 elapsed = time.perf_counter() - start
                 report = summarize(engine, c.simulation.start, args.days, args.trace)

@@ -27,6 +27,8 @@ def summarize(engine, start, days, trace=None):
             "free": 0,
             "chore": 0,
             "wait": 0,
+            "talk": 0,
+            "walk": 0,
             "moves": 0,
             "conflicts": 0,
             "interruptions": 0,
@@ -78,9 +80,10 @@ def summarize(engine, start, days, trace=None):
                 p["free" if goal in ("read", "alone") else goal] += (
                     s.current_time - r.activity.start
                 )
-    for row in engine.store.query(
+    logs = engine.store.query(
         "SELECT * FROM private_log WHERE run_id=? ORDER BY ordinal", (s.run_id,)
-    ):
+    )
+    for row in logs:
         a, k, t = row["owner_id"], row["kind"], row["minute"]
         body = json.loads(row["body"])
         digest.update(json.dumps([a, k, t, body], sort_keys=True).encode())
@@ -113,7 +116,7 @@ def summarize(engine, start, days, trace=None):
     totals["potential"] = stats(
         [x + y for a in people for x, y in zip(calls["plan"][a], calls["decide"][a])]
     )
-    return {
+    report = {
         "seed": s.seed,
         "days": days,
         "start": start,
@@ -132,3 +135,9 @@ def summarize(engine, start, days, trace=None):
         "integrity": engine.store.query("PRAGMA integrity_check"),
         "foreign_keys": engine.store.query("PRAGMA foreign_key_check"),
     }
+
+    if s.social:
+        from .social_metrics import analyze
+
+        analyze(s, report, events, logs)
+    return report

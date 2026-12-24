@@ -134,7 +134,9 @@ class Store:
             for key in RandomManager.streams:
                 RandomManager.draw(s.random_states, key, [])
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
-            raise Conflict("需要 v2 存档，格式、版本或随机流无效") from exc
+            raise Conflict(
+                "需要 v3 存档，不支持 v1/v2，格式、版本或随机流无效"
+            ) from exc
         cfg = c.simulation
         if (
             not cfg.start <= s.current_time <= cfg.end
@@ -162,3 +164,24 @@ class Store:
             (run_id, start, end, limit, offset),
         )
         return [Record.model_validate_json(r["body"]) for r in rows]
+
+    def private_history(self, run_id):
+        """Read through the snapshot ancestry, never through a parent's future."""
+        chunks = []
+        limit = 2**63 - 1
+        while run_id:
+            chunks.append(
+                self.query(
+                    "SELECT * FROM private_log WHERE run_id=? AND ordinal<=? ORDER BY ordinal",
+                    (run_id, limit),
+                )
+            )
+            parents = self.query(
+                """SELECT w.run_id,json_extract(w.state,'$.audit_sequence') AS cutoff
+                FROM runs r JOIN world_snapshots w ON r.parent_snapshot=w.snapshot_id WHERE r.run_id=?""",
+                (run_id,),
+            )
+            if not parents:
+                break
+            run_id, limit = parents[0]["run_id"], parents[0]["cutoff"]
+        return [row for chunk in reversed(chunks) for row in chunk]

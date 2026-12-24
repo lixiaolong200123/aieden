@@ -1,6 +1,9 @@
 config_version: "1.0"
 simulation:
   name: Project Eden
+  habit_seed: null
+  schedule_seed: null
+  social: {windows: [660, 840, 1080], reply_minutes: 15, counter_limit: 2, cooldown: 60, turns: 6}
   physiology:
     initial_energy: 1.0
     initial_hunger: 0.0
@@ -20,6 +23,8 @@ simulation:
       alone: [-36, 48]
       wait: [-36, 48]
       rest: [90, 36]
+      talk: [-36, 48]
+      walk: [-60, 60]
   population: 12
   seed: 1
   start_day: 1

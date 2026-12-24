@@ -24,3 +24,9 @@ Cocos Creator 3.8 Web Desktop 接入见 [客户端说明](../eden-client/README.
 见 [完整阅读中断样例](../shared/examples/activity/reading.json)。按 WORLD_EVENT.payload.actor_id 定位居民，内层 payload.activity 是外显动作。ACTIVITY_STARTED 将 current_activity 设为对应值，ACTIVITY_INTERRUPTED 和 ACTIVITY_ENDED 置回 idle，elapsed 是本段已执行分钟。移动开始置 move，完成置 idle。按序执行同一分钟多条消息，最后用 TIME_SYNC 或 SIMULATION_STATUS 替换 time。
 
 私有日志拥有独立 ordinal，不消耗公开 sequence。HTTP events 与 WS 使用同一字段白名单，许可控制记录隐藏双方及地点。计划、选择原因、经历来源均不公开。观察端不向居民提供数据。
+
+## P2.3 外显活动
+
+协议仍为 1.0。[两条实际事件流](../shared/examples/activity/social.json) 分别来自共同散步和交谈夹具。活动枚举新增 walk 和 talk，复用 ACTIVITY_STARTED、ACTIVITY_INTERRUPTED 与 ACTIVITY_ENDED。共同用餐和共读仍用 eat、read。每个居民独立收发外显状态。公开交谈与私语的外观相同，不能从消息中获取会话 ID、名单、内容、来源或主题。无新增私有消息类型，普通客户端无权读取本地案例文件、存档或 private_log。
+
+按已有增量规则依次处理同分钟的多条事件。重连、恢复、慢连接丢帧后使用完整 WORLD_SNAPSHOT 重置游标。HTTP events 和 WS 共用 public_record 投影，未执行选项、邀请、答复、私人事实和分析指标不占公开序号。

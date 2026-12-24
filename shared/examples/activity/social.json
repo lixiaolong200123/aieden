@@ -1,0 +1,1887 @@
+[
+  [
+    {
+      "protocol_version": "1.0",
+      "sequence": 1,
+      "world_version": 1,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "WORLD_CREATED",
+      "payload": {
+        "event_id": "e1",
+        "event_type": "WORLD_CREATED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 1,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 1
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 2,
+      "world_version": 2,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "LIFE_STARTED",
+      "payload": {
+        "event_id": "e2",
+        "event_type": "LIFE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 2,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 2
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 3,
+      "world_version": 3,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e3",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 3,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A01",
+        "payload": {
+          "from_room": "BEDROOM_A01",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 3
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 4,
+      "world_version": 4,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e4",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 4,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A02",
+        "payload": {
+          "from_room": "BEDROOM_A02",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 4
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 5,
+      "world_version": 5,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e5",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 5,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 5
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 6,
+      "world_version": 6,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e6",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 6,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 6
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 7,
+      "world_version": 7,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e7",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 7,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 7
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 8,
+      "world_version": 8,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e8",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 8,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 8
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 9,
+      "world_version": 9,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e9",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 9,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 2
+        },
+        "category": "business",
+        "world_version": 9
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 10,
+      "world_version": 10,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e10",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 10,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 2
+        },
+        "category": "business",
+        "world_version": 10
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 11,
+      "world_version": 11,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e11",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 11,
+        "actor_id": "A01",
+        "target_id": "GARDEN",
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "from_room": "LIVING_ROOM",
+          "to_room": "GARDEN",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 11
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 12,
+      "world_version": 12,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e12",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 12,
+        "actor_id": "A02",
+        "target_id": "GARDEN",
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "from_room": "LIVING_ROOM",
+          "to_room": "GARDEN",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 12
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 13,
+      "world_version": 13,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e13",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 13,
+        "actor_id": "A01",
+        "target_id": "GARDEN",
+        "location_id": "GARDEN",
+        "payload": {},
+        "category": "business",
+        "world_version": 13
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 14,
+      "world_version": 14,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e14",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 14,
+        "actor_id": "A02",
+        "target_id": "GARDEN",
+        "location_id": "GARDEN",
+        "payload": {},
+        "category": "business",
+        "world_version": 14
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 15,
+      "world_version": 15,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e15",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 15,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk"
+        },
+        "category": "business",
+        "world_version": 15
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 16,
+      "world_version": 16,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e16",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 16,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk"
+        },
+        "category": "business",
+        "world_version": 16
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 17,
+      "world_version": 17,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 439,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e17",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 17,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk",
+          "elapsed": 15
+        },
+        "category": "business",
+        "world_version": 17
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 18,
+      "world_version": 18,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 439,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e18",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 18,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk",
+          "elapsed": 15
+        },
+        "category": "business",
+        "world_version": 18
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 19,
+      "world_version": 19,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 439,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e19",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 19,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "GARDEN",
+        "payload": {
+          "from_room": "GARDEN",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 19
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 20,
+      "world_version": 20,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 439,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e20",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 20,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "GARDEN",
+        "payload": {
+          "from_room": "GARDEN",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 20
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 21,
+      "world_version": 21,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 440,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e21",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 21,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 21
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 22,
+      "world_version": 22,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 440,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e22",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 22,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 22
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 23,
+      "world_version": 23,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 440,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e23",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 23,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 23
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 24,
+      "world_version": 24,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 440,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e24",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 24,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 24
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 25,
+      "world_version": 25,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 480,
+      "message_type": "WORLD_EVENT",
+      "event_type": "SNAPSHOT_CREATED",
+      "payload": {
+        "event_id": "e25",
+        "event_type": "SNAPSHOT_CREATED",
+        "scheduled_minute": 480,
+        "priority": 0,
+        "sequence_number": 25,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 25
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 26,
+      "world_version": 26,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 498,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e26",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 26,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 58
+        },
+        "category": "business",
+        "world_version": 26
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 27,
+      "world_version": 27,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 498,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e27",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 27,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 58
+        },
+        "category": "business",
+        "world_version": 27
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 28,
+      "world_version": 28,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 498,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e28",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 28,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 28
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 29,
+      "world_version": 29,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 498,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e29",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 29,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 29
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 30,
+      "world_version": 30,
+      "run_id": "walk",
+      "branch_id": "main",
+      "simulation_minute": 500,
+      "message_type": "WORLD_EVENT",
+      "event_type": "TIME_ADVANCED",
+      "payload": {
+        "event_id": "e30",
+        "event_type": "TIME_ADVANCED",
+        "scheduled_minute": 500,
+        "priority": 0,
+        "sequence_number": 30,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 30
+      }
+    }
+  ],
+  [
+    {
+      "protocol_version": "1.0",
+      "sequence": 1,
+      "world_version": 1,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "WORLD_CREATED",
+      "payload": {
+        "event_id": "e1",
+        "event_type": "WORLD_CREATED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 1,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 1
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 2,
+      "world_version": 2,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "LIFE_STARTED",
+      "payload": {
+        "event_id": "e2",
+        "event_type": "LIFE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 2,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 2
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 3,
+      "world_version": 3,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e3",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 3,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A01",
+        "payload": {
+          "from_room": "BEDROOM_A01",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 3
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 4,
+      "world_version": 4,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e4",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 4,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A03",
+        "payload": {
+          "from_room": "BEDROOM_A03",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 4
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 5,
+      "world_version": 5,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_STARTED",
+      "payload": {
+        "event_id": "e5",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 5,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A02",
+        "payload": {
+          "from_room": "BEDROOM_A02",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 5
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 6,
+      "world_version": 6,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 420,
+      "message_type": "WORLD_EVENT",
+      "event_type": "CONTROL_UPDATED",
+      "payload": {
+        "event_id": "e6",
+        "event_type": "CONTROL_UPDATED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 6,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 6
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 7,
+      "world_version": 7,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e7",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 7,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 7
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 8,
+      "world_version": 8,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e8",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 8,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 8
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 9,
+      "world_version": 9,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "RESIDENT_MOVE_COMPLETED",
+      "payload": {
+        "event_id": "e9",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 9,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 9
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 10,
+      "world_version": 10,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e10",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 10,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 10
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 11,
+      "world_version": 11,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e11",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 11,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 11
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 12,
+      "world_version": 12,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 421,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e12",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 12,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 12
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 13,
+      "world_version": 13,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 422,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e13",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 13,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 13
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 14,
+      "world_version": 14,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 422,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e14",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 14,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 14
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 15,
+      "world_version": 15,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 422,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e15",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 15,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 15
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 16,
+      "world_version": 16,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 422,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e16",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 16,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 16
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 17,
+      "world_version": 17,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e17",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 17,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 17
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 18,
+      "world_version": 18,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e18",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 18,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 18
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 19,
+      "world_version": 19,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e19",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 19,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 19
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 20,
+      "world_version": 20,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 423,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e20",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 20,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 20
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 21,
+      "world_version": 21,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e21",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 21,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 21
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 22,
+      "world_version": 22,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e22",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 22,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 22
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 23,
+      "world_version": 23,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e23",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 23,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 23
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 24,
+      "world_version": 24,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 424,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e24",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 24,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 24
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 25,
+      "world_version": 25,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 425,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e25",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 25,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 25
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 26,
+      "world_version": 26,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 425,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e26",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 26,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 26
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 27,
+      "world_version": 27,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 425,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e27",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 27,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 27
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 28,
+      "world_version": 28,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 425,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e28",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 28,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 28
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 29,
+      "world_version": 29,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 426,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e29",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 29,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 29
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 30,
+      "world_version": 30,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 426,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_INTERRUPTED",
+      "payload": {
+        "event_id": "e30",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 30,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 5
+        },
+        "category": "business",
+        "world_version": 30
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 31,
+      "world_version": 31,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 426,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e31",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 31,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 31
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 32,
+      "world_version": 32,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 426,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e32",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 32,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 32
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 33,
+      "world_version": 33,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 427,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e33",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 33,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 33
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 34,
+      "world_version": 34,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 427,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e34",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 34,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 34
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 35,
+      "world_version": 35,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 427,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e35",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 35,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 35
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 36,
+      "world_version": 36,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 427,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e36",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 36,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 36
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 37,
+      "world_version": 37,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 428,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e37",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 37,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 37
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 38,
+      "world_version": 38,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 428,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e38",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 38,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 38
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 39,
+      "world_version": 39,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 428,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e39",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 39,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 39
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 40,
+      "world_version": 40,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 428,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e40",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 40,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 40
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 41,
+      "world_version": 41,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 429,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e41",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 41,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 41
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 42,
+      "world_version": 42,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 429,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_ENDED",
+      "payload": {
+        "event_id": "e42",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 42,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 42
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 43,
+      "world_version": 43,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 429,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e43",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 43,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 43
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 44,
+      "world_version": 44,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 429,
+      "message_type": "WORLD_EVENT",
+      "event_type": "ACTIVITY_STARTED",
+      "payload": {
+        "event_id": "e44",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 44,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 44
+      }
+    },
+    {
+      "protocol_version": "1.0",
+      "sequence": 45,
+      "world_version": 45,
+      "run_id": "relay",
+      "branch_id": "main",
+      "simulation_minute": 429,
+      "message_type": "WORLD_EVENT",
+      "event_type": "TIME_ADVANCED",
+      "payload": {
+        "event_id": "e45",
+        "event_type": "TIME_ADVANCED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 45,
+        "actor_id": null,
+        "target_id": null,
+        "location_id": null,
+        "payload": {},
+        "category": "control",
+        "world_version": 45
+      }
+    }
+  ]
+]

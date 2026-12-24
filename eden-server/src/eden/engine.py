@@ -1,6 +1,8 @@
+import asyncio
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
+from random import Random
 from threading import RLock
 from uuid import uuid4
 
@@ -8,7 +10,7 @@ from . import life
 from .config import Config
 from .core import Conflict
 from .decisions import MockDecider, MockPlanner
-from .models import Permit, Record, Routine, WorldState
+from .models import Permit, Record, Routine, Social, WorldState
 from .persistence import Store
 from .world import Draft, check, create
 
@@ -21,6 +23,7 @@ class Engine:
         self.pending = None
         self.active = None
         self.answers = {}
+        self.failures = {}
         self.store = Store(c.database.path)
         self._default = c.model_copy(deep=True)
         self._config = self._default
@@ -104,6 +107,10 @@ class Engine:
                         responses[a] = deepcopy(self.answers[key])
                     else:
                         missing[a] = ctx.model_copy(deep=True)
+                for a in sorted(contexts):
+                    failures = self.failures.get((kind, a, s.current_time), 0)
+                    if failures:
+                        d.note(a, "provider_failure", provider=kind, count=failures)
                 if not missing:
                     return responses
                 self.pending = signature
@@ -126,9 +133,9 @@ class Engine:
                             for future in as_completed(futures):
                                 try:
                                     responses[futures[future]] = future.result()
-                                except Exception as exc:  # noqa: BLE001 - isolate provider failures
+                                except (Exception, asyncio.CancelledError) as exc:  # noqa: BLE001 - isolate provider failures
                                     failure = exc
-                except Exception as exc:  # noqa: BLE001 - isolate provider failures
+                except (Exception, asyncio.CancelledError) as exc:  # noqa: BLE001 - isolate provider failures
                     failure = exc
                 finally:
                     self.lock.acquire()
@@ -143,12 +150,15 @@ class Engine:
                     for a, response in responses.items():
                         try:
                             responses[a] = life.validate_plan(s, contexts[a], response)
-                        except ValueError as exc:
-                            raise Conflict("无效日计划，请重试原命令") from exc
+                        except ValueError:
+                            raise Conflict("无效日计划，请重试原命令") from None
                 for a, response in responses.items():
                     self.answers[kind, a, s.current_time] = deepcopy(response)
                 if failure:
-                    raise Conflict("离线提供者失败，请重试原命令") from failure
+                    for a in missing.keys() - responses.keys():
+                        key = (kind, a, s.current_time)
+                        self.failures[key] = self.failures.get(key, 0) + 1
+                    raise Conflict("离线提供者失败，请重试原命令") from None
                 return responses
 
             d.ask = ask
@@ -175,7 +185,7 @@ class Engine:
                 d.clock.set_speed(args["speed"])
                 s.speed = d.clock.speed
                 d.emit("SPEED_CHANGED", control=True, speed=s.speed)
-            elif command == "life":
+            elif command in ("life", "social"):
                 if (
                     s.routines
                     or any(p.runtime.is_busy for p in s.residents.values())
@@ -185,7 +195,17 @@ class Engine:
                 actors = args.get("actors", list(s.residents))
                 if not actors or not set(actors) <= s.residents.keys():
                     raise Conflict("无效居民")
-                s.routines = {a: Routine() for a in sorted(actors)}
+                seed = d.cfg.habit_seed
+                rng = Random(f"{s.seed if seed is None else seed}/habit")
+                habits = {}
+                for profile in c.residents:
+                    draw = rng.choice(["work", "chore"])
+                    habits[profile.identity.resident_id] = profile.habit or draw
+                s.routines = {a: Routine(habit=habits[a]) for a in sorted(actors)}
+                if command == "social":
+                    if s.permissions or s.admissions:
+                        raise Conflict("社交模式禁止调试授权")
+                    s.social = Social()
                 d.emit("LIFE_STARTED", control=True)
                 life.boundary(d, ask)
             elif command == "remind":
@@ -246,7 +266,8 @@ class Engine:
                 raise ValueError("未知命令")
             check(s, c.simulation.physiology)
             self.store.commit(s, c, d.events, d.saves, previous, parent, d.audit)
-            if switching or signature == self.pending:
+            if switching or signature == self.pending or command in ("pause", "resume"):
+                self.failures.clear()
                 self.answers.clear()
                 self.pending = self.active = None
             self._state, self._config = s, c

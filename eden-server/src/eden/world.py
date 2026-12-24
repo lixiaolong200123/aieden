@@ -53,7 +53,7 @@ def create(c: Config) -> WorldState:
         rooms[item.room_id].resources.append(item.resource_id)
         resources[item.resource_id] = Resource(**item.model_dump())
     return WorldState(
-        snapshot_version=2,
+        snapshot_version=3,
         config_version=c.config_version,
         config_digest=c.digest(),
         world_id=uuid4().hex,
@@ -110,6 +110,89 @@ def check(s: WorldState, physiology=None) -> None:
             and (f.location_id or f.destination_id) == t.room
             and t.issued < t.expires,
             guest,
+        )
+    if s.social:
+        z = s.social
+        participants = []
+        for key, p in z.pending.items():
+            require(
+                key == p.key
+                and p.status == "pending"
+                and p.sender != p.receiver
+                and {p.sender, p.receiver} <= s.routines.keys()
+                and p.room in s.rooms
+                and p.made <= s.current_time < p.deadline
+                and p.due <= p.until,
+                "提议",
+            )
+        for key, m in z.meetings.items():
+            p = m.proposal
+            require(
+                p.key == key
+                and p.status == "accepted"
+                and m.participants == [p.sender, p.receiver]
+                and set(m.arrivals) <= set(m.going) <= set(m.participants),
+                "约定",
+            )
+            participants.extend(a for a in m.participants if a not in m.absent)
+            if m.start is not None:
+                for a in m.participants:
+                    act = s.routines[a].activity
+                    require(
+                        a in m.arrivals
+                        and act
+                        and not act.planned
+                        and act.item.goal == p.activity
+                        and act.item.room == p.room
+                        and act.start == m.start
+                        and act.end == m.end
+                        and act.item.resource == m.resource,
+                        "共同活动",
+                    )
+        for key, h in z.chats.items():
+            participants.extend(h.members)
+            require(
+                key == h.key
+                and h.speaker in h.members
+                and len(h.members) >= 2
+                and (not h.private or len(h.members) == 2)
+                and all(
+                    s.position(a).location_id == h.room
+                    and (
+                        s.position(a).current_activity == "talk"
+                        or s.simulation_status == "finished"
+                    )
+                    for a in h.members
+                ),
+                "会话",
+            )
+        require(
+            len(participants) == len(set(participants))
+            and set(participants) <= s.routines.keys(),
+            "排他活动",
+        )
+        require(
+            all(
+                p.source == "knock" and p.request
+                for p in [
+                    *s.admissions.values(),
+                    *(p for g in s.permissions.values() for p in g.values()),
+                ]
+            ),
+            "许可来源",
+        )
+        require(
+            all(
+                a in s.routines
+                and len(mem) <= 8
+                and all(
+                    0 < x.ordinal <= s.audit_sequence
+                    and x.fact.minute <= s.current_time
+                    for x in mem
+                )
+                for a, mem in z.memory.items()
+            ),
+            "个人经历",
         )
     positions = Counter()
     expected = Counter()
@@ -226,6 +309,9 @@ def check(s: WorldState, physiology=None) -> None:
             e.event_id,
         )
         seen.add(e.event_id)
+        if e.event_type == "SOCIAL":
+            require(s.social is not None and e.priority == 3, "社交边界")
+            continue
         if e.event_type in (life.NEED, life.REMINDER, life.END):
             require(
                 e.actor_id in s.routines
@@ -269,6 +355,7 @@ def check(s: WorldState, physiology=None) -> None:
 class Draft:
     def __init__(self, s: WorldState, c: Config):
         self.s = s
+        self.origin_version = s.world_version
         self.cfg = c.simulation
         self.clock = SimulationClock(
             s.current_time,
@@ -390,6 +477,7 @@ class Draft:
         duration: int | dict[str, int] | None = None,
         *,
         slots: int | None = None,
+        groups=None,
     ) -> None:
         s = self.s
         if not actors or len(set(actors)) != len(actors):
@@ -418,6 +506,19 @@ class Draft:
             waiting = s.waiting_since.setdefault(key, {})
             # 稳定排序保留同等待时间的抽签顺序。
             order.sort(key=lambda a: waiting.get(a, s.current_time))
+        denied = set()
+        if groups and not moving:
+            available = s.resources[key].capacity - len(s.resources[key].holders)
+            seen = set()
+            for a in order:
+                if a in seen:
+                    continue
+                unit = [b for b in order if groups.get(b, b) == groups.get(a, a)]
+                seen.update(unit)
+                if len(unit) > available:
+                    denied.update(unit)
+                else:
+                    available -= len(unit)
         for index, a in enumerate(order):
             if moving:
                 if (slots is not None and index >= slots) or not s.can_enter(a, key):
@@ -466,7 +567,7 @@ class Draft:
                 duration = durations[a]
                 r = s.resources[key]
                 self.emit("RESOURCE_REQUESTED", a, key, r.room_id, duration=duration)
-                if len(r.holders) >= r.capacity:
+                if a in denied or len(r.holders) >= r.capacity:
                     waiting.setdefault(a, s.current_time)
                     self.emit("RESOURCE_CONFLICT", a, key, r.room_id)
                     continue
@@ -487,7 +588,7 @@ class Draft:
         s.task_sequence = self.tasks.sequence
 
     def resolve_batch(
-        self, moves: dict[str, str], claims: dict[str, tuple[str, int]]
+        self, moves: dict[str, str], claims: dict[str, tuple[str, int]], groups=None
     ) -> dict[str, str]:
         """Only engine-bound choices. Freeze eligibility before any departure."""
         s = self.s
@@ -516,7 +617,7 @@ class Draft:
                     )
         for key in sorted({key for key, _ in claims.values()}):
             durations = {a: n for a, (k, n) in claims.items() if k == key}
-            self.compete(sorted(durations), key, durations)
+            self.compete(sorted(durations), key, durations, groups=groups)
             for a in durations:
                 outcomes[a] = (
                     "OK" if a in s.resources[key].holders else "RESOURCE_CONFLICT"
@@ -526,6 +627,8 @@ class Draft:
     def finish(self, e: Event) -> None:
         s = self.s
         a, key = e.actor_id, e.target_id
+        if e.event_type == "SOCIAL":
+            return
         if e.event_type == FREE:
             self.release(a, key, True)
         elif e.event_type == MOVE:
@@ -570,6 +673,10 @@ class Draft:
             if s.routines and s.current_time < self.cfg.end:
                 life.boundary(self, self.ask)
             if s.current_time == self.cfg.end:
+                if s.social:
+                    from .social import Batch
+
+                    Batch(self)
                 s.simulation_status = "finished"
                 self.emit("WORLD_FINISHED", control=True)
             if s.current_time == s.next_save:

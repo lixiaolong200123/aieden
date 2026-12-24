@@ -122,7 +122,9 @@
             "read",
             "alone",
             "wait",
-            "rest"
+            "rest",
+            "talk",
+            "walk"
           ],
           "title": "Activity",
           "type": "string"
@@ -146,7 +148,9 @@
             "read",
             "alone",
             "wait",
-            "rest"
+            "rest",
+            "talk",
+            "walk"
           ],
           "title": "Activity",
           "type": "string"

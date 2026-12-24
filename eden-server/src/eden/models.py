@@ -40,6 +40,7 @@ class Attachment(Model):
 
 
 class Profile(Model):
+    habit: Literal["work", "chore"] | None = None
     identity: Identity
     personality: Personality
     attachment: Attachment
@@ -118,7 +119,9 @@ class Record(Event):
     world_version: int
 
 
-Goal = Literal["sleep", "eat", "work", "chore", "read", "alone", "wait", "rest"]
+Goal = Literal[
+    "sleep", "eat", "work", "chore", "read", "alone", "wait", "rest", "talk", "walk"
+]
 
 
 class Item(Model):
@@ -154,6 +157,7 @@ class Fact(Model):
 
 
 class Routine(Model):
+    habit: Literal["work", "chore"] | None = None
     plan: DayPlan | None = None
     activity: Activity | None = None
     version: NonNegativeInt = 0
@@ -170,13 +174,74 @@ class Permit(Model):
     owner: str
     guest: str
     room: str
-    source: Literal["engine_test"]
+    source: Literal["engine_test", "knock"]
+    request: str | None = None
     issued: NonNegativeInt
     expires: PositiveInt
 
 
+class Proposal(Model):
+    key: str
+    sender: str
+    receiver: str
+    activity: str
+    room: str
+    made: int
+    due: int
+    until: int
+    deadline: int
+    previous: str | None = None
+    notified: list[str] = []
+    version: int = 1
+    status: Literal[
+        "pending", "accepted", "declined", "countered", "withdrawn", "expired"
+    ] = "pending"
+
+
+class Meeting(Model):
+    proposal: Proposal
+    participants: list[str]
+    going: list[str] = []
+    absent: list[str] = []
+    arrivals: dict[str, int] = {}
+    start: int | None = None
+    end: int | None = None
+    resource: str | None = None
+
+
+class Conversation(Model):
+    key: str
+    room: str
+    private: bool
+    members: list[str]
+    turns: int = 0
+    last: str | None = None
+    speaker: str
+    passes: int = 0
+    finish: str | None = None
+
+
+class Memory(Model):
+    fact: Fact
+    ordinal: int
+
+
+class Social(Model):
+    pending: dict[str, Proposal] = {}
+    meetings: dict[str, Meeting] = {}
+    chats: dict[str, Conversation] = {}
+    used: dict[str, int] = {}
+    seen: dict[str, list[str]] = {}
+    known: dict[str, dict[str, str]] = {}
+    cooldown: dict[str, int] = {}
+    memory: dict[str, list[Memory]] = {}
+    serial: dict[str, int] = {}
+    seeking: dict[str, str] = {}
+
+
 class WorldState(Model):
-    snapshot_version: Literal[2]
+    social: Social | None = None
+    snapshot_version: Literal[3]
     config_version: str
     config_digest: str
     world_id: str

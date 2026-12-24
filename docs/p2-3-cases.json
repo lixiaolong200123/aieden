@@ -1,0 +1,3349 @@
+{
+  "walk": {
+    "fixture": true,
+    "run_id": "89721bddcc9249269dbbe82e2111a76c",
+    "business": [
+      {
+        "event_id": "e3",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 3,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A01",
+        "payload": {
+          "from_room": "BEDROOM_A01",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 3
+      },
+      {
+        "event_id": "e4",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 4,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A02",
+        "payload": {
+          "from_room": "BEDROOM_A02",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 4
+      },
+      {
+        "event_id": "e5",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 5,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 5
+      },
+      {
+        "event_id": "e6",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 6,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 6
+      },
+      {
+        "event_id": "e7",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 7,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 7
+      },
+      {
+        "event_id": "e8",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 8,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 8
+      },
+      {
+        "event_id": "e9",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 9,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 2
+        },
+        "category": "business",
+        "world_version": 9
+      },
+      {
+        "event_id": "e10",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 10,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 2
+        },
+        "category": "business",
+        "world_version": 10
+      },
+      {
+        "event_id": "e11",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 11,
+        "actor_id": "A01",
+        "target_id": "GARDEN",
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "from_room": "LIVING_ROOM",
+          "to_room": "GARDEN",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 11
+      },
+      {
+        "event_id": "e12",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 12,
+        "actor_id": "A02",
+        "target_id": "GARDEN",
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "from_room": "LIVING_ROOM",
+          "to_room": "GARDEN",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 12
+      },
+      {
+        "event_id": "e13",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 13,
+        "actor_id": "A01",
+        "target_id": "GARDEN",
+        "location_id": "GARDEN",
+        "payload": {},
+        "category": "business",
+        "world_version": 13
+      },
+      {
+        "event_id": "e14",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 14,
+        "actor_id": "A02",
+        "target_id": "GARDEN",
+        "location_id": "GARDEN",
+        "payload": {},
+        "category": "business",
+        "world_version": 14
+      },
+      {
+        "event_id": "e15",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 15,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk"
+        },
+        "category": "business",
+        "world_version": 15
+      },
+      {
+        "event_id": "e16",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 16,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk"
+        },
+        "category": "business",
+        "world_version": 16
+      },
+      {
+        "event_id": "e17",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 17,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk",
+          "elapsed": 15
+        },
+        "category": "business",
+        "world_version": 17
+      },
+      {
+        "event_id": "e18",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 18,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "GARDEN",
+        "payload": {
+          "activity": "walk",
+          "elapsed": 15
+        },
+        "category": "business",
+        "world_version": 18
+      },
+      {
+        "event_id": "e19",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 19,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "GARDEN",
+        "payload": {
+          "from_room": "GARDEN",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 19
+      },
+      {
+        "event_id": "e20",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 20,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "GARDEN",
+        "payload": {
+          "from_room": "GARDEN",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 20
+      },
+      {
+        "event_id": "e21",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 21,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 21
+      },
+      {
+        "event_id": "e22",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 22,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 22
+      },
+      {
+        "event_id": "e23",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 23,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 23
+      },
+      {
+        "event_id": "e24",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 440,
+        "priority": 0,
+        "sequence_number": 24,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 24
+      },
+      {
+        "event_id": "e26",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 26,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 58
+        },
+        "category": "business",
+        "world_version": 26
+      },
+      {
+        "event_id": "e27",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 27,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 58
+        },
+        "category": "business",
+        "world_version": 27
+      },
+      {
+        "event_id": "e28",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 28,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 28
+      },
+      {
+        "event_id": "e29",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 498,
+        "priority": 0,
+        "sequence_number": 29,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 29
+      }
+    ],
+    "private": [
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 9,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "proposal",
+        "source_sequence": 6,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "walk",
+          "room": "GARDEN",
+          "made": 421,
+          "due": 423,
+          "until": 448,
+          "deadline": 436,
+          "previous": null,
+          "notified": [],
+          "version": 1,
+          "status": "pending"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 10,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "personal_fact",
+        "source_sequence": 6,
+        "body": {
+          "fact": {
+            "minute": 421,
+            "kind": "proposal",
+            "detail": "walk"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 11,
+        "owner_id": "A02",
+        "minute": 421,
+        "kind": "personal_fact",
+        "source_sequence": 6,
+        "body": {
+          "fact": {
+            "minute": 421,
+            "kind": "proposal",
+            "detail": "walk"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 12,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "decide",
+        "source_sequence": 6,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "invite"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 14,
+        "owner_id": "A02",
+        "minute": 421,
+        "kind": "decide",
+        "source_sequence": 6,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "quiet"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 20,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "proposal",
+        "source_sequence": 8,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "walk",
+          "room": "GARDEN",
+          "made": 421,
+          "due": 423,
+          "until": 448,
+          "deadline": 436,
+          "previous": null,
+          "notified": [
+            "A01",
+            "A02"
+          ],
+          "version": 1,
+          "status": "accepted"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 21,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "personal_fact",
+        "source_sequence": 8,
+        "body": {
+          "fact": {
+            "minute": 422,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 22,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "personal_fact",
+        "source_sequence": 8,
+        "body": {
+          "fact": {
+            "minute": 422,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 23,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "meeting",
+        "source_sequence": 8,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "agreed",
+          "due": 423
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 24,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "meeting",
+        "source_sequence": 8,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "agreed",
+          "due": 423
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 25,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "decide",
+        "source_sequence": 8,
+        "body": {
+          "reasons": [
+            "outgoing"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 26,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "decide",
+        "source_sequence": 8,
+        "body": {
+          "reasons": [
+            "invitation"
+          ],
+          "choice": "accept"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 29,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "meeting",
+        "source_sequence": 8,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "going"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 31,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "progress",
+        "source_sequence": 9,
+        "body": {
+          "goal": "read",
+          "remaining": 58,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 33,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "meeting",
+        "source_sequence": 9,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "going"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 35,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "progress",
+        "source_sequence": 10,
+        "body": {
+          "goal": "read",
+          "remaining": 58,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 37,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "decide",
+        "source_sequence": 10,
+        "body": {
+          "reasons": [
+            "appointment"
+          ],
+          "choice": "go"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 38,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "decide",
+        "source_sequence": 10,
+        "body": {
+          "reasons": [
+            "appointment"
+          ],
+          "choice": "go"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 45,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "meeting",
+        "source_sequence": 14,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "arrived"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 46,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "meeting",
+        "source_sequence": 14,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "arrived"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 47,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 48,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 51,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "meeting",
+        "source_sequence": 14,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "started",
+          "end": 439,
+          "resource": null
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 52,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "meeting",
+        "source_sequence": 14,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "started",
+          "end": 439,
+          "resource": null
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 57,
+        "owner_id": "A01",
+        "minute": 425,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 58,
+        "owner_id": "A02",
+        "minute": 425,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 61,
+        "owner_id": "A01",
+        "minute": 426,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 62,
+        "owner_id": "A02",
+        "minute": 426,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 65,
+        "owner_id": "A01",
+        "minute": 427,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 66,
+        "owner_id": "A02",
+        "minute": 427,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 69,
+        "owner_id": "A01",
+        "minute": 428,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 70,
+        "owner_id": "A02",
+        "minute": 428,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 73,
+        "owner_id": "A01",
+        "minute": 429,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 74,
+        "owner_id": "A02",
+        "minute": 429,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 77,
+        "owner_id": "A01",
+        "minute": 430,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 78,
+        "owner_id": "A02",
+        "minute": 430,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 81,
+        "owner_id": "A01",
+        "minute": 431,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 82,
+        "owner_id": "A02",
+        "minute": 431,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 85,
+        "owner_id": "A01",
+        "minute": 432,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 86,
+        "owner_id": "A02",
+        "minute": 432,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 89,
+        "owner_id": "A01",
+        "minute": 433,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 90,
+        "owner_id": "A02",
+        "minute": 433,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 93,
+        "owner_id": "A01",
+        "minute": 434,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 94,
+        "owner_id": "A02",
+        "minute": 434,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 97,
+        "owner_id": "A01",
+        "minute": 435,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 98,
+        "owner_id": "A02",
+        "minute": 435,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 101,
+        "owner_id": "A01",
+        "minute": 436,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 102,
+        "owner_id": "A02",
+        "minute": 436,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 105,
+        "owner_id": "A01",
+        "minute": 437,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 106,
+        "owner_id": "A02",
+        "minute": 437,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 109,
+        "owner_id": "A01",
+        "minute": 438,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 110,
+        "owner_id": "A02",
+        "minute": 438,
+        "kind": "decide",
+        "source_sequence": 16,
+        "body": {
+          "reasons": [
+            "participation"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 114,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "progress",
+        "source_sequence": 17,
+        "body": {
+          "goal": "walk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 116,
+        "owner_id": "A02",
+        "minute": 439,
+        "kind": "progress",
+        "source_sequence": 18,
+        "body": {
+          "goal": "walk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 117,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "meeting",
+        "source_sequence": 18,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "completed",
+          "by": null,
+          "arrivals": {
+            "A01": 424,
+            "A02": 424
+          },
+          "start": 424,
+          "end": 439,
+          "resource": null
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 118,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "personal_fact",
+        "source_sequence": 18,
+        "body": {
+          "fact": {
+            "minute": 439,
+            "kind": "meeting",
+            "detail": "completed"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 119,
+        "owner_id": "A02",
+        "minute": 439,
+        "kind": "meeting",
+        "source_sequence": 18,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "status": "completed",
+          "by": null,
+          "arrivals": {
+            "A01": 424,
+            "A02": 424
+          },
+          "start": 424,
+          "end": 439,
+          "resource": null
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 120,
+        "owner_id": "A02",
+        "minute": 439,
+        "kind": "personal_fact",
+        "source_sequence": 18,
+        "body": {
+          "fact": {
+            "minute": 439,
+            "kind": "meeting",
+            "detail": "completed"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 132,
+        "owner_id": "A01",
+        "minute": 498,
+        "kind": "progress",
+        "source_sequence": 26,
+        "body": {
+          "goal": "read",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "89721bddcc9249269dbbe82e2111a76c",
+        "ordinal": 134,
+        "owner_id": "A02",
+        "minute": 498,
+        "kind": "progress",
+        "source_sequence": 27,
+        "body": {
+          "goal": "read",
+          "remaining": 0,
+          "version": 1
+        }
+      }
+    ]
+  },
+  "decline": {
+    "fixture": true,
+    "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+    "business": [
+      {
+        "event_id": "e3",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 419,
+        "priority": 0,
+        "sequence_number": 3,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A01",
+        "payload": {
+          "from_room": "BEDROOM_A01",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 3
+      },
+      {
+        "event_id": "e4",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 419,
+        "priority": 0,
+        "sequence_number": 4,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A02",
+        "payload": {
+          "from_room": "BEDROOM_A02",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 4
+      },
+      {
+        "event_id": "e5",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 419,
+        "priority": 0,
+        "sequence_number": 5,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "BEDROOM_A03",
+        "payload": {
+          "activity": "alone"
+        },
+        "category": "business",
+        "world_version": 5
+      },
+      {
+        "event_id": "e7",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 7,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 7
+      },
+      {
+        "event_id": "e8",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 8,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 8
+      },
+      {
+        "event_id": "e9",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 9,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 9
+      },
+      {
+        "event_id": "e10",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 10,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 10
+      },
+      {
+        "event_id": "e11",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 438,
+        "priority": 0,
+        "sequence_number": 11,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "BEDROOM_A03",
+        "payload": {
+          "activity": "alone",
+          "elapsed": 19
+        },
+        "category": "business",
+        "world_version": 11
+      },
+      {
+        "event_id": "e12",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 438,
+        "priority": 0,
+        "sequence_number": 12,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A03",
+        "payload": {
+          "from_room": "BEDROOM_A03",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 12
+      },
+      {
+        "event_id": "e13",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 13,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 13
+      },
+      {
+        "event_id": "e14",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 439,
+        "priority": 0,
+        "sequence_number": 14,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 14
+      },
+      {
+        "event_id": "e16",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 480,
+        "priority": 0,
+        "sequence_number": 16,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 60
+        },
+        "category": "business",
+        "world_version": 16
+      },
+      {
+        "event_id": "e17",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 480,
+        "priority": 0,
+        "sequence_number": 17,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 60
+        },
+        "category": "business",
+        "world_version": 17
+      },
+      {
+        "event_id": "e18",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 480,
+        "priority": 0,
+        "sequence_number": 18,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 18
+      },
+      {
+        "event_id": "e19",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 480,
+        "priority": 0,
+        "sequence_number": 19,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "wait"
+        },
+        "category": "business",
+        "world_version": 19
+      }
+    ],
+    "private": [
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 17,
+        "owner_id": "A03",
+        "minute": 438,
+        "kind": "progress",
+        "source_sequence": 11,
+        "body": {
+          "goal": "alone",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 21,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "proposal",
+        "source_sequence": 13,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "walk",
+          "room": "GARDEN",
+          "made": 439,
+          "due": 441,
+          "until": 466,
+          "deadline": 454,
+          "previous": null,
+          "notified": [],
+          "version": 1,
+          "status": "pending"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 22,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "personal_fact",
+        "source_sequence": 13,
+        "body": {
+          "fact": {
+            "minute": 439,
+            "kind": "proposal",
+            "detail": "walk"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 23,
+        "owner_id": "A02",
+        "minute": 439,
+        "kind": "personal_fact",
+        "source_sequence": 13,
+        "body": {
+          "fact": {
+            "minute": 439,
+            "kind": "proposal",
+            "detail": "walk"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 24,
+        "owner_id": "A01",
+        "minute": 439,
+        "kind": "decide",
+        "source_sequence": 13,
+        "body": {
+          "reasons": [
+            "new_peer"
+          ],
+          "choice": "invite"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 25,
+        "owner_id": "A02",
+        "minute": 439,
+        "kind": "decide",
+        "source_sequence": 13,
+        "body": {
+          "reasons": [
+            "new_peer"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 26,
+        "owner_id": "A03",
+        "minute": 439,
+        "kind": "decide",
+        "source_sequence": 13,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 32,
+        "owner_id": "A02",
+        "minute": 440,
+        "kind": "proposal",
+        "source_sequence": 14,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "walk",
+          "room": "GARDEN",
+          "made": 439,
+          "due": 441,
+          "until": 466,
+          "deadline": 454,
+          "previous": null,
+          "notified": [
+            "A01",
+            "A02"
+          ],
+          "version": 1,
+          "status": "declined"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 33,
+        "owner_id": "A01",
+        "minute": 440,
+        "kind": "personal_fact",
+        "source_sequence": 14,
+        "body": {
+          "fact": {
+            "minute": 440,
+            "kind": "proposal",
+            "detail": "declined"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 34,
+        "owner_id": "A02",
+        "minute": 440,
+        "kind": "personal_fact",
+        "source_sequence": 14,
+        "body": {
+          "fact": {
+            "minute": 440,
+            "kind": "proposal",
+            "detail": "declined"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 35,
+        "owner_id": "A01",
+        "minute": 440,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "outgoing"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 36,
+        "owner_id": "A02",
+        "minute": 440,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "invitation",
+            "reminder"
+          ],
+          "choice": "decline"
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 40,
+        "owner_id": "A01",
+        "minute": 480,
+        "kind": "progress",
+        "source_sequence": 16,
+        "body": {
+          "goal": "read",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "a0a3e525393f4b6db4048b401b06cd6a",
+        "ordinal": 42,
+        "owner_id": "A02",
+        "minute": 480,
+        "kind": "progress",
+        "source_sequence": 17,
+        "body": {
+          "goal": "read",
+          "remaining": 0,
+          "version": 1
+        }
+      }
+    ]
+  },
+  "relay": {
+    "fixture": true,
+    "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+    "business": [
+      {
+        "event_id": "e3",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 3,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A01",
+        "payload": {
+          "from_room": "BEDROOM_A01",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 3
+      },
+      {
+        "event_id": "e4",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 4,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A03",
+        "payload": {
+          "from_room": "BEDROOM_A03",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 4
+      },
+      {
+        "event_id": "e5",
+        "event_type": "RESIDENT_MOVE_STARTED",
+        "scheduled_minute": 420,
+        "priority": 0,
+        "sequence_number": 5,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "BEDROOM_A02",
+        "payload": {
+          "from_room": "BEDROOM_A02",
+          "to_room": "LIVING_ROOM",
+          "duration_minutes": 1
+        },
+        "category": "business",
+        "world_version": 5
+      },
+      {
+        "event_id": "e7",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 7,
+        "actor_id": "A01",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 7
+      },
+      {
+        "event_id": "e8",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 8,
+        "actor_id": "A03",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 8
+      },
+      {
+        "event_id": "e9",
+        "event_type": "RESIDENT_MOVE_COMPLETED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 9,
+        "actor_id": "A02",
+        "target_id": "LIVING_ROOM",
+        "location_id": "LIVING_ROOM",
+        "payload": {},
+        "category": "business",
+        "world_version": 9
+      },
+      {
+        "event_id": "e10",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 10,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 10
+      },
+      {
+        "event_id": "e11",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 11,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 11
+      },
+      {
+        "event_id": "e12",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 421,
+        "priority": 0,
+        "sequence_number": 12,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 12
+      },
+      {
+        "event_id": "e13",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 13,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 13
+      },
+      {
+        "event_id": "e14",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 14,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 14
+      },
+      {
+        "event_id": "e15",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 15,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 15
+      },
+      {
+        "event_id": "e16",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 422,
+        "priority": 0,
+        "sequence_number": 16,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 16
+      },
+      {
+        "event_id": "e17",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 17,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 17
+      },
+      {
+        "event_id": "e18",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 18,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 18
+      },
+      {
+        "event_id": "e19",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 19,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 19
+      },
+      {
+        "event_id": "e20",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 423,
+        "priority": 0,
+        "sequence_number": 20,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 20
+      },
+      {
+        "event_id": "e21",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 21,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 21
+      },
+      {
+        "event_id": "e22",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 22,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 22
+      },
+      {
+        "event_id": "e23",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 23,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 23
+      },
+      {
+        "event_id": "e24",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 424,
+        "priority": 0,
+        "sequence_number": 24,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 24
+      },
+      {
+        "event_id": "e25",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 25,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 25
+      },
+      {
+        "event_id": "e26",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 26,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 26
+      },
+      {
+        "event_id": "e27",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 27,
+        "actor_id": "A01",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 27
+      },
+      {
+        "event_id": "e28",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 425,
+        "priority": 0,
+        "sequence_number": 28,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 28
+      },
+      {
+        "event_id": "e29",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 29,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 29
+      },
+      {
+        "event_id": "e30",
+        "event_type": "ACTIVITY_INTERRUPTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 30,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read",
+          "elapsed": 5
+        },
+        "category": "business",
+        "world_version": 30
+      },
+      {
+        "event_id": "e31",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 31,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 31
+      },
+      {
+        "event_id": "e32",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 426,
+        "priority": 0,
+        "sequence_number": 32,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 32
+      },
+      {
+        "event_id": "e33",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 33,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 33
+      },
+      {
+        "event_id": "e34",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 34,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 34
+      },
+      {
+        "event_id": "e35",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 35,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 35
+      },
+      {
+        "event_id": "e36",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 427,
+        "priority": 0,
+        "sequence_number": 36,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 36
+      },
+      {
+        "event_id": "e37",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 37,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 37
+      },
+      {
+        "event_id": "e38",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 38,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 38
+      },
+      {
+        "event_id": "e39",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 39,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 39
+      },
+      {
+        "event_id": "e40",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 428,
+        "priority": 0,
+        "sequence_number": 40,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk"
+        },
+        "category": "business",
+        "world_version": 40
+      },
+      {
+        "event_id": "e41",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 41,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 41
+      },
+      {
+        "event_id": "e42",
+        "event_type": "ACTIVITY_ENDED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 42,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "talk",
+          "elapsed": 1
+        },
+        "category": "business",
+        "world_version": 42
+      },
+      {
+        "event_id": "e43",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 43,
+        "actor_id": "A02",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 43
+      },
+      {
+        "event_id": "e44",
+        "event_type": "ACTIVITY_STARTED",
+        "scheduled_minute": 429,
+        "priority": 0,
+        "sequence_number": 44,
+        "actor_id": "A03",
+        "target_id": null,
+        "location_id": "LIVING_ROOM",
+        "payload": {
+          "activity": "read"
+        },
+        "category": "business",
+        "world_version": 44
+      }
+    ],
+    "private": [
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 13,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "proposal",
+        "source_sequence": 9,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "whisper",
+          "room": "LIVING_ROOM",
+          "made": 421,
+          "due": 422,
+          "until": 436,
+          "deadline": 436,
+          "previous": null,
+          "notified": [],
+          "version": 1,
+          "status": "pending"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 14,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "personal_fact",
+        "source_sequence": 9,
+        "body": {
+          "fact": {
+            "minute": 421,
+            "kind": "proposal",
+            "detail": "whisper"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 15,
+        "owner_id": "A02",
+        "minute": 421,
+        "kind": "personal_fact",
+        "source_sequence": 9,
+        "body": {
+          "fact": {
+            "minute": 421,
+            "kind": "proposal",
+            "detail": "whisper"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 16,
+        "owner_id": "A01",
+        "minute": 421,
+        "kind": "decide",
+        "source_sequence": 9,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "whisper"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 18,
+        "owner_id": "A02",
+        "minute": 421,
+        "kind": "decide",
+        "source_sequence": 9,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "quiet"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 20,
+        "owner_id": "A03",
+        "minute": 421,
+        "kind": "decide",
+        "source_sequence": 9,
+        "body": {
+          "reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "choice": "quiet"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 28,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "proposal",
+        "source_sequence": 12,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "sender": "A01",
+          "receiver": "A02",
+          "activity": "whisper",
+          "room": "LIVING_ROOM",
+          "made": 421,
+          "due": 422,
+          "until": 436,
+          "deadline": 436,
+          "previous": null,
+          "notified": [
+            "A01",
+            "A02"
+          ],
+          "version": 1,
+          "status": "accepted"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 29,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "personal_fact",
+        "source_sequence": 12,
+        "body": {
+          "fact": {
+            "minute": 422,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 30,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "personal_fact",
+        "source_sequence": 12,
+        "body": {
+          "fact": {
+            "minute": 422,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "55dbfd267f5a2c4f5cff"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 31,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "conversation",
+        "source_sequence": 12,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "room": "LIVING_ROOM",
+          "private": true,
+          "members": [
+            "A01",
+            "A02"
+          ],
+          "turns": 0,
+          "last": null,
+          "speaker": "A01",
+          "passes": 0,
+          "finish": null,
+          "reason": "opened"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 33,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "progress",
+        "source_sequence": 13,
+        "body": {
+          "goal": "read",
+          "remaining": 59,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 35,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "progress",
+        "source_sequence": 14,
+        "body": {
+          "goal": "read",
+          "remaining": 59,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 36,
+        "owner_id": "A01",
+        "minute": 422,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "outgoing"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 37,
+        "owner_id": "A02",
+        "minute": 422,
+        "kind": "decide",
+        "source_sequence": 14,
+        "body": {
+          "reasons": [
+            "invitation"
+          ],
+          "choice": "accept"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 45,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "progress",
+        "source_sequence": 17,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 47,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "progress",
+        "source_sequence": 18,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 48,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "utterance",
+        "source_sequence": 18,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "private": true,
+          "target": "A02",
+          "turn": 1,
+          "receivers": [
+            "A02"
+          ],
+          "form": "say",
+          "content": "a997af590826407ea3ba0b9c902a3e13",
+          "source": null
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 49,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "personal_fact",
+        "source_sequence": 18,
+        "body": {
+          "fact": {
+            "minute": 423,
+            "kind": "heard",
+            "detail": "094fce520d144ba994c0 说 a997af590826407ea3ba0b9c902a3e13"
+          },
+          "source": 48
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 50,
+        "owner_id": "A01",
+        "minute": 423,
+        "kind": "decide",
+        "source_sequence": 18,
+        "body": {
+          "reasons": [
+            "turn"
+          ],
+          "choice": "say"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 51,
+        "owner_id": "A02",
+        "minute": 423,
+        "kind": "decide",
+        "source_sequence": 18,
+        "body": {
+          "reasons": [
+            "listening"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 59,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "progress",
+        "source_sequence": 21,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 61,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "progress",
+        "source_sequence": 22,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 62,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "utterance",
+        "source_sequence": 22,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "private": true,
+          "target": "A01",
+          "turn": 2,
+          "receivers": [
+            "A01"
+          ],
+          "form": "bye",
+          "content": "goodbye",
+          "source": null
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 63,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "personal_fact",
+        "source_sequence": 22,
+        "body": {
+          "fact": {
+            "minute": 424,
+            "kind": "heard",
+            "detail": "b1ae2dda27572a783555 说 goodbye"
+          },
+          "source": 62
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 64,
+        "owner_id": "A01",
+        "minute": 424,
+        "kind": "decide",
+        "source_sequence": 22,
+        "body": {
+          "reasons": [
+            "listening"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 65,
+        "owner_id": "A02",
+        "minute": 424,
+        "kind": "decide",
+        "source_sequence": 22,
+        "body": {
+          "reasons": [
+            "turn"
+          ],
+          "choice": "bye"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 66,
+        "owner_id": "A03",
+        "minute": 424,
+        "kind": "decide",
+        "source_sequence": 22,
+        "body": {
+          "reasons": [
+            "reminder"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 74,
+        "owner_id": "A01",
+        "minute": 425,
+        "kind": "progress",
+        "source_sequence": 25,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 76,
+        "owner_id": "A02",
+        "minute": 425,
+        "kind": "progress",
+        "source_sequence": 26,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 77,
+        "owner_id": "A01",
+        "minute": 425,
+        "kind": "conversation",
+        "source_sequence": 26,
+        "body": {
+          "key": "55dbfd267f5a2c4f5cff",
+          "room": "LIVING_ROOM",
+          "private": true,
+          "members": [
+            "A01",
+            "A02"
+          ],
+          "turns": 2,
+          "last": "A02",
+          "speaker": "A01",
+          "passes": 0,
+          "finish": "natural",
+          "reason": "natural"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 78,
+        "owner_id": "A02",
+        "minute": 425,
+        "kind": "proposal",
+        "source_sequence": 26,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "sender": "A02",
+          "receiver": "A03",
+          "activity": "talk",
+          "room": "LIVING_ROOM",
+          "made": 425,
+          "due": 426,
+          "until": 440,
+          "deadline": 440,
+          "previous": null,
+          "notified": [],
+          "version": 1,
+          "status": "pending"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 79,
+        "owner_id": "A02",
+        "minute": 425,
+        "kind": "personal_fact",
+        "source_sequence": 26,
+        "body": {
+          "fact": {
+            "minute": 425,
+            "kind": "proposal",
+            "detail": "talk"
+          },
+          "source": "18c6480b770bb5353817"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 80,
+        "owner_id": "A03",
+        "minute": 425,
+        "kind": "personal_fact",
+        "source_sequence": 26,
+        "body": {
+          "fact": {
+            "minute": 425,
+            "kind": "proposal",
+            "detail": "talk"
+          },
+          "source": "18c6480b770bb5353817"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 81,
+        "owner_id": "A01",
+        "minute": 425,
+        "kind": "decide",
+        "source_sequence": 26,
+        "body": {
+          "reasons": [
+            "free_start"
+          ],
+          "choice": "quiet"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 83,
+        "owner_id": "A02",
+        "minute": 425,
+        "kind": "decide",
+        "source_sequence": 26,
+        "body": {
+          "reasons": [
+            "free_start"
+          ],
+          "choice": "talk"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 89,
+        "owner_id": "A03",
+        "minute": 426,
+        "kind": "proposal",
+        "source_sequence": 28,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "sender": "A02",
+          "receiver": "A03",
+          "activity": "talk",
+          "room": "LIVING_ROOM",
+          "made": 425,
+          "due": 426,
+          "until": 440,
+          "deadline": 440,
+          "previous": null,
+          "notified": [
+            "A02",
+            "A03"
+          ],
+          "version": 1,
+          "status": "accepted"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 90,
+        "owner_id": "A02",
+        "minute": 426,
+        "kind": "personal_fact",
+        "source_sequence": 28,
+        "body": {
+          "fact": {
+            "minute": 426,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "18c6480b770bb5353817"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 91,
+        "owner_id": "A03",
+        "minute": 426,
+        "kind": "personal_fact",
+        "source_sequence": 28,
+        "body": {
+          "fact": {
+            "minute": 426,
+            "kind": "proposal",
+            "detail": "accepted"
+          },
+          "source": "18c6480b770bb5353817"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 92,
+        "owner_id": "A02",
+        "minute": 426,
+        "kind": "conversation",
+        "source_sequence": 28,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "room": "LIVING_ROOM",
+          "private": false,
+          "members": [
+            "A02",
+            "A03"
+          ],
+          "turns": 0,
+          "last": null,
+          "speaker": "A02",
+          "passes": 0,
+          "finish": null,
+          "reason": "opened"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 94,
+        "owner_id": "A02",
+        "minute": 426,
+        "kind": "progress",
+        "source_sequence": 29,
+        "body": {
+          "goal": "read",
+          "remaining": 58,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 96,
+        "owner_id": "A03",
+        "minute": 426,
+        "kind": "progress",
+        "source_sequence": 30,
+        "body": {
+          "goal": "read",
+          "remaining": 55,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 97,
+        "owner_id": "A02",
+        "minute": 426,
+        "kind": "decide",
+        "source_sequence": 30,
+        "body": {
+          "reasons": [
+            "outgoing"
+          ],
+          "choice": "continue"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 98,
+        "owner_id": "A03",
+        "minute": 426,
+        "kind": "decide",
+        "source_sequence": 30,
+        "body": {
+          "reasons": [
+            "invitation"
+          ],
+          "choice": "accept"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 106,
+        "owner_id": "A02",
+        "minute": 427,
+        "kind": "progress",
+        "source_sequence": 33,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 108,
+        "owner_id": "A03",
+        "minute": 427,
+        "kind": "progress",
+        "source_sequence": 34,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 109,
+        "owner_id": "A02",
+        "minute": 427,
+        "kind": "utterance",
+        "source_sequence": 34,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "private": false,
+          "target": "A03",
+          "turn": 1,
+          "receivers": [
+            "A01",
+            "A03"
+          ],
+          "form": "relay",
+          "content": "a997af590826407ea3ba0b9c902a3e13",
+          "source": 49
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 110,
+        "owner_id": "A01",
+        "minute": 427,
+        "kind": "personal_fact",
+        "source_sequence": 34,
+        "body": {
+          "fact": {
+            "minute": 427,
+            "kind": "heard",
+            "detail": "b1ae2dda27572a783555 说 a997af590826407ea3ba0b9c902a3e13"
+          },
+          "source": 109
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 111,
+        "owner_id": "A03",
+        "minute": 427,
+        "kind": "personal_fact",
+        "source_sequence": 34,
+        "body": {
+          "fact": {
+            "minute": 427,
+            "kind": "heard",
+            "detail": "14757294f5b9d3ace0f0 说 a997af590826407ea3ba0b9c902a3e13"
+          },
+          "source": 109
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 112,
+        "owner_id": "A02",
+        "minute": 427,
+        "kind": "decide",
+        "source_sequence": 34,
+        "body": {
+          "reasons": [
+            "turn"
+          ],
+          "choice": "relay"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 113,
+        "owner_id": "A03",
+        "minute": 427,
+        "kind": "decide",
+        "source_sequence": 34,
+        "body": {
+          "reasons": [
+            "listening"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 121,
+        "owner_id": "A02",
+        "minute": 428,
+        "kind": "progress",
+        "source_sequence": 37,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 123,
+        "owner_id": "A03",
+        "minute": 428,
+        "kind": "progress",
+        "source_sequence": 38,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 124,
+        "owner_id": "A03",
+        "minute": 428,
+        "kind": "utterance",
+        "source_sequence": 38,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "private": false,
+          "target": "A02",
+          "turn": 2,
+          "receivers": [
+            "A01",
+            "A02"
+          ],
+          "form": "bye",
+          "content": "goodbye",
+          "source": null
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 125,
+        "owner_id": "A01",
+        "minute": 428,
+        "kind": "personal_fact",
+        "source_sequence": 38,
+        "body": {
+          "fact": {
+            "minute": 428,
+            "kind": "heard",
+            "detail": "1d9a495afeb9c5b9cab4 说 goodbye"
+          },
+          "source": 124
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 126,
+        "owner_id": "A02",
+        "minute": 428,
+        "kind": "personal_fact",
+        "source_sequence": 38,
+        "body": {
+          "fact": {
+            "minute": 428,
+            "kind": "heard",
+            "detail": "a80f5edc2a8fadff6ebf 说 goodbye"
+          },
+          "source": 124
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 127,
+        "owner_id": "A02",
+        "minute": 428,
+        "kind": "decide",
+        "source_sequence": 38,
+        "body": {
+          "reasons": [
+            "listening"
+          ],
+          "choice": "stay"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 128,
+        "owner_id": "A03",
+        "minute": 428,
+        "kind": "decide",
+        "source_sequence": 38,
+        "body": {
+          "reasons": [
+            "turn"
+          ],
+          "choice": "bye"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 136,
+        "owner_id": "A02",
+        "minute": 429,
+        "kind": "progress",
+        "source_sequence": 41,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 138,
+        "owner_id": "A03",
+        "minute": 429,
+        "kind": "progress",
+        "source_sequence": 42,
+        "body": {
+          "goal": "talk",
+          "remaining": 0,
+          "version": 1
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 139,
+        "owner_id": "A02",
+        "minute": 429,
+        "kind": "conversation",
+        "source_sequence": 42,
+        "body": {
+          "key": "18c6480b770bb5353817",
+          "room": "LIVING_ROOM",
+          "private": false,
+          "members": [
+            "A02",
+            "A03"
+          ],
+          "turns": 2,
+          "last": "A03",
+          "speaker": "A02",
+          "passes": 0,
+          "finish": "natural",
+          "reason": "natural"
+        }
+      },
+      {
+        "run_id": "6b145464ebfa44b5916ffdbe070d3f26",
+        "ordinal": 141,
+        "owner_id": "A03",
+        "minute": 429,
+        "kind": "decide",
+        "source_sequence": 42,
+        "body": {
+          "reasons": [
+            "free_start"
+          ],
+          "choice": "quiet"
+        }
+      }
+    ]
+  }
+}

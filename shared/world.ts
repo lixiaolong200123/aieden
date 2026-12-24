@@ -14,11 +14,11 @@ export type ActivityRecord = {
 };
 
 export type ActivityStart = {
-  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest";
+  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest" | "talk" | "walk";
 };
 
 export type ActivityStop = {
-  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest";
+  activity: "sleep" | "eat" | "work" | "chore" | "read" | "alone" | "wait" | "rest" | "talk" | "walk";
   elapsed: number;
 };
 

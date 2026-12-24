@@ -24,6 +24,8 @@ class Physiology(Model):
             "alone": [-36, 48],
             "wait": [-36, 48],
             "rest": [90, 36],
+            "talk": [-36, 48],
+            "walk": [-60, 60],
         }
     )
     initial_hunger: Unit = 0.0
@@ -45,7 +47,26 @@ class Physiology(Model):
         return self
 
 
+class SocialConfig(Model):
+    windows: list[Annotated[int, Field(ge=0, lt=1440)]] = Field(
+        default_factory=lambda: [660, 840, 1080]
+    )
+    reply_minutes: PositiveInt = 15
+    counter_limit: Annotated[int, Field(ge=0)] = 2
+    cooldown: PositiveInt = 60
+    turns: PositiveInt = 6
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.windows != sorted(set(self.windows)):
+            raise ValueError("社交时段必须递增")
+        return self
+
+
 class Simulation(Model):
+    social: SocialConfig = SocialConfig()
+    habit_seed: int | None = None
+    schedule_seed: int | None = None
     physiology: Physiology = Physiology()
     name: str
     population: PositiveInt

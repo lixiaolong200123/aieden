@@ -155,7 +155,7 @@ class Controller:
             except Conflict:
                 await self.changed.wait()
             except sqlite3.Error:
-                logging.getLogger(__name__).exception("自动推进未提交")
+                logging.getLogger(__name__).error("自动推进未提交")
                 await asyncio.sleep(1)
 
 
@@ -193,7 +193,7 @@ def app_for(c: Config) -> FastAPI:
 
     @app.exception_handler(KeyError)
     async def missing(_, exc):
-        return error(404, f"未找到 {exc}")
+        return error(404, "未找到资源")
 
     @app.exception_handler(Conflict)
     async def conflict(_, exc):

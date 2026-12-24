@@ -1,14 +1,20 @@
 """Offline providers. Only personal DTOs cross this boundary."""
 
+from hashlib import sha256
 from random import Random
 from typing import Literal
 
-from pydantic import PositiveInt
+from pydantic import Field, PositiveInt
 
 from .models import DayPlan, Fact, Item, Model, PhysicalState, Profile, WorldState
 
 
+def reference(a, b):
+    return sha256(f"{a!r}/{b!r}".encode()).hexdigest()[:20]
+
+
 class Peer(Model):
+    ref: str
     name: str
     activity: str
 
@@ -26,6 +32,7 @@ def observe(s: WorldState, a: str) -> PersonalObservation:
         room=k,
         peers=[
             Peer(
+                ref=reference(a, b),
                 name=s.residents[b].identity.name,
                 activity=s.residents[b].physical.current_activity,
             )
@@ -52,7 +59,14 @@ class Morning(Model):
 
 class ActionOption(Model):
     option_id: str
-    choice: Literal["continue", "postpone", "replace", "abandon", "wait"]
+    choice: str
+    peer: str | None = None
+    activity: str | None = None
+    room: str | None = None
+    window: list[int] = Field(default_factory=list)
+    request: str | None = None
+    deadline: int | None = None
+    content: str | None = None
     item: Item | None = None
     valid_at: int
     attempt: bool = False
@@ -70,9 +84,12 @@ class DecisionContext(Model):
     plan: DayPlan
     options: list[ActionOption]
     recent: list[Fact]
+    memories: list[Fact] = Field(default_factory=list)
+    draw: int | None = None
 
 
 class ActionIntent(Model):
+    text: str | None = Field(default=None, max_length=80)
     decision_id: str
     option_id: str
 
@@ -83,6 +100,7 @@ def build_options(
     minute: int,
     decision: str,
     cooldown: dict[str, int],
+    activity=None,
 ) -> list[ActionOption]:
     result = []
 
@@ -104,7 +122,21 @@ def build_options(
 
     current = plan.items[0]
     if (
-        current.earliest <= minute
+        activity
+        and activity.planned
+        and activity.version == plan.version
+        and activity.item == current
+        and activity.start <= minute < activity.end
+    ):
+        current = current.model_copy(update={"remaining": activity.end - minute})
+    elif activity and not activity.planned and activity.end > minute:
+        add(
+            "continue",
+            activity.item.model_copy(update={"remaining": activity.end - minute}),
+        )
+    if (
+        (not activity or activity.planned)
+        and current.earliest <= minute
         and minute + (current.remaining or current.duration) <= current.latest
         and cooldown.get(current.resource, 0) <= minute
     ):
@@ -214,21 +246,75 @@ class MockDecider:
                         return ActionIntent(
                             decision_id=c.decision_id, option_id=o.option_id
                         )
+        if c.draw is not None and not set(c.reasons) & {
+            "expired",
+            "conflict",
+            "unavailable",
+        }:
+            rng = Random(c.draw)
+            for group in (
+                ("exit", "stay", "say", "pass", "share", "relay", "bye"),
+                ("go", "cancel", "skip"),
+                ("accept", "decline", "counter", "silent", "allow", "enter"),
+                ("withdraw", "revoke"),
+                ("visit_stay", "leave"),
+                (
+                    "invite",
+                    "talk",
+                    "whisper",
+                    "join",
+                    "knock",
+                    "seek",
+                    "solitude",
+                    "quiet",
+                ),
+            ):
+                pool = [x for x in choices if x.choice in group]
+                if pool:
+                    if group[0] == "exit":
+                        speaking = [
+                            x for x in pool if x.choice in ("say", "share", "relay")
+                        ]
+                        if speaking and rng.random() < 0.8:
+                            pool = speaking
+                        elif not speaking and rng.random() < 0.97:
+                            pool = [x for x in pool if x.choice == "stay"] or pool
+                    elif group[0] == "go" and rng.random() < 0.85:
+                        pool = [x for x in pool if x.choice == "go"] or pool
+                    elif group[0] == "withdraw" and rng.random() < 0.95:
+                        continue
+                    elif group[0] == "invite":
+                        targets = sorted({x.peer for x in pool if x.peer})
+                        if targets and rng.random() < 0.6:
+                            peer = rng.choice(targets)
+                            pool = [x for x in pool if x.peer == peer]
+                        else:
+                            pool = [
+                                x for x in pool if x.choice in ("quiet", "solitude")
+                            ] or pool
+                    return ActionIntent(
+                        decision_id=c.decision_id, option_id=rng.choice(pool).option_id
+                    )
         preferred = (
             "replace"
             if any(x in c.reasons for x in ("unavailable", "expired", "conflict"))
             else "continue"
         )
-        o = next((x for x in choices if x.choice == preferred), choices[-1])
+        o = next(
+            (x for x in choices if x.choice == preferred),
+            next((x for x in choices if x.choice == "wait"), choices[-1]),
+        )
         return ActionIntent(decision_id=c.decision_id, option_id=o.option_id)
 
 
 def bind(c: DecisionContext, reply: object) -> ActionOption | None:
     try:
-        intent = ActionIntent.model_validate(reply)
+        intent = ActionIntent.model_validate(
+            reply.model_dump() if isinstance(reply, ActionIntent) else reply
+        )
     except ValueError:
         return None
-    return next(
+    option = next(
         (
             o
             for o in c.options
@@ -238,3 +324,9 @@ def bind(c: DecisionContext, reply: object) -> ActionOption | None:
         ),
         None,
     )
+
+    if intent.text is not None:
+        if not option or option.choice != "say":
+            return None
+        return option.model_copy(update={"content": intent.text})
+    return option

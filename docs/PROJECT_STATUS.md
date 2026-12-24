@@ -1,7 +1,5 @@
-# P2.1 与 P2.2 已实施，待总设计师审查
+# P2.3 已实施，等待总设计师审查
 
-保留 [P1 验收基线](P1_ACCEPTANCE_REPORT.md) 与 simulate。当前实现见 [验收报告](P2_1_P2_2_ACCEPTANCE_REPORT.md)。在根目录激活环境后执行 `python -m eden life --days 7 --seed 1` 可独立复验。默认离线，未引入模型客户端。
+显式 social 模式已接入个人观察、同批裁决、邀请与反提议、共同活动、公开会话、私语、敲门与有限转述。[验收报告](P2_3_ACCEPTANCE_REPORT.md) 记录实际复验、局限和 P3 接口。运行方法见 [README](../README.md)。
 
-- 引擎支持一次性许可、在途凭据、分支恢复、个人计划、活动积分、同批裁决和有来源的个人经历。旧版存档明确拒绝。详见 [架构](ARCHITECTURE.md) 与 [存储](DATABASE.md)。
-- [HTTP](API.md) 与 [WebSocket](PROTOCOL.md) 保持 v1。观察端和个人输入有不同的可见范围。公开生理字段使用固定兼容值。
-- 停在 P2.2。提醒仅可从引擎测试入口注入。未实现邀请、同意、对话、合作、正式关系评分、模型、计费或 Cocos 场景。
+保留 [P1](P1_ACCEPTANCE_REPORT.md) 和 [P2.1 / P2.2](P2_1_P2_2_ACCEPTANCE_REPORT.md) 的历史报告与产物。当前存档为 v3，展示协议为 v1。原库保持原样。停止在 P2.3，未接入真实模型、关系评分、训练、计费或 Cocos 场景。

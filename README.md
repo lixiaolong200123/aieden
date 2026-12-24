@@ -1,6 +1,23 @@
-# Project Eden · P2.2 离线仿真
+# Project Eden · P2.3 离线仿真
 
 12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
+
+## P2.3 社交实验
+
+在根目录激活 Python 3.11 环境后运行。默认使用独立临时 SQLite，退出后清理。social 仅显式启用。simulate、life、普通 init 和 HTTP create 均不会开启社交。无需模型密钥。
+
+```bash
+source .venv/bin/activate
+python -m eden social --days 7 --seed 1
+python -m eden social --days 30 --seed 1
+python scripts/social_acceptance.py --output-dir /tmp/eden-review
+python scripts/social_cases.py --output-dir /tmp/eden-review --example-dir /tmp/eden-review/examples
+python -m pytest -q
+```
+
+前两条仿真打印 JSON，可加 --trace 指定 A01 公开业务轨迹路径。--db 仅用于指定新的实验文件，避免复用旧库。两个脚本在指定目录写同名结果文件，默认写 docs 和 shared/examples/activity。案例导出需要测试依赖。参见 [验收报告](docs/P2_3_ACCEPTANCE_REPORT.md)、[机器统计](docs/p2-3-results.json)、[受控案例](docs/p2-3-cases.json)。
+
+configs/simulation.yaml 中的 social.windows 用零点后的分钟数指定每日评估时段起点，每段最多一次，空列表关闭主动机会。reply_minutes、counter_limit、cooldown、turns 控制答复期限、反提议上限、重复邀请冷却和发言上限。habit_seed 和 schedule_seed 为空时各自使用实验 seed 派生。可在 configs/residents.yaml 单个居民条目中与 identity 同级设置 habit 为 work 或 chore。固定习惯抽样种子时保持配置条目顺序不变。
 
 ## 居民自主生活
 
@@ -13,7 +30,7 @@ python -m eden life --days 30 --seed 1 --db data/life.db --trace data/A01.jsonl
 python scripts/life_acceptance.py
 ```
 
-验收脚本在临时目录执行六次仿真，禁止 socket 外连，重建 [原始统计](docs/p2-results.json) 和 [A01 七日记录](docs/p2-A01.jsonl)。查看 [P2 验收报告](docs/P2_1_P2_2_ACCEPTANCE_REPORT.md)。要在观察端看生活模式，用 `python -m eden init --life` 新建运行，再运行 serve 并调用 start。普通 init、HTTP create 和 simulate 继续使用 P1 模式。v2 读取器会拒绝旧 v1 存档，旧数据保持原样。
+验收脚本在临时目录执行六次仿真，禁止 socket 外连，重建 [原始统计](docs/p2-results.json) 和 [A01 七日记录](docs/p2-A01.jsonl)。查看 [P2 验收报告](docs/P2_1_P2_2_ACCEPTANCE_REPORT.md)。要在观察端看生活模式，用 `python -m eden init --life` 新建运行，再运行 serve 并调用 start。普通 init、HTTP create 和 simulate 继续使用 P1 模式。v3 读取器会拒绝旧 v1、v2 存档，旧数据保持原样。
 
 ## 快速启动
 
