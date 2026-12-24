@@ -37,8 +37,20 @@ def main() -> None:
     restore = subs.add_parser("restore")
     restore.add_argument("--source-run")
     restore.add_argument("--snapshot-id", default="latest")
+    smoke = subs.add_parser("deepseek-smoke")
+    modes = smoke.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true")
+    modes.add_argument("--paid", action="store_true")
+    smoke.add_argument("--max-microyuan", type=int)
+    smoke.add_argument("--max-attempts", type=int)
+    smoke.add_argument("--experiment")
     args = parser.parse_args()
     try:
+        if args.action == "deepseek-smoke":
+            from .smoke import main as smoke_main
+
+            print(json.dumps(smoke_main(args), ensure_ascii=False))
+            return
         c = load(args.config)
         match args.action:
             case "validate":

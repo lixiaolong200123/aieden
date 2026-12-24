@@ -55,3 +55,9 @@ MemoryStore 查询按 owner、kind 和私有上界使用现有索引，人物和
 attempts 以 attempt 为主键。logical、context、execution、run、mode 定位请求，day 为从实验起点算起的零基日。request 为紧凑请求，response 为经验证的标准化 JSON 回执，binding 校验来源与返回内容的一致性。唯一部分索引禁止同一执行两次完成。recovery 和 replay 索引只用于新账本。记录 rate、reserved、cost、input_units、output_units、status、reason、pid。金额为整数微元。
 
 预留用 BEGIN IMMEDIATE 在同一事务核算累计已结和未决费用、日额、次数和并发数。当前仅一个正式实验阶段，阶段额和总额都以整个实验库为范围。任何分支恢复都不会重置。held 表示在途，unknown 表示需核对，unsent 可释放，已知用量即使超额也照实入账。单进程重启发现其他 PID 的未闭合 fixture 记录，转入 unknown。仅可信本机可用 ledger.reconcile(attempt, (输入字节, 输出字节)) 补结算，不能补执行动作。不得并行启动多个世界写进程。摘要仅用于检测错配，不能防止具有本地数据库写权限的人伪造记录。
+
+## P3.2C 采用凭证与阶段账
+
+世界库增加 adoptions，主键为 (run_id,batch_id,logical)，adopted_attempt_id 唯一。branch_id、context 和 commit_sequence 记录分支、输入摘要及命令提交时的公开事件游标。该表与世界、存档、事件和私有日志同一事务写入。旧数据不补造采用行。回放只查显式来源 run 的采用行，再验证侧库尝试、请求正文、响应绑定和当前投影。缺项或多解报错。侧库新增 replay_sources，从回放尝试指向来源尝试。flash 表示合成传输，live_flash 表示实付路径，实付金额只查阶段库。请将世界库、侧库、阶段库及相关 WAL 一起保管。
+
+独立阶段库 flash.sqlite3 中 experiments 限制新标识与账本类型，charges 按 attempt 存授权实验、北京时间预算日、预留、估算、确认金额、费率、用量、模型标识与消息摘要。transitions 记录预留、派发、回执与核账状态。BEGIN IMMEDIATE 保护并发额度检查。跨运行累计采用确认金额优先、否则估算、再否则预留的口径。预留和未知项阻止继续派发。世界回滚、恢复与换实验标识均不清账。保留文件和备份是本机审计前提，本地管理员删除、替换数据库不在故障恢复保证之内。

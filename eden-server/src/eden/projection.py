@@ -101,7 +101,7 @@ class Projection:
         )
 
 
-def project(s, a, c, limit=32000, memory_limit=1200):
+def project(s, a, c, limit=32000, memory_limit=1200, *, personal=False):
     morning = isinstance(c, Morning)
     obs = c.observation
     rooms = {
@@ -141,6 +141,14 @@ def project(s, a, c, limit=32000, memory_limit=1200):
             },
         )
     else:
+        if personal:
+            resident = s.residents[a]
+            d["self"] = {
+                "name": resident.identity.name,
+                "habit": s.routines[a].habit,
+                "personality": resident.personality.model_dump(exclude_none=True),
+                "goals": list(dict.fromkeys(x.goal for x in c.plan.items)),
+            }
         groups = {}
         for i, o in enumerate(c.options, 1):
             ids.append(o.option_id)

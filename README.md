@@ -1,6 +1,21 @@
-# Project Eden · P3.2A / P3.2B 离线仿真
+# Project Eden · P3.2C 离线验收
 
-12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
+12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。普通服务、仿真和观察端保持离线。
+
+## P3.2C 预演与复验
+
+在仓库根目录运行。默认预演通过内存 HTTP 传输验证五次 A01 行动选择，临时库随预演结束清理。只传 `deepseek-smoke` 效果相同。实付缺少可信输入上界，保持关闭。不要在命令行输入凭据。
+
+```bash
+source .venv/bin/activate
+export PYTHONPATH="$PWD/eden-server/src"
+python -m eden deepseek-smoke --dry-run
+python -m pytest -q
+ruff check eden-server scripts
+python scripts/p32c_acceptance.py --output-dir "$(mktemp -d)"
+```
+
+[中文验收报告](docs/P3_2C_OFFLINE_ACCEPTANCE_REPORT.md) · [预演清单](reports/p32c/smoke.json) · [启停与核账](docs/CONFIGURATION.md#p32c-独立验证入口)。复验请指定空目录。历史世界没有采用记录时，回放会明确停止。
 
 ## P3.2A / P3.2B 离线验收
 

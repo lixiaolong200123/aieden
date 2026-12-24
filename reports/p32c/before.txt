@@ -1,0 +1,53 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_partial[False-True] ___________________________
+eden-server/tests/test_p32c.py:39: in test_partial
+    assert len(calls)==2
+E   assert 3 == 2
+___________________________ test_partial[True-True] ____________________________
+eden-server/tests/test_p32c.py:39: in test_partial
+    assert len(calls)==2
+E   assert 3 == 2
+__________________________ test_partial[False-False] ___________________________
+eden-server/tests/test_p32c.py:42: in test_partial
+    assert len(e.store.query("select distinct batch_id from adoptions where run_id=?",(e.state.run_id,)))==1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+eden-server/src/eden/persistence.py:111: in query
+    return [dict(row) for row in db.execute(sql, args)]
+                                 ^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: no such table: adoptions
+___________________________ test_partial[True-False] ___________________________
+eden-server/tests/test_p32c.py:42: in test_partial
+    assert len(e.store.query("select distinct batch_id from adoptions where run_id=?",(e.state.run_id,)))==1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+eden-server/src/eden/persistence.py:111: in query
+    return [dict(row) for row in db.execute(sql, args)]
+                                 ^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.OperationalError: no such table: adoptions
+__________________________________ test_over ___________________________________
+eden-server/tests/test_p32c.py:50: in test_over
+    assert v["warning"] and v["blocked"] and v["overrun_count"]==1
+E   assert (False)
+__________________________________ test_adopt __________________________________
+eden-server/tests/test_p32c.py:68: in test_adopt
+    replay(cfg,e)
+eden-server/tests/test_p32c.py:14: in replay
+    r.execute("life",actors=[A,B])
+eden-server/src/eden/engine.py:242: in execute
+    life.boundary(d, ask)
+eden-server/src/eden/life.py:221: in boundary
+    morning(d, a, ask)
+eden-server/src/eden/life.py:161: in morning
+    plan = ask("plan", {a: m})[a]
+           ^^^^^^^^^^^^^^^^^^^
+eden-server/src/eden/engine.py:193: in ask
+    raise Conflict(str(errors[min(errors)])) from None
+E   eden.core.Conflict: 回放来源缺失或输入不符
+=========================== short test summary info ============================
+FAILED eden-server/tests/test_p32c.py::test_partial[False-True] - assert 3 == 2
+FAILED eden-server/tests/test_p32c.py::test_partial[True-True] - assert 3 == 2
+FAILED eden-server/tests/test_p32c.py::test_partial[False-False] - sqlite3.Op...
+FAILED eden-server/tests/test_p32c.py::test_partial[True-False] - sqlite3.Ope...
+FAILED eden-server/tests/test_p32c.py::test_over - assert (False)
+FAILED eden-server/tests/test_p32c.py::test_adopt - eden.core.Conflict: 回放...
+6 failed in 0.37s

@@ -1,0 +1,125 @@
+{
+  "real_used_microyuan": 0,
+  "synthetic_maximum_reservation": 67584,
+  "participants": 3,
+  "routes": {
+    "A01": {
+      "plan": "mock",
+      "decide": "flash"
+    },
+    "A02": {
+      "plan": "mock",
+      "decide": "mock"
+    },
+    "A03": {
+      "plan": "mock",
+      "decide": "mock"
+    }
+  },
+  "cases": [
+    {
+      "case": "dual",
+      "seed": 1,
+      "minute": 422,
+      "trace": "fdd5797b535e3b7f48df12226bb15c81f72deab23e7edffe65ade72aa42d6140",
+      "replay": 9,
+      "order": [
+        "read",
+        "walk"
+      ],
+      "pick": 18,
+      "options": 19,
+      "before_chars": 3463,
+      "after_chars": 3637,
+      "before_bytes": 3471,
+      "after_bytes": 3649
+    },
+    {
+      "case": "dual",
+      "seed": 4,
+      "minute": 422,
+      "trace": "d42d79b2a078c0470e21eba467e836e02980f72244090fe23181cfe0fedf453a",
+      "replay": 9,
+      "order": [
+        "walk",
+        "read"
+      ],
+      "pick": 14,
+      "options": 19,
+      "before_chars": 3463,
+      "after_chars": 3636,
+      "before_bytes": 3471,
+      "after_bytes": 3648
+    },
+    {
+      "case": "reading",
+      "seed": 1,
+      "minute": 441,
+      "trace": "cd76469fdc367c96324ae0728853545528ae93a65d74ed559011b78f40522c23",
+      "replay": 8,
+      "pick": 12,
+      "options": 15,
+      "before_chars": 2479,
+      "after_chars": 2653,
+      "before_bytes": 2487,
+      "after_bytes": 2665
+    },
+    {
+      "case": "reading",
+      "seed": 1,
+      "minute": 441,
+      "trace": "f737e3a109b2246f9a2bbf9fca6d31adb2f3163ecd8ad8e438ca313d166bfd7c",
+      "replay": 10,
+      "pick": 14,
+      "options": 15,
+      "before_chars": 2479,
+      "after_chars": 2653,
+      "before_bytes": 2487,
+      "after_bytes": 2665
+    },
+    {
+      "case": "memory",
+      "seed": 1,
+      "minute": 457,
+      "trace": "fe4375a70f3b8611b5549f10c184759e18d1538da1398cd7ea87a0ff9dc1a4bd",
+      "replay": 35,
+      "pick": 1,
+      "options": 15,
+      "before_chars": 3441,
+      "after_chars": 3615,
+      "before_bytes": 3557,
+      "after_bytes": 3735
+    }
+  ],
+  "planned": 5,
+  "stage": {
+    "blocked": false,
+    "block_reasons": [],
+    "warning": true,
+    "near_limit": [
+      "attempts",
+      "experiment_attempts"
+    ],
+    "reconciliation_required": false,
+    "held": 0,
+    "unknown": 0,
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "attempts": 5,
+    "used": 15240,
+    "all_miss_estimates": 5,
+    "estimated": 15240,
+    "confirmed": 0,
+    "unconfirmed": 5,
+    "synthetic": true
+  },
+  "real_requests": 0,
+  "real_microyuan": 0,
+  "upper_bound": null,
+  "maximum_reservation": null,
+  "status": "不可发送",
+  "block_reasons": [
+    "缺少经验证的完整请求 token 上界"
+  ],
+  "synthetic_bound": 32768
+}

@@ -11,6 +11,7 @@ from .decisions import MockDecider, MockPlanner
 from .gateway import Gateway
 from .models import Permit, Record, Routine, Social, WorldState
 from .persistence import Store
+from .projection import digest
 from .world import Draft, check, create
 
 
@@ -25,6 +26,7 @@ class Engine:
         self.failures = {}
         self.store = Store(c.database.path)
         self.gateway = Gateway(self.store.path, c.llm)
+        self.gateway.ledger.world = self.store
         self._default = c.model_copy(deep=True)
         self._config = self._default
         self._state: WorldState | None = None
@@ -67,7 +69,7 @@ class Engine:
             if (
                 self.pending
                 and not switching
-                and command not in ("pause", "resume")
+                and command not in ("pause", "resume", "speed")
                 and (
                     self.active
                     or signature != self.pending
@@ -115,10 +117,26 @@ class Engine:
             ):
                 raise Conflict("即时调试命令仅用于独立场景")
 
+            adoptions = []
+            batch = None
+
             def ask(kind, contexts):
+                nonlocal batch
                 if not contexts:
                     return {}
                 g = self.gateway
+                if batch is None:
+                    # A whole command commits atomically, including all its decision times.
+                    origin = self._state.model_dump(
+                        mode="json",
+                        exclude={
+                            "world_version",
+                            "event_sequence",
+                            "simulation_status",
+                            "speed",
+                        },
+                    )
+                    batch = digest([origin, signature])
 
                 def prepare(a):
                     return g.prepare(
@@ -126,7 +144,7 @@ class Engine:
                         a,
                         contexts[a],
                         kind,
-                        previous[1],
+                        batch,
                         signature,
                         c.simulation.start,
                         c.simulation.social.memory_chars,
@@ -155,7 +173,7 @@ class Engine:
 
                 def invoke(a):
                     return g.invoke(
-                        s, contexts[a], kind, requests[a], provider, current
+                        s, contexts[a], kind, requests[a], provider, current, self.lock
                     )
 
                 responses = {}
@@ -191,7 +209,11 @@ class Engine:
                         key = requests[a].execution
                         self.failures[key] = self.failures.get(key, 0) + 1
                     raise Conflict(str(errors[min(errors)])) from None
-                return responses
+                for a, (reply, attempt) in responses.items():
+                    r = requests[a]
+                    if attempt:
+                        adoptions.append((batch, r.logical, r.context, attempt))
+                return {a: x[0] for a, x in responses.items()}
 
             d.ask = ask
             if command in ("create", "restore"):
@@ -297,8 +319,14 @@ class Engine:
             else:
                 raise ValueError("未知命令")
             check(s, c.simulation.physiology)
-            self.store.commit(s, c, d.events, d.saves, previous, parent, d.audit)
-            if switching or signature == self.pending or command in ("pause", "resume"):
+            self.store.commit(
+                s, c, d.events, d.saves, previous, parent, d.audit, adoptions
+            )
+            if (
+                switching
+                or signature == self.pending
+                or command in ("pause", "resume", "speed")
+            ):
                 self.failures.clear()
                 self.answers.clear()
                 self.pending = self.active = None

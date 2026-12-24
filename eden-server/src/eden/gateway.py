@@ -1,4 +1,4 @@
-"""Synchronous, strictly local decision gateway. No live transport."""
+"""Offline by default. The smoke CLI installs the restricted adapter."""
 
 import asyncio
 import json
@@ -23,6 +23,7 @@ class Request:
     run: str
     day: int
     view: Projection
+    body: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -43,13 +44,27 @@ class Gateway:
         self.policy = LLM.model_validate(settings.model_dump())
         self.ledger = Ledger(path, self.policy)
         self.fixture = None
+        self.adapter = None
+        self.smoke_replay = False
 
     def prepare(self, s, a, c, kind, version, command, start, memory_limit):
         p = self.policy
-        view = project(s, a, c, p.request_chars, memory_limit)
+        flash = (
+            (self.adapter is not None or self.smoke_replay)
+            and a == "A01"
+            and kind == "decide"
+        )
+        view = project(s, a, c, p.request_chars, memory_limit, personal=flash)
+        body = None
+        extra = []
+        if flash:
+            from .deepseek import build, metadata
+
+            body = build(view, c)
+            extra = [metadata(body)]
         logical = digest([kind, a, c.minute, c.version])
         context = digest(
-            [view.semantic, p.model, p.prompt, p.temperature, p.max_output]
+            [view.semantic, p.model, p.prompt, p.temperature, p.max_output, *extra]
         )
         execution = digest(
             [
@@ -61,10 +76,17 @@ class Gateway:
                 command,
                 p.provider,
                 p.source,
+                self.adapter.stage.policy.synthetic if body and self.adapter else None,
             ]
         )
         return Request(
-            logical, context, execution, s.run_id, (c.minute - start) // 1440, view
+            logical,
+            context,
+            execution,
+            s.run_id,
+            (c.minute - start) // 1440,
+            view,
+            body,
         )
 
     def validate(self, s, c, kind, r, data):
@@ -73,7 +95,7 @@ class Gateway:
         result = r.view.decode(c, data)
         return life.validate_plan(s, c, result) if kind == "plan" else result
 
-    def invoke(self, s, c, kind, r, mock, current):
+    def invoke(self, s, c, kind, r, mock, current, lock):
         p = self.policy
         ledger = self.ledger
         cached = ledger.lookup(r)
@@ -84,18 +106,28 @@ class Gateway:
             except (ValueError, TypeError, KeyError):
                 raise Conflict("历史响应不合法") from None
             if p.provider == "replay" and cached["mode"] != "replay":
-                attempt = ledger.reserve(r)
+                attempt = ledger.reserve(r, source_attempt=cached["attempt"])
                 ledger.finish(attempt, "completed", response=compact(data))
-            return answer
+            else:
+                attempt = cached["attempt"]
+            return answer, attempt
         if p.provider == "replay":
             raise Conflict("回放缺失")
         for retry in range(p.retries + 1):
             if not current():
                 raise Conflict("批次响应已失效")
-            attempt = ledger.reserve(r)
+            attempt = ledger.reserve(
+                r, live=r.body is not None and not self.adapter.stage.policy.synthetic
+            )
             stamp = (r.execution, r.context, attempt)
             usage = None
-            if p.provider == "fixture":
+            if r.body is not None:
+                try:
+                    data = self.adapter.dispatch(attempt, r.body, len(r.view.ids))
+                except Conflict:
+                    ledger.finish(attempt, "error")
+                    raise
+            elif p.provider == "fixture":
                 if self.fixture is None:
                     ledger.finish(attempt, "unsent")
                     raise Conflict("缺少离线夹具")
@@ -168,18 +200,20 @@ class Gateway:
                     ):
                         raise Conflict("响应错配或计划无效") from None
                     # Preserve legacy Mock's explicit invalid/technical outcome.
-                    return None
+                    return None, None
             try:
                 answer = self.validate(s, c, kind, r, data)
             except (ValueError, TypeError, AttributeError):
                 ledger.finish(attempt, "invalid", usage)
-                if p.provider == "mock" and kind == "decide":
-                    return None
+                if r.body is None and p.provider == "mock" and kind == "decide":
+                    return None, None
                 raise Conflict("无效模型输出") from None
-            if not current():
-                ledger.finish(attempt, "expired", usage)
-                raise Conflict("批次响应已失效")
-            if not ledger.finish(attempt, "completed", usage, compact(data)):
-                raise Conflict("重复响应")
-            return answer
+            # A control commit cannot interleave validity and completion.
+            with lock:
+                if not current():
+                    ledger.finish(attempt, "expired", usage)
+                    raise Conflict("批次响应已失效")
+                if not ledger.finish(attempt, "completed", usage, compact(data)):
+                    raise Conflict("重复响应")
+            return answer, attempt
         raise Conflict("重试耗尽")

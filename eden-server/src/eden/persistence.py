@@ -10,6 +10,11 @@ DDL = """
 CREATE TABLE IF NOT EXISTS runs(
  run_id TEXT PRIMARY KEY,branch_id TEXT,world_id TEXT,parent_snapshot TEXT,
  config_digest TEXT,config_json TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS adoptions(
+ run_id TEXT REFERENCES runs, branch_id TEXT, batch_id TEXT, logical TEXT,
+ context TEXT, adopted_attempt_id TEXT UNIQUE NOT NULL, commit_sequence INTEGER,
+ PRIMARY KEY(run_id,batch_id,logical));
+CREATE INDEX IF NOT EXISTS adopted ON adoptions(run_id,logical,context);
 CREATE TABLE IF NOT EXISTS simulation_metadata(
  run_id TEXT PRIMARY KEY REFERENCES runs,version INTEGER,state TEXT);
 CREATE TABLE IF NOT EXISTS world_snapshots(
@@ -54,6 +59,7 @@ class Store:
         previous: tuple | None,
         parent: str | None,
         audit=(),
+        adoptions=(),
     ) -> None:
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -77,6 +83,13 @@ class Store:
             db.execute(
                 "INSERT OR REPLACE INTO simulation_metadata VALUES(?,?,?)",
                 (s.run_id, s.world_version, s.model_dump_json()),
+            )
+            db.executemany(
+                "INSERT INTO adoptions VALUES(?,?,?,?,?,?,?)",
+                [
+                    (s.run_id, s.branch_id, *item, s.event_sequence)
+                    for item in adoptions
+                ],
             )
             for table in TABLES:
                 db.executemany(
