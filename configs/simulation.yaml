@@ -3,7 +3,7 @@ simulation:
   name: Project Eden
   habit_seed: null
   schedule_seed: null
-  social: {windows: [660, 840, 1080], reply_minutes: 15, counter_limit: 2, cooldown: 60, turns: 6}
+  social: {memory_chars: 1200, windows: [660, 840, 1080], reply_minutes: 15, counter_limit: 2, cooldown: 60, turns: 6}
   physiology:
     initial_energy: 1.0
     initial_hunger: 0.0

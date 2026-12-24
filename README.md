@@ -1,8 +1,21 @@
-# Project Eden · P2.3 离线仿真
+# Project Eden · P3.1 离线仿真
 
 12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。没有模型客户端、付费入口或图形场景。
 
-## P2.3 社交实验
+## P3.1 社会记忆与认知
+
+使用 Python 3.11 和本地 Mock。以下命令在仓库根目录运行，验收使用临时 SQLite 并拦截网络连接。
+
+```bash
+source .venv/bin/activate
+export PYTHONPATH="$PWD/eden-server/src"
+python -m pytest -q
+python scripts/p31_acceptance.py --output-dir reports/p31
+```
+
+[验收报告](docs/P3_1_ACCEPTANCE_REPORT.md) · [六次实验](docs/p31-results.json) · [脱敏轨迹](docs/p31-cases.json)。social.memory_chars 默认限制个人经历摘要为 1,200 个 Unicode 字符。个人经历和审计均留在服务端，观察协议仍是 v1。旧存档请保留，v4 应在独立实验库运行。历史验收脚本请始终指定新的输出目录，复现 P2.3 数值需使用对应提交。
+
+## 社交实验与 P2.3 历史材料
 
 在根目录激活 Python 3.11 环境后运行。默认使用独立临时 SQLite，退出后清理。social 仅显式启用。simulate、life、普通 init 和 HTTP create 均不会开启社交。无需模型密钥。
 
@@ -30,7 +43,7 @@ python -m eden life --days 30 --seed 1 --db data/life.db --trace data/A01.jsonl
 python scripts/life_acceptance.py
 ```
 
-验收脚本在临时目录执行六次仿真，禁止 socket 外连，重建 [原始统计](docs/p2-results.json) 和 [A01 七日记录](docs/p2-A01.jsonl)。查看 [P2 验收报告](docs/P2_1_P2_2_ACCEPTANCE_REPORT.md)。要在观察端看生活模式，用 `python -m eden init --life` 新建运行，再运行 serve 并调用 start。普通 init、HTTP create 和 simulate 继续使用 P1 模式。v3 读取器会拒绝旧 v1、v2 存档，旧数据保持原样。
+验收脚本在临时目录执行六次仿真，禁止 socket 外连，重建 [原始统计](docs/p2-results.json) 和 [A01 七日记录](docs/p2-A01.jsonl)。查看 [P2 验收报告](docs/P2_1_P2_2_ACCEPTANCE_REPORT.md)。要在观察端看生活模式，用 `python -m eden init --life` 新建运行，再运行 serve 并调用 start。普通 init、HTTP create 和 simulate 继续使用 P1 模式。v4 读取器会拒绝旧 v1、v2、v3 存档，旧数据保持原样。
 
 ## 快速启动
 

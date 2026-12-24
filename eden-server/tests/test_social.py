@@ -62,6 +62,7 @@ def walk(c):
 
 def test_walk_exit(cfg):
     e = setup(cfg, lambda c: "exit" if c.minute == 430 and c.actor_id == B else walk(c))
+    e.execute("remind", actor=B, minute=430)
     e.execute("advance", target=500)
     assert segments(e, "walk") == [(430, 6)] * 2
     assert segments(e, "read") == [(423, 2)] * 2 + [(489, 58)] * 2
@@ -361,6 +362,7 @@ def test_resource_continuation(cfg):
         return walk(c)
 
     e = setup(cfg, policy)
+    e.execute("remind", actor=A, minute=431)
     e.execute("advance", target=430)
     assert e.state.resources["DESK"].acquired_at == {A: 424, B: 424}
     assert e.state.resources["DESK"].release_at == {A: 444, B: 444}

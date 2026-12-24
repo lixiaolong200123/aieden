@@ -4,7 +4,7 @@ from hashlib import sha256
 from random import Random
 from typing import Literal
 
-from pydantic import Field, PositiveInt
+from pydantic import Field, PositiveInt, model_serializer
 
 from .models import DayPlan, Fact, Item, Model, PhysicalState, Profile, WorldState
 
@@ -47,7 +47,13 @@ def observe(s: WorldState, a: str) -> PersonalObservation:
     )
 
 
-class Morning(Model):
+class CognitiveInput(Model):
+    episodes: list[dict] = Field(default_factory=list)
+    commitments: list[dict] = Field(default_factory=list)
+    truncated: bool = False
+
+
+class Morning(CognitiveInput):
     profile: Profile
     home: str
     habit: Literal["work", "chore"]
@@ -58,13 +64,25 @@ class Morning(Model):
 
 
 class ActionOption(Model):
+    @model_serializer(mode="wrap")
+    def compact(self, handler):
+        return {
+            k: v
+            for k, v in handler(self).items()
+            if v is not None and v != [] and v is not False
+        }
+
     option_id: str
+    recall: str | None = None
+    listen: bool = False
+    leave_after: PositiveInt | None = None
     choice: str
     peer: str | None = None
     activity: str | None = None
     room: str | None = None
     window: list[int] = Field(default_factory=list)
     request: str | None = None
+    proposal_version: int | None = None
     deadline: int | None = None
     content: str | None = None
     item: Item | None = None
@@ -72,10 +90,10 @@ class ActionOption(Model):
     attempt: bool = False
 
 
-class DecisionContext(Model):
+class DecisionContext(CognitiveInput):
     decision_id: str
     batch_id: str
-    actor_id: str
+    actor_id: str = Field(exclude=True)
     minute: int
     version: int
     reasons: list[str]
@@ -92,6 +110,9 @@ class ActionIntent(Model):
     text: str | None = Field(default=None, max_length=80)
     decision_id: str
     option_id: str
+    recall: str | None = None
+    listen: bool = False
+    leave_after: PositiveInt | None = None
 
 
 def build_options(
@@ -325,8 +346,21 @@ def bind(c: DecisionContext, reply: object) -> ActionOption | None:
         None,
     )
 
+    if intent.recall and option:
+        option = option.model_copy(update={"recall": intent.recall})
+    if intent.listen and option:
+        option = option.model_copy(update={"listen": True})
+    if intent.leave_after is not None:
+        if (
+            not option
+            or option.choice != "go"
+            or option.activity == "eat"
+            or intent.text is not None
+        ):
+            return None
+        return option.model_copy(update={"leave_after": intent.leave_after})
     if intent.text is not None:
-        if not option or option.choice != "say":
+        if not option or option.choice not in ("say", "relay"):
             return None
         return option.model_copy(update={"content": intent.text})
     return option

@@ -199,6 +199,8 @@ class Proposal(Model):
 
 
 class Meeting(Model):
+    leave_after: dict[str, int] = {}
+    review: dict[str, int] = {}
     proposal: Proposal
     participants: list[str]
     going: list[str] = []
@@ -210,6 +212,7 @@ class Meeting(Model):
 
 
 class Conversation(Model):
+    alerts: list[str] = []
     key: str
     room: str
     private: bool
@@ -222,11 +225,14 @@ class Conversation(Model):
 
 
 class Memory(Model):
+    content: str | None = None
     fact: Fact
     ordinal: int
 
 
 class Social(Model):
+    recall: dict[str, str] = {}
+    agenda: dict[str, dict[str, dict]] = {}
     pending: dict[str, Proposal] = {}
     meetings: dict[str, Meeting] = {}
     chats: dict[str, Conversation] = {}
@@ -241,7 +247,7 @@ class Social(Model):
 
 class WorldState(Model):
     social: Social | None = None
-    snapshot_version: Literal[3]
+    snapshot_version: Literal[4]
     config_version: str
     config_digest: str
     world_id: str

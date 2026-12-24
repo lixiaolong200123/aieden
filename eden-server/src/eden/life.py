@@ -2,6 +2,7 @@
 
 from random import Random
 
+from . import memory
 from .core import Conflict
 from .decisions import DecisionContext, Morning, bind, build_options, observe
 from .models import Activity, DayPlan, Item, Profile, RuntimeState
@@ -156,6 +157,7 @@ def morning(d, a, ask):
             f"{s.seed if d.cfg.schedule_seed is None else d.cfg.schedule_seed}/schedule/{a}/{r.version + 1}"
         ).getrandbits(63),
     )
+    memory.build(d, a, m)
     plan = ask("plan", {a: m})[a]
     r.version = m.version
     r.plan = plan
@@ -214,11 +216,7 @@ def boundary(d, ask):
     ready = []
     for a, r in sorted(s.routines.items()):
         p = s.residents[a]
-        if p.physical.destination_id or (
-            r.activity
-            and not r.activity.interruptible
-            and not (social and a in social.busy and not r.activity.planned)
-        ):
+        if p.physical.destination_id or (r.activity and not r.activity.interruptible):
             continue
         if not r.plan:
             morning(d, a, ask)
@@ -233,7 +231,9 @@ def boundary(d, ask):
             social.prepare(a)
         if r.reasons and r.last_decision != t:
             obs = observe(s, a)
-            decision = f"{batch}/{a}"
+            if social:
+                batch = memory.reference(a, ("batch", t, r.version))
+            decision = memory.reference(a, batch) if social else f"{batch}/{a}"
             contexts[a] = DecisionContext(
                 decision_id=decision,
                 batch_id=batch,
@@ -249,6 +249,7 @@ def boundary(d, ask):
             ).model_copy(deep=True)
             if social:
                 social.extend(contexts[a])
+                memory.build(d, a, contexts[a])
         if not r.activity or a in contexts:
             ready.append(a)
     # Collect every reply before applying any choice.
@@ -259,6 +260,7 @@ def boundary(d, ask):
     starts = {}
     if social:
         social.resolve(contexts, choices, moves, starts, claims)
+        ready.extend(sorted(social.resumed - set(ready)))
     for a in ready:
         r = s.routines[a]
         room = s.position(a).location_id

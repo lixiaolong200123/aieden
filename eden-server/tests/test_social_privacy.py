@@ -303,6 +303,7 @@ def test_exit_priority(cfg):
         return whisper(c)
 
     e = setup(cfg, policy, (A, B, C))
+    e.execute("remind", actor=B, minute=423)
     e.execute("advance", target=423)
     assert not rows(e, "utterance")
     assert rows(e, "conversation")[-1][2]["reason"] == "exit"

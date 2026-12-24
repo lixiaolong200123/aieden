@@ -1,0 +1,675 @@
+{
+  "python": "3.11.18 (main, Dec 15 2026, 20:34:43) [Clang 23.1.3 ]",
+  "network_attempts": 0,
+  "runs": [
+    {
+      "seed": 1,
+      "days": 7,
+      "digest": "0d117b6088d3a65d1556dfd89e2284a82bc110184e9a01957fde901cf1c14728",
+      "calls": {
+        "plan": {
+          "total": 89,
+          "mean": 1.05952,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 752,
+          "mean": 8.95238,
+          "p95": 26,
+          "max": 34
+        },
+        "local": {
+          "total": 4149,
+          "mean": 49.39286,
+          "p95": 59,
+          "max": 70
+        },
+        "potential": {
+          "total": 841,
+          "mean": 10.0119,
+          "p95": 28,
+          "max": 35
+        },
+        "life_change": {
+          "total": 177,
+          "mean": 2.10714,
+          "p95": 5,
+          "max": 10
+        },
+        "contact": {
+          "total": 153,
+          "mean": 1.82143,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 42,
+          "mean": 0.5,
+          "p95": 2,
+          "max": 3
+        },
+        "speech": {
+          "total": 14,
+          "mean": 0.16667,
+          "p95": 1,
+          "max": 3
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 169,
+        "new_peer": 233,
+        "free_start": 59,
+        "visitor": 9,
+        "permission": 12,
+        "visit": 6,
+        "outgoing": 36,
+        "invitation": 33,
+        "appointment": 13,
+        "participation": 192,
+        "wake": 77,
+        "expired": 8,
+        "listening": 15,
+        "turn": 15
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 153,
+        "opportunities": 252,
+        "actions": {
+          "ROOM_FULL": 168,
+          "knock": 34,
+          "inactive": 99,
+          "responses": 42,
+          "admitted": 6,
+          "invite": 24,
+          "seek": 79,
+          "search_missed": 63,
+          "HOST_REQUIRED": 1,
+          "search_found": 16,
+          "whisper": 6,
+          "silence": 14,
+          "talk": 10,
+          "public": 14
+        },
+        "main_denominator": 149,
+        "meeting_events": {
+          "cancelled": 1,
+          "started": 5,
+          "exit": 2,
+          "completed": 3,
+          "no_show": 1
+        }
+      },
+      "seconds": 1.3856
+    },
+    {
+      "seed": 1,
+      "days": 7,
+      "digest": "0d117b6088d3a65d1556dfd89e2284a82bc110184e9a01957fde901cf1c14728",
+      "calls": {
+        "plan": {
+          "total": 89,
+          "mean": 1.05952,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 752,
+          "mean": 8.95238,
+          "p95": 26,
+          "max": 34
+        },
+        "local": {
+          "total": 4149,
+          "mean": 49.39286,
+          "p95": 59,
+          "max": 70
+        },
+        "potential": {
+          "total": 841,
+          "mean": 10.0119,
+          "p95": 28,
+          "max": 35
+        },
+        "life_change": {
+          "total": 177,
+          "mean": 2.10714,
+          "p95": 5,
+          "max": 10
+        },
+        "contact": {
+          "total": 153,
+          "mean": 1.82143,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 42,
+          "mean": 0.5,
+          "p95": 2,
+          "max": 3
+        },
+        "speech": {
+          "total": 14,
+          "mean": 0.16667,
+          "p95": 1,
+          "max": 3
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 169,
+        "new_peer": 233,
+        "free_start": 59,
+        "visitor": 9,
+        "permission": 12,
+        "visit": 6,
+        "outgoing": 36,
+        "invitation": 33,
+        "appointment": 13,
+        "participation": 192,
+        "wake": 77,
+        "expired": 8,
+        "listening": 15,
+        "turn": 15
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 153,
+        "opportunities": 252,
+        "actions": {
+          "ROOM_FULL": 168,
+          "knock": 34,
+          "inactive": 99,
+          "responses": 42,
+          "admitted": 6,
+          "invite": 24,
+          "seek": 79,
+          "search_missed": 63,
+          "HOST_REQUIRED": 1,
+          "search_found": 16,
+          "whisper": 6,
+          "silence": 14,
+          "talk": 10,
+          "public": 14
+        },
+        "main_denominator": 149,
+        "meeting_events": {
+          "cancelled": 1,
+          "started": 5,
+          "exit": 2,
+          "completed": 3,
+          "no_show": 1
+        }
+      },
+      "seconds": 1.393
+    },
+    {
+      "seed": 2,
+      "days": 7,
+      "digest": "ae8b088e1a934db1e988481f4914848907d85f6c6d6439f3d826adc531e872c1",
+      "calls": {
+        "plan": {
+          "total": 89,
+          "mean": 1.05952,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 695,
+          "mean": 8.27381,
+          "p95": 30,
+          "max": 36
+        },
+        "local": {
+          "total": 4112,
+          "mean": 48.95238,
+          "p95": 57,
+          "max": 72
+        },
+        "potential": {
+          "total": 784,
+          "mean": 9.33333,
+          "p95": 31,
+          "max": 37
+        },
+        "life_change": {
+          "total": 153,
+          "mean": 1.82143,
+          "p95": 4,
+          "max": 5
+        },
+        "contact": {
+          "total": 142,
+          "mean": 1.69048,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 49,
+          "mean": 0.58333,
+          "p95": 2,
+          "max": 4
+        },
+        "speech": {
+          "total": 24,
+          "mean": 0.28571,
+          "p95": 3,
+          "max": 3
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 146,
+        "free_start": 48,
+        "outgoing": 49,
+        "invitation": 41,
+        "public_chat": 3,
+        "turn": 24,
+        "listening": 24,
+        "new_peer": 225,
+        "conflict": 1,
+        "expired": 6,
+        "appointment": 10,
+        "participation": 126,
+        "wake": 77,
+        "visitor": 9,
+        "permission": 14,
+        "visit": 5
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 142,
+        "opportunities": 252,
+        "actions": {
+          "ROOM_FULL": 145,
+          "inactive": 110,
+          "talk": 8,
+          "responses": 49,
+          "public": 12,
+          "seek": 64,
+          "search_missed": 52,
+          "search_found": 12,
+          "invite": 31,
+          "knock": 32,
+          "RESOURCE_CONFLICT": 1,
+          "silence": 14,
+          "whisper": 7,
+          "admitted": 5,
+          "private": 12,
+          "ACCESS_DENIED": 1
+        },
+        "main_denominator": 139,
+        "meeting_events": {
+          "started": 3,
+          "exit": 2,
+          "no_show": 1,
+          "cancelled": 1,
+          "completed": 1
+        }
+      },
+      "seconds": 1.3468
+    },
+    {
+      "seed": 1,
+      "days": 30,
+      "digest": "efd9e8d93cfe8b6f4b19c66ede2ff7628de81c929c9298ed11249366cd48ffff",
+      "calls": {
+        "plan": {
+          "total": 362,
+          "mean": 1.00556,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 2890,
+          "mean": 8.02778,
+          "p95": 24,
+          "max": 37
+        },
+        "local": {
+          "total": 17550,
+          "mean": 48.75,
+          "p95": 56,
+          "max": 70
+        },
+        "potential": {
+          "total": 3252,
+          "mean": 9.03333,
+          "p95": 25,
+          "max": 38
+        },
+        "life_change": {
+          "total": 711,
+          "mean": 1.975,
+          "p95": 4,
+          "max": 10
+        },
+        "contact": {
+          "total": 644,
+          "mean": 1.78889,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 221,
+          "mean": 0.61389,
+          "p95": 2,
+          "max": 4
+        },
+        "speech": {
+          "total": 73,
+          "mean": 0.20278,
+          "p95": 3,
+          "max": 6
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 675,
+        "new_peer": 997,
+        "free_start": 234,
+        "visitor": 46,
+        "permission": 48,
+        "visit": 21,
+        "outgoing": 196,
+        "invitation": 174,
+        "appointment": 39,
+        "participation": 460,
+        "wake": 350,
+        "expired": 36,
+        "listening": 77,
+        "turn": 77,
+        "public_chat": 2
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 644,
+        "opportunities": 1080,
+        "actions": {
+          "ROOM_FULL": 672,
+          "knock": 157,
+          "inactive": 436,
+          "responses": 221,
+          "admitted": 21,
+          "invite": 115,
+          "seek": 288,
+          "search_missed": 205,
+          "HOST_REQUIRED": 3,
+          "search_found": 83,
+          "whisper": 40,
+          "silence": 74,
+          "talk": 44,
+          "public": 39,
+          "private": 34,
+          "pass": 1
+        },
+        "main_denominator": 634,
+        "meeting_events": {
+          "cancelled": 4,
+          "started": 15,
+          "exit": 8,
+          "completed": 7,
+          "no_show": 1
+        }
+      },
+      "seconds": 5.8695
+    },
+    {
+      "seed": 1,
+      "days": 30,
+      "digest": "efd9e8d93cfe8b6f4b19c66ede2ff7628de81c929c9298ed11249366cd48ffff",
+      "calls": {
+        "plan": {
+          "total": 362,
+          "mean": 1.00556,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 2890,
+          "mean": 8.02778,
+          "p95": 24,
+          "max": 37
+        },
+        "local": {
+          "total": 17550,
+          "mean": 48.75,
+          "p95": 56,
+          "max": 70
+        },
+        "potential": {
+          "total": 3252,
+          "mean": 9.03333,
+          "p95": 25,
+          "max": 38
+        },
+        "life_change": {
+          "total": 711,
+          "mean": 1.975,
+          "p95": 4,
+          "max": 10
+        },
+        "contact": {
+          "total": 644,
+          "mean": 1.78889,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 221,
+          "mean": 0.61389,
+          "p95": 2,
+          "max": 4
+        },
+        "speech": {
+          "total": 73,
+          "mean": 0.20278,
+          "p95": 3,
+          "max": 6
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 675,
+        "new_peer": 997,
+        "free_start": 234,
+        "visitor": 46,
+        "permission": 48,
+        "visit": 21,
+        "outgoing": 196,
+        "invitation": 174,
+        "appointment": 39,
+        "participation": 460,
+        "wake": 350,
+        "expired": 36,
+        "listening": 77,
+        "turn": 77,
+        "public_chat": 2
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 644,
+        "opportunities": 1080,
+        "actions": {
+          "ROOM_FULL": 672,
+          "knock": 157,
+          "inactive": 436,
+          "responses": 221,
+          "admitted": 21,
+          "invite": 115,
+          "seek": 288,
+          "search_missed": 205,
+          "HOST_REQUIRED": 3,
+          "search_found": 83,
+          "whisper": 40,
+          "silence": 74,
+          "talk": 44,
+          "public": 39,
+          "private": 34,
+          "pass": 1
+        },
+        "main_denominator": 634,
+        "meeting_events": {
+          "cancelled": 4,
+          "started": 15,
+          "exit": 8,
+          "completed": 7,
+          "no_show": 1
+        }
+      },
+      "seconds": 5.8485
+    },
+    {
+      "seed": 2,
+      "days": 30,
+      "digest": "bb095adde92544b58a6f4022388660e7f673236c37df6f23bf4bfb743d061827",
+      "calls": {
+        "plan": {
+          "total": 363,
+          "mean": 1.00833,
+          "p95": 2,
+          "max": 2
+        },
+        "decide": {
+          "total": 3153,
+          "mean": 8.75833,
+          "p95": 27,
+          "max": 38
+        },
+        "local": {
+          "total": 17558,
+          "mean": 48.77222,
+          "p95": 57,
+          "max": 75
+        },
+        "potential": {
+          "total": 3516,
+          "mean": 9.76667,
+          "p95": 29,
+          "max": 39
+        },
+        "life_change": {
+          "total": 706,
+          "mean": 1.96111,
+          "p95": 4,
+          "max": 8
+        },
+        "contact": {
+          "total": 651,
+          "mean": 1.80833,
+          "p95": 3,
+          "max": 3
+        },
+        "reply": {
+          "total": 227,
+          "mean": 0.63056,
+          "p95": 2,
+          "max": 4
+        },
+        "speech": {
+          "total": 68,
+          "mean": 0.18889,
+          "p95": 3,
+          "max": 6
+        }
+      },
+      "reasons": {
+        "initial": 12,
+        "unavailable": 663,
+        "free_start": 236,
+        "outgoing": 198,
+        "invitation": 170,
+        "public_chat": 3,
+        "turn": 70,
+        "listening": 70,
+        "new_peer": 971,
+        "conflict": 2,
+        "expired": 41,
+        "appointment": 51,
+        "participation": 713,
+        "wake": 351,
+        "visitor": 54,
+        "permission": 56,
+        "visit": 22
+      },
+      "api_calls": 0,
+      "cost_yuan": 0,
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreign_keys": [],
+      "social": {
+        "contacts": 651,
+        "opportunities": 1080,
+        "actions": {
+          "ROOM_FULL": 658,
+          "inactive": 429,
+          "talk": 30,
+          "responses": 227,
+          "public": 24,
+          "seek": 302,
+          "search_missed": 227,
+          "search_found": 72,
+          "invite": 119,
+          "knock": 161,
+          "RESOURCE_CONFLICT": 2,
+          "silence": 74,
+          "whisper": 39,
+          "admitted": 22,
+          "private": 44,
+          "ACCESS_DENIED": 4,
+          "HOST_REQUIRED": 1
+        },
+        "main_denominator": 641,
+        "meeting_events": {
+          "started": 19,
+          "exit": 9,
+          "no_show": 3,
+          "cancelled": 4,
+          "completed": 10
+        }
+      },
+      "seconds": 5.9894
+    }
+  ]
+}

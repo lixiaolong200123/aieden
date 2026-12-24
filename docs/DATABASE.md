@@ -39,3 +39,11 @@ PRAGMA foreign_key_check;
 social 为空代表关闭。开启时保存待答提议与通知记录、约定及到场、发言顺序和轮次、每日时段使用位置、最近所见、搜索目标、私人事实窗口、提议编号和冷却。共享位置、资源、在途权限和活动任务仍只有 WorldState 一份。敲门许可包含 source=knock 和 request。活动完成后释放对象，完整过程按 ordinal 留在 private_log。
 
 opportunity 记录触发、可见人、候选顺序、备选和裁决。proposal 按 key 关联状态，previous 指向前序提议。meeting 每位参加者单独记录区间。conversation、utterance、personal_fact 保存会话、投递名单和有限事实。行的 run_id 绑定分支，跨分支追溯使用 Store.private_history，包含祖先截至快照的私有记录。转述的来源指向说话人已有的个人事实 ordinal，听者事实指向本次发言 ordinal。控制命令与业务事件使用公开 sequence，私有内容均不经展示接口输出。provider_failure 在原命令成功重试时一并入账，未提交的响应与失败计数仅保留于当前进程。
+
+## v4 个人经历与分支
+
+v3 的匿名事实无法可靠还原人物，加载器拒绝 v1 至 v3，不改写历史库。新实验请使用新路径。v4 保留现有表和 personal 索引。runs.run_id 唯一确定一次分支运行，恢复后获得新 run_id，parent_snapshot 指向父存档。展示 branch_id 沿用原协议，检索不单靠它区分分支。
+
+private_log 中 kind=episode 的行以 run_id、ordinal 唯一定位，owner_id、minute 约束可读范围。body.key 是内部关联键，source 是可沿当前祖先链追溯的私有序号，view 是居民可读投影。view.episode 按主人派生，可与本人的选项 request 对接。反提议有新的键并携带 previous，后续答复和履约追加行。input_size 仅存长度和截断标记，execution 记录执行受阻，opportunity.channels 记录实际提供的分渠道候选。
+
+MemoryStore 查询按 owner、kind 和私有上界使用现有索引，人物和约定引用在 SQLite 内筛选。先读本次草稿中已产生的个人行，再读本分支截至命令开始的行，父层上界逐级取快照 audit_sequence 的较小值。每组查询有 LIMIT，旧的八条窗口不承担历史检索。沿用 Store.commit 单事务写入状态、快照、公开事件及私有记录。agenda、recall、leave_after、review、alerts 与活动任务一同进快照。切勿向展示端分发存档或 private_log。

@@ -5,6 +5,7 @@ from random import Random
 
 from . import life
 from .decisions import ActionOption, reference
+from .memory import local
 from .models import Conversation, Fact, Item, Meeting, Memory, Permit, Proposal
 
 # Static affordances. Real availability is checked only by the batch allocator.
@@ -27,11 +28,17 @@ class Batch:
         self.cfg = d.cfg.social
         self.busy = {}
         self.handled = set()
+        self.resumed = set()
         self.extra = defaultdict(list)
         self.active = {}
         self.bindings = {}
         self.results = {}
         self.sources = {}
+        self.requests = {}
+        for agenda in self.z.agenda.values():
+            for key in list(agenda):
+                if agenda[key]["until"] <= self.t:
+                    del agenda[key]
         self.groups = {}
         self.starting = []
         self.z.cooldown = {k: v for k, v in self.z.cooldown.items() if v > self.t}
@@ -39,6 +46,10 @@ class Batch:
             if p.deadline <= self.t:
                 if p.activity == "knock" and self.room(p.sender) == "LIVING_ROOM":
                     self.remember(p.sender, "door", "no_answer", p.key)
+                    self.event(p, p.sender, "door", "no_answer")
+                if p.activity != "knock":
+                    for who in (p.sender, p.receiver):
+                        self.event(p, who, "deadline", "expired")
                 self.close(p, "expired")
         for m in list(self.z.meetings.values()):
             if m.end == self.t:
@@ -61,6 +72,15 @@ class Batch:
     def room(self, a):
         return self.s.residents[a].physical.location_id
 
+    def available(self, a, group=None):
+        act = self.s.routines[a].activity
+        return (
+            self.room(a) is not None
+            and not self.s.position(a).destination_id
+            and (not act or act.interruptible)
+            and self.busy.get(a) is group
+        )
+
     def together(self, a, b):
         return (
             self.room(a)
@@ -70,12 +90,28 @@ class Batch:
             )
         )
 
-    def remember(self, a, kind, detail, source):
+    def event(self, p, a, kind, outcome=None, **fields):
+        b = p.receiver if a == p.sender else p.sender
+        roles = ("sender", "receiver") if a == p.sender else ("receiver", "sender")
+        self.d.memory.append(
+            self.d,
+            a,
+            p.key,
+            b,
+            kind,
+            *roles,
+            activity=p.activity,
+            place=p.room,
+            outcome=outcome,
+            **fields,
+        )
+
+    def remember(self, a, kind, detail, source, content=None):
         fact = Fact(minute=self.t, kind=kind, detail=detail)
         self.d.note(a, "personal_fact", fact=fact.model_dump(), source=source)
         self.z.memory[a] = (
             self.z.memory.get(a, [])
-            + [Memory(fact=fact, ordinal=self.s.audit_sequence)]
+            + [Memory(fact=fact, ordinal=self.s.audit_sequence, content=content)]
         )[-8:]
 
     def close(self, p, status, by=None):
@@ -86,6 +122,10 @@ class Batch:
             for a in (p.sender, p.receiver):
                 if by == a or self.together(p.sender, p.receiver):
                     self.remember(a, "proposal", status, p.key)
+                    self.event(
+                        p, a, "response", status, by="self" if by == a else "peer"
+                    )
+                    self.z.agenda.setdefault(a, {}).pop(p.key, None)
         if status == "declined":
             self.z.cooldown[self.cool(p.sender, p.receiver, p.activity)] = (
                 self.t + self.cfg.cooldown
@@ -114,11 +154,34 @@ class Batch:
         self.z.pending[p.key] = p
         self.d.note(a, "proposal", **p.model_dump())
         self.results[a] = p.key
-        if p.activity != "knock":
+        if p.activity == "knock":
+            self.event(p, a, "door", "knocked")
+        else:
             for who in (a, b):
                 self.remember(who, "proposal", p.activity, p.key)
+                self.event(
+                    p,
+                    who,
+                    "counter" if previous else "invitation",
+                    knowledge="experience" if who == a else "direct",
+                    previous=local(who, previous.key) if previous else None,
+                )
+                self.agenda(p, who, "pending", p.deadline)
         self.pulse(self.t + 1)
         self.pulse(p.deadline)
+
+    def agenda(self, p, a, status, until):
+        b = p.receiver if a == p.sender else p.sender
+        self.z.agenda.setdefault(a, {})[p.key] = {
+            "episode": local(a, p.key),
+            "peer": reference(a, b),
+            "role": "sender" if a == p.sender else "receiver",
+            "activity": p.activity,
+            "place": p.room,
+            "status": status,
+            "due": p.due,
+            "until": until,
+        }
 
     def finish(self, m, reason, by=None):
         del self.z.meetings[m.proposal.key]
@@ -128,6 +191,7 @@ class Batch:
                 continue
             if m.start and self.s.routines[a].activity:
                 life.stop(self.d, a, True)
+                self.resumed.add(a)
             self.busy.pop(a, None)
             self.d.note(
                 a,
@@ -143,10 +207,23 @@ class Batch:
             if (
                 a == by
                 or m.start
+                or reason == "cancelled"
+                and self.together(*m.participants)
                 or a in m.arrivals
                 and reason in ("blocked", "no_show")
             ):
-                self.remember(a, "meeting", reason, m.proposal.key)
+                outcome = "not_seen" if reason == "no_show" else reason
+                self.remember(a, "meeting", outcome, m.proposal.key)
+                self.event(
+                    m.proposal,
+                    a,
+                    "shared_activity" if m.start else "appointment",
+                    outcome,
+                    start=m.start,
+                    end=self.t,
+                    by=("self" if a == by else "peer") if by else None,
+                )
+                self.z.agenda.setdefault(a, {}).pop(m.proposal.key, None)
 
     def offer(self, a, choice, b=None, **fields):
         self.extra[a].append((choice, b, fields))
@@ -188,6 +265,18 @@ class Batch:
                 "seen" if target in peers else "not_seen",
                 self.s.audit_sequence,
             )
+            self.d.memory.append(
+                self.d,
+                a,
+                reference(a, ("seek", t)),
+                target,
+                "search",
+                "seeker",
+                "target",
+                "observation",
+                place=room,
+                outcome="seen" if target in peers else "not_seen",
+            )
         new = set(peers) - set(self.z.seen.get(a, []))
         self.z.seen[a] = peers
         known = self.z.known.setdefault(a, {})
@@ -205,17 +294,24 @@ class Batch:
             m = self.busy[a]
             if isinstance(m, Meeting):
                 p = m.proposal
+                peer = p.receiver if a == p.sender else p.sender
                 if m.start or a in m.going:
-                    for k in ("stay", "exit"):
+                    if m.review.get(a) == t:
+                        del m.review[a]
+                        r.reasons.append("reminder")
+                    if m.start and new - set(m.participants):
+                        r.reasons.append("environment")
+                    for k in ("stay", "exit", "defer"):
                         self.offer(
-                            a, k, request=p.key, activity=p.activity, room=p.room
+                            a, k, peer, request=p.key, activity=p.activity, room=p.room
                         )
-                    r.reasons.append("participation")
+
                 elif t >= p.due:
                     for k in ("go", "cancel", "skip"):
                         self.offer(
                             a,
                             k,
+                            peer,
                             request=p.key,
                             activity=p.activity,
                             room=p.room,
@@ -238,13 +334,14 @@ class Batch:
                 "room": p.room,
                 "window": [p.due, p.until],
                 "deadline": p.deadline,
+                "proposal_version": p.version,
             }
             if a == p.sender:
                 self.offer(a, "withdraw", p.receiver, **fields)
             else:
                 for k in ("decline", "silent"):
                     self.offer(a, k, p.sender, **fields)
-                if a not in self.busy and self.fits(a, p.activity, p.due):
+                if self.available(a) and self.fits(a, p.activity, p.due):
                     self.offer(a, "accept", p.sender, **fields)
                     if (
                         p.activity in JOINT
@@ -304,7 +401,7 @@ class Batch:
 
     def extend(self, c):
         a = c.actor_id
-        c.memories = [m.fact.model_copy() for m in self.z.memory.get(a, [])]
+
         if not self.extra[a]:
             return
         if a in self.busy and any(
@@ -320,6 +417,9 @@ class Batch:
         ):
             oid = f"{c.decision_id}/{len(c.options)}"
             fields = fields.copy()
+            if "request" in fields:
+                self.requests[oid] = fields["request"]
+                fields["request"] = local(a, fields["request"])
             if "source" in fields:
                 self.sources[oid] = fields.pop("source")
             self.bindings[oid] = b
@@ -334,12 +434,32 @@ class Batch:
             )
 
     def stop(self, a):
+        assert self.available(a, self.busy.get(a))
         if self.s.routines[a].activity:
             life.stop(self.d, a, True)
         self.handled.add(a)
 
+    def blocked(self, p):
+        self.d.note(p.receiver, "execution", key=p.key, status="blocked")
+        for who in (p.sender, p.receiver):
+            self.event(p, who, "execution", "blocked")
+
     def accept(self, p):
         self.close(p, "accepted", p.receiver)
+        if (
+            not all(self.available(a) for a in (p.sender, p.receiver))
+            or not self.together(p.sender, p.receiver)
+            or (p.activity not in JOINT and p.room != self.room(p.sender))
+            or (
+                p.activity in JOINT
+                and not all(
+                    self.fits(a, p.activity, p.due) for a in (p.sender, p.receiver)
+                )
+            )
+        ):
+            self.results[p.receiver] = "blocked"
+            self.blocked(p)
+            return
         if p.activity not in JOINT:
             self.open_chat(p)
             return
@@ -351,19 +471,42 @@ class Batch:
         self.z.meetings[p.key] = m
         for a in m.participants:
             self.busy[a] = m
+            self.agenda(p, a, "agreed", p.until)
             self.d.note(a, "meeting", key=p.key, status="agreed", due=p.due)
         self.pulse(max(self.t + 1, p.due))
         self.pulse(p.until)
 
     def resolve(self, contexts, choices, moves, starts, claims):
         self.moves, self.starts = moves, starts
+        choices = {
+            a: o.model_copy(update={"request": self.requests[o.option_id]})
+            if o and o.option_id in self.requests
+            else o
+            for a, o in choices.items()
+        }
         self.choices = choices
+        for a, option in choices.items():
+            if (
+                option
+                and option.recall
+                and any(
+                    reference(a, b) == option.recall for b in self.z.known.get(a, {})
+                )
+            ):
+                self.z.recall[a] = option.recall
         self.actions = {a: o.choice if o else "invalid" for a, o in choices.items()}
         order = sorted(contexts)
         Random(f"{self.s.seed}/arbitration/{self.t}").shuffle(order)
         for a in order:
             o = choices[a]
-            if o and o.choice == "withdraw":
+            if (
+                o
+                and o.choice == "withdraw"
+                and (p := self.z.pending.get(o.request))
+                and p.sender == a
+                and p.version == o.proposal_version
+                and self.t < p.deadline
+            ):
                 self.close(self.z.pending[o.request], "withdrawn", a)
         self.resolve_chats(order)
         for m in list(self.z.meetings.values()):
@@ -379,31 +522,38 @@ class Batch:
                 p = self.z.pending.get(o.request)
                 if not p:
                     self.results[a] = "withdrawn"
+                elif (
+                    p.receiver != a
+                    or p.sender != b
+                    or (p.activity != "knock" and o.proposal_version != p.version)
+                    or not p.made < self.t < p.deadline
+                    or (p.activity != "knock" and not self.together(a, b))
+                ):
+                    self.results[a] = "invalid"
                 elif o.choice == "decline":
                     self.close(p, "declined", a)
                 elif o.choice == "counter":
                     self.close(p, "countered", a)
                     self.propose(a, b, o, p)
                 elif o.choice == "accept":
-                    if (
-                        b in self.busy
-                        or a in self.busy
-                        or self.actions.get(b)
-                        in (
-                            "replace",
-                            "postpone",
-                            "abandon",
-                            "wait",
-                            "solitude",
-                            "seek",
-                            "enter",
-                            "join",
-                            "leave",
-                            "visit_stay",
-                            "invalid",
-                        )
+                    if self.actions.get(b) in (
+                        "replace",
+                        "postpone",
+                        "abandon",
+                        "wait",
+                        "solitude",
+                        "seek",
+                        "enter",
+                        "join",
+                        "leave",
+                        "visit_stay",
+                        "invalid",
+                        "exit",
+                        "cancel",
                     ):
+                        self.close(p, "accepted", a)
                         self.results[a] = "conflict"
+                        self.blocked(p)
                     else:
                         self.accept(p)
             elif o.choice in ("invite", "talk", "whisper", "knock"):
@@ -445,6 +595,20 @@ class Batch:
                 self.d.note(
                     a,
                     "opportunity",
+                    channels={
+                        channel: sorted(
+                            {
+                                peer
+                                for k, peer, _ in self.extra[a]
+                                if k in actions and peer
+                            }
+                        )
+                        for channel, actions in (
+                            ("direct", CONTACT - {"seek", "knock"}),
+                            ("seek", {"seek"}),
+                            ("knock", {"knock"}),
+                        )
+                    },
                     **self.active.get(a, {"visible": self.z.seen.get(a, [])}),
                     reasons=c.reasons if c else self.active[a]["triggers"],
                     options=[x.choice for x in c.options] if c else ["continue"],
@@ -481,25 +645,48 @@ class Batch:
             return
         for a in m.participants:
             action = self.actions.get(a)
+            if a not in m.absent and action == "defer" and m.end and self.t + 5 < m.end:
+                m.review[a] = self.t + 5
+                self.pulse(self.t + 5)
             if a not in m.absent and action in ("exit", "cancel"):
+                if not m.start and not self.together(*m.participants):
+                    m.absent.append(a)
+                    m.arrivals.pop(a, None)
+                    if a in m.going:
+                        m.going.remove(a)
+                    self.busy.pop(a, None)
+                    self.z.agenda[a].pop(p.key, None)
+                    self.event(p, a, "appointment", "cancelled")
+                    self.d.note(a, "meeting", key=p.key, status="cancelled")
+                    continue
                 self.finish(m, "exit" if m.start else "cancelled", a)
                 return
         if m.start:
+            for a, delay in m.leave_after.items():
+                if self.t == m.start + delay:
+                    self.finish(m, "exit", a)
+                    return
             self.handled.update(m.participants)
-            self.pulse(self.t + 1)
             return
         for a in m.participants:
             if a in m.absent:
                 continue
+            if not self.available(a, m):
+                continue
             if a not in m.going:
                 action = self.actions.get(a)
                 if action == "skip":
+                    self.event(p, a, "appointment", "skipped")
+                    self.z.agenda[a].pop(p.key, None)
                     m.absent.append(a)
                     self.busy.pop(a, None)
                     self.d.note(a, "meeting", key=p.key, status="skipped")
                     continue
                 if action != "go":
                     continue
+                delay = self.choices[a].leave_after
+                if delay and delay < JOINT[p.activity][2]:
+                    m.leave_after[a] = delay
                 m.going.append(a)
                 self.d.note(a, "meeting", key=p.key, status="going")
             self.stop(a)
@@ -513,7 +700,9 @@ class Batch:
             elif a not in m.arrivals:
                 m.arrivals[a] = self.t
                 self.d.note(a, "meeting", key=p.key, status="arrived")
-        if len(m.arrivals) == 2:
+        if len(m.arrivals) == 2 and all(
+            self.available(a, m) and self.room(a) == p.room for a in m.participants
+        ):
             self.starting.append(m)
             if m.resource:
                 self.groups.update(dict.fromkeys(m.participants, p.key))
@@ -534,6 +723,18 @@ class Batch:
                     self.z.seeking[a] = self.bindings[self.choices[a].option_id]
                 if self.actions.get(a) == "enter":
                     self.d.note(a, "admitted", key=self.choices[a].request)
+                    opt = self.choices[a]
+                    self.d.memory.append(
+                        self.d,
+                        a,
+                        opt.request,
+                        self.bindings[opt.option_id],
+                        "door",
+                        "visitor",
+                        "host",
+                        place=opt.room,
+                        outcome="admitted",
+                    )
                 self.z.seen.pop(a, None)
                 for peers in self.z.seen.values():
                     if a in peers:
@@ -551,6 +752,8 @@ class Batch:
             n = JOINT[p.activity][2]
             m.start, m.end = self.t, self.t + n
             for a in m.participants:
+                self.agenda(p, a, "started", m.end)
+                self.event(p, a, "shared_activity", "started", start=self.t)
                 starts[a] = (
                     Item(
                         goal=p.activity,
@@ -570,7 +773,27 @@ class Batch:
                     end=m.end,
                     resource=m.resource,
                 )
-            self.pulse(self.t + 1)
+            for delay in m.leave_after.values():
+                self.pulse(self.t + delay)
+
+        # Keep a shared wake-up only while at least one live obligation needs it.
+        needed = set()
+        for proposal in self.z.pending.values():
+            needed.update((proposal.made + 1, proposal.deadline))
+        for meeting in self.z.meetings.values():
+            if meeting.start:
+                needed.update(meeting.start + n for n in meeting.leave_after.values())
+                needed.update(meeting.review.values())
+            else:
+                needed.update((meeting.proposal.until, meeting.proposal.due))
+                if meeting.proposal.due <= self.t and not meeting.going:
+                    needed.add(self.t + 1)
+        for guests in self.s.permissions.values():
+            for permit in guests.values():
+                needed.update((permit.issued + 1, permit.expires))
+        for task in list(self.d.tasks.queue):
+            if task.event_type == "SOCIAL" and task.scheduled_minute not in needed:
+                self.d.tasks.cancel(task.event_id)
 
     def contacts(self, a, peers):
         room = self.room(a)
@@ -624,6 +847,7 @@ class Batch:
                 self.offer(a, "allow", p.sender, request=p.key, room=p.room)
             self.offer(a, "silent", p.sender, request=p.key, room=p.room)
             if a not in p.notified:
+                self.event(p, a, "door", "knock")
                 p.notified.append(a)
                 self.s.routines[a].reasons.append("visitor")
 
@@ -653,6 +877,7 @@ class Batch:
         elif o.choice == "allow":
             p = self.z.pending[o.request]
             self.close(p, "accepted", a)
+            self.event(p, b, "door", "allowed")
             self.s.permissions.setdefault(p.room, {})[b] = Permit(
                 owner=a,
                 guest=b,
@@ -688,6 +913,9 @@ class Batch:
 
     def chat_minute(self, h):
         for a in h.members:
+            o = self.choices.get(a)
+            if o and o.listen and a not in h.alerts:
+                h.alerts.append(a)
             self.busy[a] = h
             self.stop(a)
             self.starts[a] = (
@@ -714,25 +942,28 @@ class Batch:
         self.chat_minute(h)
 
     def chat_options(self, a, h):
-        self.s.routines[a].reasons.append("turn" if h.speaker == a else "listening")
-        self.offer(a, "exit", request=h.key)
-        if a != h.speaker:
-            self.offer(a, "stay", request=h.key)
-            return
-        self.offer(a, "pass", request=h.key)
         b = h.members[(h.members.index(a) + 1) % len(h.members)]
+        if a == h.speaker:
+            self.s.routines[a].reasons.append("turn")
+        elif h.last and h.last != a and a in h.alerts:
+            self.s.routines[a].reasons.append("heard_turn")
+        self.offer(a, "exit", b, request=h.key)
+        if a != h.speaker:
+            self.offer(a, "stay", h.speaker, request=h.key)
+            return
+        self.offer(a, "pass", b, request=h.key)
         for value in ("greeting", "question", "reply"):
             self.offer(a, "say", b, request=h.key, content=value)
         self.offer(a, "bye", b, request=h.key, content="goodbye")
-        for memory in self.z.memory.get(a, []):
-            if memory.fact.kind == "heard":
+        for ordinal, view in self.d.memory.recent(a, self.t):
+            if view["kind"] == "heard":
                 self.offer(
                     a,
                     "relay",
                     b,
                     request=h.key,
-                    content=memory.fact.detail.partition(" 说 ")[2],
-                    source=memory.ordinal,
+                    content=view["content"],
+                    source=ordinal,
                 )
         for fact in self.s.routines[a].recent:
             if fact.kind in ("ACTIVITY_ENDED", "RESIDENT_MOVE_COMPLETED"):
@@ -769,8 +1000,35 @@ class Batch:
             source=self.sources.get(o.option_id),
         )
         source = self.s.audit_sequence
+        self.d.memory.append(
+            self.d,
+            a,
+            h.key,
+            self.bindings[o.option_id],
+            "speech",
+            "speaker",
+            "addressee",
+            source=source,
+            place=h.room,
+            content=o.content,
+        )
         for b in receivers:
-            self.remember(b, "heard", f"{reference(b, a)} 说 {o.content}"[:160], source)
+            statement = f"{reference(b, a)} 说 {o.content}"
+            self.remember(b, "heard", statement, source, o.content)
+            self.d.memory.append(
+                self.d,
+                b,
+                h.key,
+                a,
+                "heard",
+                "listener" if b in h.members else "bystander",
+                "speaker",
+                "reported" if o.choice == "relay" else "direct",
+                source=source,
+                place=h.room,
+                content=o.content,
+                statement=statement,
+            )
         if o.choice == "bye":
             h.finish = "natural"
         elif h.turns >= self.cfg.turns:
@@ -792,6 +1050,7 @@ class Batch:
                 continue
             speaker = h.speaker
             o = self.choices[speaker]
+            h.last = None
             if (
                 speaker in h.members
                 and o.choice in ("say", "bye", "relay", "share")
@@ -809,6 +1068,8 @@ class Batch:
                     o
                     and o.choice == "join"
                     and h.key == o.request
+                    and self.available(a)
+                    and self.room(a) == h.room
                     and not h.private
                     and not h.finish
                 ):

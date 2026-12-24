@@ -6,7 +6,7 @@ from random import Random
 from threading import RLock
 from uuid import uuid4
 
-from . import life
+from . import life, memory
 from .config import Config
 from .core import Conflict
 from .decisions import MockDecider, MockPlanner
@@ -42,6 +42,26 @@ class Engine:
     @property
     def limit(self) -> int:
         return self._config.simulation.end
+
+    def recall(self, owner, peer, minute=None):
+        """Trusted local adapter. The caller supplies an owner-scoped reference."""
+        with self.lock:
+            s = self.state
+            if not s.social or owner not in s.routines:
+                raise Conflict("无个人记忆")
+            t = s.current_time if minute is None else min(minute, s.current_time)
+            records = memory.MemoryStore(self.store, s).recent(
+                owner, t, "peer", [peer], 8
+            )
+            result = []
+            for _, view in records:
+                if (
+                    len(memory.compact([*result, view]))
+                    > self._config.simulation.social.memory_chars
+                ):
+                    break
+                result.append(view)
+            return result
 
     def execute(self, command: str, **args) -> list[Record]:
         with self.lock:
@@ -88,6 +108,7 @@ class Engine:
                 s = self.state
                 previous = s.run_id, s.world_version
             d = Draft(s, c)
+            d.memory = memory.MemoryStore(self.store, s)
             status = s.simulation_status
             if s.routines and command in (
                 "move",
@@ -108,6 +129,8 @@ class Engine:
                     else:
                         missing[a] = ctx.model_copy(deep=True)
                 for a in sorted(contexts):
+                    if s.social:
+                        memory.measure(d, a, contexts[a])
                     failures = self.failures.get((kind, a, s.current_time), 0)
                     if failures:
                         d.note(a, "provider_failure", provider=kind, count=failures)

@@ -1,0 +1,36 @@
+FFF.F.                                                                   [100%]
+=================================== FAILURES ===================================
+________________________________ test_dual[A03] ________________________________
+eden-server/tests/test_p31.py:36: in test_dual
+    assert last_partner(captured[-1])==reference(B,chosen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+eden-server/tests/test_p31.py:9: in last_partner
+    return next(x["peer"] for x in json.loads(serialized)["episodes"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'episodes'
+________________________________ test_dual[A01] ________________________________
+eden-server/tests/test_p31.py:36: in test_dual
+    assert last_partner(captured[-1])==reference(B,chosen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+eden-server/tests/test_p31.py:9: in last_partner
+    return next(x["peer"] for x in json.loads(serialized)["episodes"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'episodes'
+_____________________________ test_protected[rest] _____________________________
+eden-server/tests/test_p31.py:64: in test_protected
+    assert e.state.position(A).current_activity==goal
+E   AssertionError: assert 'talk' == 'rest'
+E
+E     - rest
+E     + talk
+_________________________________ test_no_poll _________________________________
+eden-server/tests/test_p31.py:72: in test_no_poll
+    assert len(calls)==0
+E   assert 30 == 0
+E    +  where 30 = len([424, 424, 425, 425, 426, 426, ...])
+=========================== short test summary info ============================
+FAILED eden-server/tests/test_p31.py::test_dual[A03] - KeyError: 'episodes'
+FAILED eden-server/tests/test_p31.py::test_dual[A01] - KeyError: 'episodes'
+FAILED eden-server/tests/test_p31.py::test_protected[rest] - AssertionError: ...
+FAILED eden-server/tests/test_p31.py::test_no_poll - assert 30 == 0
+4 failed, 2 passed in 0.34s

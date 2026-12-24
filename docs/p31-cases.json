@@ -1,0 +1,1517 @@
+{
+  "dual": {
+    "episodes": [
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "丙",
+        "episode": "40007d77182a872d1072",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "乙",
+        "episode": "94967c404684b6491e9f",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "丙",
+        "episode": "40007d77182a872d1072",
+        "minute": 422,
+        "kind": "response",
+        "role": "sender",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "94967c404684b6491e9f",
+        "minute": 422,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "丙",
+        "episode": "40007d77182a872d1072",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "乙",
+        "episode": "94967c404684b6491e9f",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 436,
+        "kind": "deadline",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "expired"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 436,
+        "kind": "deadline",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "expired"
+      },
+      {
+        "owner": "丙",
+        "episode": "40007d77182a872d1072",
+        "minute": 439,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 439,
+        "outcome": "completed"
+      },
+      {
+        "owner": "乙",
+        "episode": "94967c404684b6491e9f",
+        "minute": 439,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 439,
+        "outcome": "completed"
+      }
+    ],
+    "activities": [
+      {
+        "actor": "甲",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "丙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "丙",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "乙",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "乙",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "丙",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "乙",
+        "minute": 439,
+        "event": "ACTIVITY_ENDED",
+        "activity": "walk",
+        "elapsed": 15
+      },
+      {
+        "actor": "丙",
+        "minute": 439,
+        "event": "ACTIVITY_ENDED",
+        "activity": "walk",
+        "elapsed": 15
+      },
+      {
+        "actor": "乙",
+        "minute": 440,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "丙",
+        "minute": 440,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      }
+    ],
+    "decisions": [
+      {
+        "minute": 421,
+        "actor": "甲",
+        "choice": "invite",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "乙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "丙",
+        "choice": "invite",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "甲",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "乙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "丙",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "乙",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "丙",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      },
+      {
+        "minute": 440,
+        "actor": "乙",
+        "choice": "continue",
+        "reasons": [
+          "reminder"
+        ]
+      }
+    ]
+  },
+  "relay": {
+    "episodes": [
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "whisper",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "whisper",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 422,
+        "kind": "response",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "whisper",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 422,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "whisper",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 423,
+        "kind": "speech",
+        "role": "speaker",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "addressee",
+        "knowledge": "experience",
+        "place": "LIVING_ROOM",
+        "content": "[样本内容]"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 423,
+        "kind": "heard",
+        "role": "listener",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "speaker",
+        "knowledge": "direct",
+        "place": "LIVING_ROOM",
+        "content": "[样本内容]",
+        "statement": "094fce520d144ba994c0 说 [样本内容]"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 424,
+        "kind": "speech",
+        "role": "speaker",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "addressee",
+        "knowledge": "experience",
+        "place": "LIVING_ROOM",
+        "content": "goodbye"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 424,
+        "kind": "heard",
+        "role": "listener",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "speaker",
+        "knowledge": "direct",
+        "place": "LIVING_ROOM",
+        "content": "goodbye",
+        "statement": "b1ae2dda27572a783555 说 goodbye"
+      },
+      {
+        "owner": "乙",
+        "episode": "f8e6365ff30285212c22",
+        "minute": 425,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "丙",
+        "episode": "cd37f104303eea26fedf",
+        "minute": 425,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "talk",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "乙",
+        "episode": "f8e6365ff30285212c22",
+        "minute": 426,
+        "kind": "response",
+        "role": "sender",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "丙",
+        "episode": "cd37f104303eea26fedf",
+        "minute": 426,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "乙",
+        "episode": "f8e6365ff30285212c22",
+        "minute": 427,
+        "kind": "speech",
+        "role": "speaker",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "addressee",
+        "knowledge": "experience",
+        "place": "LIVING_ROOM",
+        "content": "[样本内容]"
+      },
+      {
+        "owner": "甲",
+        "episode": "abd35ae47104a023b5ff",
+        "minute": 427,
+        "kind": "heard",
+        "role": "bystander",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "speaker",
+        "knowledge": "reported",
+        "place": "LIVING_ROOM",
+        "content": "[样本内容]",
+        "statement": "b1ae2dda27572a783555 说 [样本内容]"
+      },
+      {
+        "owner": "丙",
+        "episode": "cd37f104303eea26fedf",
+        "minute": 427,
+        "kind": "heard",
+        "role": "listener",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "speaker",
+        "knowledge": "reported",
+        "place": "LIVING_ROOM",
+        "content": "[样本内容]",
+        "statement": "14757294f5b9d3ace0f0 说 [样本内容]"
+      },
+      {
+        "owner": "丙",
+        "episode": "cd37f104303eea26fedf",
+        "minute": 428,
+        "kind": "speech",
+        "role": "speaker",
+        "peer": "14757294f5b9d3ace0f0",
+        "peer_role": "addressee",
+        "knowledge": "experience",
+        "place": "LIVING_ROOM",
+        "content": "goodbye"
+      },
+      {
+        "owner": "甲",
+        "episode": "abd35ae47104a023b5ff",
+        "minute": 428,
+        "kind": "heard",
+        "role": "bystander",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "peer_role": "speaker",
+        "knowledge": "direct",
+        "place": "LIVING_ROOM",
+        "content": "goodbye",
+        "statement": "1d9a495afeb9c5b9cab4 说 goodbye"
+      },
+      {
+        "owner": "乙",
+        "episode": "f8e6365ff30285212c22",
+        "minute": 428,
+        "kind": "heard",
+        "role": "listener",
+        "peer": "a80f5edc2a8fadff6ebf",
+        "peer_role": "speaker",
+        "knowledge": "direct",
+        "place": "LIVING_ROOM",
+        "content": "goodbye",
+        "statement": "a80f5edc2a8fadff6ebf 说 goodbye"
+      }
+    ],
+    "activities": [
+      {
+        "actor": "甲",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "丙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "甲",
+        "minute": 422,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 422,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 1
+      },
+      {
+        "actor": "甲",
+        "minute": 422,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 422,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "甲",
+        "minute": 423,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 423,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "甲",
+        "minute": 423,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 423,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "甲",
+        "minute": 424,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 424,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "甲",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "甲",
+        "minute": 425,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 425,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "甲",
+        "minute": 425,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 425,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 426,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 1
+      },
+      {
+        "actor": "丙",
+        "minute": 426,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 5
+      },
+      {
+        "actor": "乙",
+        "minute": 426,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "丙",
+        "minute": 426,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 427,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "丙",
+        "minute": 427,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 427,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "丙",
+        "minute": 427,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 428,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "丙",
+        "minute": 428,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 428,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "丙",
+        "minute": 428,
+        "event": "ACTIVITY_STARTED",
+        "activity": "talk"
+      },
+      {
+        "actor": "乙",
+        "minute": 429,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "丙",
+        "minute": 429,
+        "event": "ACTIVITY_ENDED",
+        "activity": "talk",
+        "elapsed": 1
+      },
+      {
+        "actor": "乙",
+        "minute": 429,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "丙",
+        "minute": 429,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      }
+    ],
+    "decisions": [
+      {
+        "minute": 421,
+        "actor": "甲",
+        "choice": "whisper",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "乙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "丙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "甲",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "乙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "甲",
+        "choice": "say",
+        "reasons": [
+          "turn"
+        ]
+      },
+      {
+        "minute": 424,
+        "actor": "乙",
+        "choice": "bye",
+        "reasons": [
+          "turn"
+        ]
+      },
+      {
+        "minute": 424,
+        "actor": "丙",
+        "choice": "continue",
+        "reasons": [
+          "reminder"
+        ]
+      },
+      {
+        "minute": 425,
+        "actor": "甲",
+        "choice": "quiet",
+        "reasons": [
+          "free_start"
+        ]
+      },
+      {
+        "minute": 425,
+        "actor": "乙",
+        "choice": "talk",
+        "reasons": [
+          "free_start"
+        ]
+      },
+      {
+        "minute": 426,
+        "actor": "乙",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 426,
+        "actor": "丙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      },
+      {
+        "minute": 427,
+        "actor": "乙",
+        "choice": "relay",
+        "reasons": [
+          "turn"
+        ]
+      },
+      {
+        "minute": 428,
+        "actor": "丙",
+        "choice": "bye",
+        "reasons": [
+          "turn"
+        ]
+      },
+      {
+        "minute": 429,
+        "actor": "丙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start"
+        ]
+      }
+    ]
+  },
+  "rest": {
+    "episodes": [
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "talk",
+        "place": "LIVING_ROOM"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 422,
+        "kind": "response",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 422,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 422,
+        "kind": "execution",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "blocked"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 422,
+        "kind": "execution",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "talk",
+        "place": "LIVING_ROOM",
+        "outcome": "blocked"
+      }
+    ],
+    "activities": [
+      {
+        "actor": "甲",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "rest"
+      },
+      {
+        "actor": "乙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      }
+    ],
+    "decisions": [
+      {
+        "minute": 421,
+        "actor": "甲",
+        "choice": "talk",
+        "reasons": [
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "乙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "乙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      }
+    ]
+  },
+  "exit": {
+    "episodes": [
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 422,
+        "kind": "response",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 422,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 430,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 430,
+        "outcome": "exit",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 430,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 430,
+        "outcome": "exit",
+        "by": "self"
+      }
+    ],
+    "activities": [
+      {
+        "actor": "甲",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "甲",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "乙",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "甲",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "乙",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "甲",
+        "minute": 430,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "walk",
+        "elapsed": 6
+      },
+      {
+        "actor": "乙",
+        "minute": 430,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "walk",
+        "elapsed": 6
+      },
+      {
+        "actor": "甲",
+        "minute": 431,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 431,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "甲",
+        "minute": 489,
+        "event": "ACTIVITY_ENDED",
+        "activity": "read",
+        "elapsed": 58
+      },
+      {
+        "actor": "乙",
+        "minute": 489,
+        "event": "ACTIVITY_ENDED",
+        "activity": "read",
+        "elapsed": 58
+      },
+      {
+        "actor": "甲",
+        "minute": 489,
+        "event": "ACTIVITY_STARTED",
+        "activity": "wait"
+      },
+      {
+        "actor": "乙",
+        "minute": 489,
+        "event": "ACTIVITY_STARTED",
+        "activity": "wait"
+      }
+    ],
+    "decisions": [
+      {
+        "minute": 421,
+        "actor": "甲",
+        "choice": "invite",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "乙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "甲",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "乙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "甲",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "乙",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      }
+    ]
+  },
+  "control": {
+    "episodes": [
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 422,
+        "kind": "response",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "peer"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 422,
+        "kind": "response",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "outcome": "accepted",
+        "by": "self"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 424,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "outcome": "started"
+      },
+      {
+        "owner": "甲",
+        "episode": "c2736c3247264e4ede1d",
+        "minute": 439,
+        "kind": "shared_activity",
+        "role": "sender",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "receiver",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 439,
+        "outcome": "completed"
+      },
+      {
+        "owner": "乙",
+        "episode": "0ce64fa51c6ee4080e4c",
+        "minute": 439,
+        "kind": "shared_activity",
+        "role": "receiver",
+        "peer": "094fce520d144ba994c0",
+        "peer_role": "sender",
+        "knowledge": "experience",
+        "activity": "walk",
+        "place": "GARDEN",
+        "start": 424,
+        "end": 439,
+        "outcome": "completed"
+      }
+    ],
+    "activities": [
+      {
+        "actor": "甲",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 421,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "甲",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "乙",
+        "minute": 423,
+        "event": "ACTIVITY_INTERRUPTED",
+        "activity": "read",
+        "elapsed": 2
+      },
+      {
+        "actor": "甲",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "乙",
+        "minute": 424,
+        "event": "ACTIVITY_STARTED",
+        "activity": "walk"
+      },
+      {
+        "actor": "甲",
+        "minute": 439,
+        "event": "ACTIVITY_ENDED",
+        "activity": "walk",
+        "elapsed": 15
+      },
+      {
+        "actor": "乙",
+        "minute": 439,
+        "event": "ACTIVITY_ENDED",
+        "activity": "walk",
+        "elapsed": 15
+      },
+      {
+        "actor": "甲",
+        "minute": 440,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      },
+      {
+        "actor": "乙",
+        "minute": 440,
+        "event": "ACTIVITY_STARTED",
+        "activity": "read"
+      }
+    ],
+    "decisions": [
+      {
+        "minute": 421,
+        "actor": "甲",
+        "choice": "invite",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 421,
+        "actor": "乙",
+        "choice": "quiet",
+        "reasons": [
+          "free_start",
+          "new_peer"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "甲",
+        "choice": "continue",
+        "reasons": [
+          "outgoing"
+        ]
+      },
+      {
+        "minute": 422,
+        "actor": "乙",
+        "choice": "accept",
+        "reasons": [
+          "invitation"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "甲",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      },
+      {
+        "minute": 423,
+        "actor": "乙",
+        "choice": "go",
+        "reasons": [
+          "appointment"
+        ]
+      }
+    ]
+  }
+}

@@ -135,7 +135,7 @@ class Store:
                 RandomManager.draw(s.random_states, key, [])
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
             raise Conflict(
-                "需要 v3 存档，不支持 v1/v2，格式、版本或随机流无效"
+                "需要 v4 存档，不支持 v1/v2/v3，格式、版本或随机流无效"
             ) from exc
         cfg = c.simulation
         if (

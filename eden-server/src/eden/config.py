@@ -48,6 +48,7 @@ class Physiology(Model):
 
 
 class SocialConfig(Model):
+    memory_chars: Annotated[int, Field(ge=2)] = 1200
     windows: list[Annotated[int, Field(ge=0, lt=1440)]] = Field(
         default_factory=lambda: [660, 840, 1080]
     )

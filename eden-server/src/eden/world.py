@@ -53,7 +53,7 @@ def create(c: Config) -> WorldState:
         rooms[item.room_id].resources.append(item.resource_id)
         resources[item.resource_id] = Resource(**item.model_dump())
     return WorldState(
-        snapshot_version=3,
+        snapshot_version=4,
         config_version=c.config_version,
         config_digest=c.digest(),
         world_id=uuid4().hex,
@@ -667,10 +667,14 @@ class Draft:
                 for guest in list(grants):
                     if grants[guest].expires <= s.current_time:
                         del grants[guest]
+            due = (
+                self.tasks.queue
+                and self.tasks.queue[0].scheduled_minute == s.current_time
+            )
             self.tasks.run(s.current_time, self.finish)
             if s.current_time == midnight:
                 self.emit("DAY_CHANGED", day=self.clock.day)
-            if s.routines and s.current_time < self.cfg.end:
+            if s.routines and s.current_time < self.cfg.end and (not s.social or due):
                 life.boundary(self, self.ask)
             if s.current_time == self.cfg.end:
                 if s.social:
