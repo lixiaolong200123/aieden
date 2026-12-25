@@ -1,3 +1,18 @@
+# Project Eden · P3.3 AI 居民社会行为实验
+
+[验收与观察说明](docs/P3_3_VALIDATION_REPORT.md) · [离线报告](reports/p33/report.md) · [清单](reports/p33/manifest.json) · [逐块校验](reports/p33/pair_checks.json)
+
+**2026-12-25 真实实验已结束，24 次授权已用完。** 24 项全部采纳并通过回放，10/10 块完整。按回执估算 0.044592 元，尚未核对供应商账单。真实观察摘要见验收报告。仓库 reports/p33 仅保存离线证据，历史 T1、T2 不计入本轮样本。
+
+本机只使用以下只读命令。真实报告在 `~/.eden-p33-v1/report.md`。请保留新旧账本和同级初始化标记，禁止重建或补发。
+
+```zsh
+./scripts/run_p33_local.zsh --status
+./scripts/run_p33_local.zsh --report
+```
+
+---
+
 # Project Eden · P3.2D-1B 受控双请求验证
 
 [详细验收报告](docs/P3_2D_1B_VALIDATION_REPORT.md) · [脱敏离线证据](reports/p32d1b/) · [模拟观察](reports/p32d1b/dry-run/report.md)

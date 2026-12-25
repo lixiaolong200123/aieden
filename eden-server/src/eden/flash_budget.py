@@ -119,6 +119,7 @@ def contract(policy, metadata):
 
 
 class Stage:
+    _attempt_cap = 6
     def __init__(self, path, policy):
         self.policy = policy
         self.lock = RLock()
@@ -194,7 +195,7 @@ class Stage:
             "phase": (total, 1_000_000),
             "daily": (daily, p.daily),
             "experiment": (sum(map(amount, own)), p.limit),
-            "attempts": (len(rows), 6),
+            "attempts": (len(rows), self._attempt_cap),
             "experiment_attempts": (len(own), p.attempts),
         }
         reasons = [

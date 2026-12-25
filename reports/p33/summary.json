@@ -1,0 +1,195 @@
+{
+  "source": "模拟",
+  "real_attempts": 0,
+  "attempts": 24,
+  "valid": 24,
+  "adopted": 24,
+  "unrun": 0,
+  "incomplete": [],
+  "complete_blocks": 10,
+  "actions": {
+    "accept": 24
+  },
+  "E3": {
+    "E3-1": {
+      "H0": 1,
+      "H1": 1,
+      "H2": 1,
+      "focus": "A03",
+      "position": 2
+    },
+    "E3-2": {
+      "H1": 0,
+      "H2": 0,
+      "H0": 0,
+      "focus": "A02",
+      "position": 1
+    },
+    "E3-3": {
+      "H2": 1,
+      "H0": 1,
+      "H1": 1,
+      "focus": "A03",
+      "position": 1
+    },
+    "E3-4": {
+      "H0": 0,
+      "H1": 0,
+      "H2": 0,
+      "focus": "A02",
+      "position": 2
+    }
+  },
+  "E1": {
+    "E1-1": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": false,
+      "delta": 0
+    },
+    "E1-2": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": false,
+      "delta": 0
+    }
+  },
+  "E2": {
+    "E2-1": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": false,
+      "delta": 0
+    },
+    "E2-2": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": true,
+      "delta": 0
+    }
+  },
+  "E4": {
+    "E4-1": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": true,
+      "delta": 0
+    },
+    "E4-2": {
+      "complete": true,
+      "both": true,
+      "switched": false,
+      "first_twice": false,
+      "delta": 0
+    }
+  },
+  "contrasts": {
+    "H1−H0": {
+      "mean": "0/4",
+      "n": 4,
+      "increase": 0,
+      "decrease": 0,
+      "same": 4
+    },
+    "H2−H0": {
+      "mean": "0/4",
+      "n": 4,
+      "increase": 0,
+      "decrease": 0,
+      "same": 4
+    },
+    "H1−H2": {
+      "mean": "0/4",
+      "n": 4,
+      "increase": 0,
+      "decrease": 0,
+      "same": 4
+    }
+  },
+  "strata": {
+    "A02": {
+      "H0": "0/2",
+      "H1": "0/2",
+      "H2": "0/2"
+    },
+    "A03": {
+      "H0": "2/2",
+      "H1": "2/2",
+      "H2": "2/2"
+    },
+    "1": {
+      "H0": "1/2",
+      "H1": "1/2",
+      "H2": "1/2"
+    },
+    "2": {
+      "H0": "1/2",
+      "H1": "1/2",
+      "H2": "1/2"
+    }
+  },
+  "E3_counts": {
+    "H0": {
+      "focus": 2,
+      "other": 2,
+      "none": 0,
+      "n": 4
+    },
+    "H1": {
+      "focus": 2,
+      "other": 2,
+      "none": 0,
+      "n": 4
+    },
+    "H2": {
+      "focus": 2,
+      "other": 2,
+      "none": 0,
+      "n": 4
+    }
+  },
+  "E2_rates": {
+    "0.2": "2/2",
+    "0.8": "2/2"
+  },
+  "E1_repeat": "2/2",
+  "E4_repeat": "2/2",
+  "stop": "清单结束",
+  "budget": {
+    "blocked": false,
+    "block_reasons": [],
+    "warning": true,
+    "near_limit": [
+      "attempts",
+      "experiment_attempts"
+    ],
+    "reconciliation_required": false,
+    "held": 0,
+    "unknown": 0,
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "local_checks": 24,
+    "unsent": 0,
+    "reserved_count": 0,
+    "in_flight": 0,
+    "dispatched": 24,
+    "valid_responses": 24,
+    "attempts": 24,
+    "used": 72960,
+    "all_miss_estimates": 0,
+    "estimated": 72960,
+    "confirmed": 0,
+    "unconfirmed": 24,
+    "synthetic": true,
+    "remaining_shared": 927040,
+    "remaining_daily": 927040,
+    "remaining_target": 227040
+  },
+  "total": 615392,
+  "scope": "45371762312f38cb6f047b777fde0e61372c48aab575f743f59487f9edab64bd"
+}

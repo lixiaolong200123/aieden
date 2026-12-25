@@ -1,0 +1,287 @@
+{
+  "mode": "模拟 · MockTransport",
+  "experiment": "7519d45a5104448f904b176985c82dba",
+  "real_attempts": 0,
+  "transport_entries": [
+    "T1",
+    "T2"
+  ],
+  "stopped": true,
+  "stop": "T2 已采纳并回放，停止",
+  "adoptions": 1,
+  "observation": {
+    "minute": 422,
+    "remaining": 59,
+    "episodes": [
+      {
+        "episode": "abd35ae47104a023b5ff",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "b1ae2dda27572a783555",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      {
+        "episode": "6a74b072beb66da05d1a",
+        "minute": 421,
+        "kind": "invitation",
+        "role": "receiver",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "peer_role": "sender",
+        "knowledge": "direct",
+        "activity": "read",
+        "place": "STUDY"
+      }
+    ],
+    "options": {
+      "1": {
+        "action": "continue",
+        "peer": null,
+        "activity": "read",
+        "place": "LIVING_ROOM"
+      },
+      "2": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "eat",
+        "place": "KITCHEN_DINING"
+      },
+      "3": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "rest",
+        "place": "LIVING_ROOM"
+      },
+      "6": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "alone",
+        "place": "BALCONY"
+      },
+      "7": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "alone",
+        "place": "home"
+      },
+      "8": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "alone",
+        "place": "GARDEN"
+      },
+      "9": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "alone",
+        "place": "KITCHEN_DINING"
+      },
+      "10": {
+        "action": "postpone",
+        "peer": null,
+        "activity": "alone",
+        "place": "STUDY"
+      },
+      "4": {
+        "action": "replace",
+        "peer": null,
+        "activity": "alone",
+        "place": "LIVING_ROOM"
+      },
+      "5": {
+        "action": "abandon",
+        "peer": null,
+        "activity": null,
+        "place": null
+      },
+      "11": {
+        "action": "wait",
+        "peer": null,
+        "activity": null,
+        "place": null
+      },
+      "12": {
+        "action": "decline",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "activity": "read",
+        "place": "STUDY"
+      },
+      "16": {
+        "action": "decline",
+        "peer": "b1ae2dda27572a783555",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      "13": {
+        "action": "silent",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "activity": "read",
+        "place": "STUDY"
+      },
+      "17": {
+        "action": "silent",
+        "peer": "b1ae2dda27572a783555",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      "14": {
+        "action": "accept",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "activity": "read",
+        "place": "STUDY"
+      },
+      "18": {
+        "action": "accept",
+        "peer": "b1ae2dda27572a783555",
+        "activity": "walk",
+        "place": "GARDEN"
+      },
+      "15": {
+        "action": "counter",
+        "peer": "1d9a495afeb9c5b9cab4",
+        "activity": "read",
+        "place": "STUDY"
+      },
+      "19": {
+        "action": "counter",
+        "peer": "b1ae2dda27572a783555",
+        "activity": "walk",
+        "place": "GARDEN"
+      }
+    },
+    "pick": 18,
+    "selected": {
+      "action": "accept",
+      "peer": "b1ae2dda27572a783555",
+      "activity": "walk",
+      "place": "GARDEN"
+    },
+    "before": {
+      "minute": 421,
+      "activity": "read",
+      "resources": []
+    },
+    "after": {
+      "minute": 422,
+      "activity": "read",
+      "resources": []
+    },
+    "events": [
+      "TIME_ADVANCED"
+    ],
+    "social_events": [
+      {
+        "kind": "proposal",
+        "status": "accepted",
+        "due": 423
+      },
+      {
+        "kind": "meeting",
+        "status": "agreed",
+        "due": 423
+      }
+    ]
+  },
+  "replay": {
+    "trace": "fdd5797b535e3b7f48df12226bb15c81f72deab23e7edffe65ade72aa42d6140",
+    "replayed": "fdd5797b535e3b7f48df12226bb15c81f72deab23e7edffe65ade72aa42d6140",
+    "network_or_key_attempts": 0,
+    "hits": 9
+  },
+  "estimation": "完整 UTF-8 JSON 字节数 × 2 + 1024 模板余量，输入全未命中，输出取上限，按高峰价向上取整。仅估算。",
+  "currency": "CNY 微元",
+  "stage": {
+    "blocked": false,
+    "block_reasons": [],
+    "warning": true,
+    "near_limit": [
+      "experiment_attempts"
+    ],
+    "reconciliation_required": false,
+    "held": 0,
+    "unknown": 0,
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "local_checks": 2,
+    "unsent": 0,
+    "reserved_count": 0,
+    "in_flight": 0,
+    "dispatched": 2,
+    "valid_responses": 2,
+    "attempts": 2,
+    "used": 3128,
+    "all_miss_estimates": 0,
+    "estimated": 3128,
+    "confirmed": null,
+    "unconfirmed": 2,
+    "synthetic": true
+  },
+  "requests": {
+    "T1": {
+      "model": "deepseek-flash",
+      "sha256": "ff99c965e39a942161e019d224623956b341d0fda7047d5a112a72f54646499b",
+      "wire_bytes": 254,
+      "input_estimate": 1532,
+      "output_limit": 32,
+      "estimated_cost": 3320,
+      "verified_upper_bound": null,
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "attempted": true,
+      "state": "estimated",
+      "reason": "http_200",
+      "faults": [],
+      "valid": true,
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 5,
+        "total_tokens": 29,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 24
+      },
+      "reserved": 3320,
+      "usage_cost": 88,
+      "invoice_confirmed": null,
+      "unknown": false,
+      "http": 200,
+      "latency_ms": 0.622,
+      "response_model": "deepseek-flash"
+    },
+    "T2": {
+      "model": "deepseek-flash",
+      "sha256": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+      "wire_bytes": 5171,
+      "input_estimate": 11366,
+      "output_limit": 256,
+      "estimated_cost": 24780,
+      "verified_upper_bound": null,
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "attempted": true,
+      "state": "estimated",
+      "reason": "http_200",
+      "faults": [],
+      "valid": true,
+      "usage": {
+        "prompt_tokens": 1500,
+        "completion_tokens": 5,
+        "total_tokens": 1505,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1500
+      },
+      "reserved": 24780,
+      "usage_cost": 3040,
+      "invoice_confirmed": null,
+      "unknown": false,
+      "http": 200,
+      "latency_ms": 0.5,
+      "response_model": "deepseek-flash"
+    }
+  },
+  "remaining_target": 96872,
+  "remaining_phase": 996872,
+  "remaining_phase_attempts": 4,
+  "attempts": 2,
+  "network_or_key_attempts": 0
+}
