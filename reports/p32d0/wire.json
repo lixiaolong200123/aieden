@@ -1,0 +1,57 @@
+[
+  {
+    "model": "deepseek-flash",
+    "max_tokens": 256,
+    "minute": 422,
+    "system_utf8": 807,
+    "user_utf8": 3649,
+    "options_utf8": 2079,
+    "episodes_utf8": 386,
+    "wire_json_utf8": 5171,
+    "json_and_envelope_utf8": 715
+  },
+  {
+    "model": "deepseek-flash",
+    "max_tokens": 256,
+    "minute": 422,
+    "system_utf8": 807,
+    "user_utf8": 3648,
+    "options_utf8": 2079,
+    "episodes_utf8": 386,
+    "wire_json_utf8": 5170,
+    "json_and_envelope_utf8": 715
+  },
+  {
+    "model": "deepseek-flash",
+    "max_tokens": 256,
+    "minute": 441,
+    "system_utf8": 807,
+    "user_utf8": 2665,
+    "options_utf8": 1447,
+    "episodes_utf8": 194,
+    "wire_json_utf8": 4037,
+    "json_and_envelope_utf8": 565
+  },
+  {
+    "model": "deepseek-flash",
+    "max_tokens": 256,
+    "minute": 441,
+    "system_utf8": 807,
+    "user_utf8": 2665,
+    "options_utf8": 1447,
+    "episodes_utf8": 194,
+    "wire_json_utf8": 4037,
+    "json_and_envelope_utf8": 565
+  },
+  {
+    "model": "deepseek-flash",
+    "max_tokens": 256,
+    "minute": 457,
+    "system_utf8": 807,
+    "user_utf8": 3735,
+    "options_utf8": 1443,
+    "episodes_utf8": 1236,
+    "wire_json_utf8": 5269,
+    "json_and_envelope_utf8": 727
+  }
+]

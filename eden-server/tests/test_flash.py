@@ -14,6 +14,7 @@ from eden.deepseek import CONNECT, MODEL, TOTAL, URL, Adapter
 from eden.flash_budget import BJ, Policy, Stage, period, price
 from eden.smoke import prepare, run
 
+META = {"model": MODEL, "body": "0" * 64}
 USAGE = {
     "prompt_tokens": 100,
     "completion_tokens": 5,
@@ -25,7 +26,7 @@ USAGE = {
 
 def packet(content='{"pick":1}', finish="stop"):
     return {
-        "model": "deepseek-flash-01",
+        "model": MODEL,
         "usage": USAGE,
         "choices": [
             {
@@ -38,13 +39,38 @@ def packet(content='{"pick":1}', finish="stop"):
 
 @pytest.fixture
 def stage(tmp_path):
-    return Stage(tmp_path / "stage", Policy("test", 1000000, 6))
+    stage = Stage(tmp_path / "stage", Policy("test", 1000000, 6))
+    return stage
+
+
+def capture(folder, case="dual"):
+    # Obtain an actual bound request at the adapter boundary, without sending.
+    from unittest.mock import patch
+
+    _, e = prepare(folder, case, 1)
+    stage = Stage(":memory:", Policy("capture", 1000000, 6))
+    e.gateway.adapter = Adapter(
+        stage, httpx.MockTransport(lambda _: pytest.fail()), lambda: pytest.fail()
+    )
+    with (
+        patch.object(
+            Adapter, "dispatch", side_effect=Conflict("capture")
+        ) as intercepted,
+        pytest.raises(Conflict),
+    ):
+        e.execute("step")
+    return intercepted.call_args.args[1:]
 
 
 def invoke(stage, handler, key="attempt"):
-    return Adapter(stage, httpx.MockTransport(handler), lambda: uuid4().hex).dispatch(
-        key, {"messages": []}, 2
-    )
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as tmp:
+        args = capture(Path(tmp))
+        return Adapter(
+            stage, httpx.MockTransport(handler), lambda: uuid4().hex
+        ).dispatch(key, *args)
 
 
 @pytest.mark.parametrize(
@@ -60,7 +86,7 @@ def invoke(stage, handler, key="attempt"):
         '{"pick":1.0}',
         '{"pick":0}',
         '{"pick":-1}',
-        '{"pick":3}',
+        '{"pick":999}',
         '{"pick":1,"peer":"x"}',
         '```json\n{"pick":1}\n```',
         "null",
@@ -131,8 +157,8 @@ def test_failure(tmp_path, stage, error, caplog):
         if p.is_file()
     )
     key = stage.db.execute("select attempt from charges").fetchone()[0]
-    assert stage.receipt(key, USAGE, late=True)
-    assert not stage.receipt(key, USAGE, late=True)
+    assert stage.receipt(key, USAGE, MODEL, late=True)
+    assert not stage.receipt(key, USAGE, MODEL, late=True)
     assert e.state == before and stage.report()["estimated"] == 142
 
 
@@ -178,7 +204,7 @@ def test_final_wire(tmp_path, stage):
         "personality",
     }
     row = stage.db.execute("select * from charges").fetchone()
-    assert row["actual_model"] == "deepseek-flash-01" and row["cost"] == 142
+    assert row["actual_model"] == MODEL and row["cost"] == 142
     assert json.loads(row["metadata"])["model"] == MODEL
 
 
@@ -223,7 +249,7 @@ def test_race_restart(tmp_path, stage):
     def start(i):
         barrier.wait()
         try:
-            stage.reserve(str(i), 100, {})
+            stage.reserve(str(i), 100, META)
             return str(i)
         except Conflict:
             return None
@@ -232,7 +258,7 @@ def test_race_restart(tmp_path, stage):
         (key,) = filter(None, pool.map(start, range(4)))
     assert "concurrency" in stage.report()["block_reasons"]
     stage.sent(key)
-    assert stage.receipt(key, USAGE)
+    assert stage.receipt(key, USAGE, MODEL)
     assert stage.confirm(key, 130) and not stage.confirm(key, 155)
     assert stage.report()["confirmed"] == 130
     with pytest.raises(Conflict):
@@ -241,27 +267,29 @@ def test_race_restart(tmp_path, stage):
         invoke(stage, lambda _: httpx.Response(200, json=packet()), "next" + str(i))
     other = Stage(tmp_path / "stage", Policy("new", 1000000, 6))
     with pytest.raises(Conflict):
-        other.reserve("new", 100, {})
+        other.reserve("new", 100, META)
     assert other.report()["attempts"] == 6
 
 
 def test_overrun_and_days(tmp_path):
     stage = Stage(tmp_path / "stage", Policy("one", 1000000, 6, daily=2300))
     t = datetime(2026, 12, 24, 23, 59, tzinfo=BJ)
-    stage.reserve("a", 100, {}, t)
+    stage.reserve("a", 100, META, t)
     stage.sent("a")
-    assert stage.receipt("a", USAGE)
+    assert stage.receipt("a", USAGE, MODEL)
     with pytest.raises(Conflict):
-        stage.reserve("b", 100, {}, t)
-    stage.reserve("b", 100, {}, t + timedelta(minutes=1))
+        stage.reserve("b", 100, META, t)
+    stage.reserve("b", 100, META, t + timedelta(minutes=1))
     stage.sent("b")
-    assert stage.receipt(
-        "b", {"prompt_tokens": 600000, "total_tokens": 600000, "completion_tokens": 0}
+    assert not stage.receipt(
+        "b",
+        {"prompt_tokens": 600000, "total_tokens": 600000, "completion_tokens": 0},
+        MODEL,
     )
     other = Stage(tmp_path / "stage", Policy("two", 1000000, 6))
     assert {"phase", "overrun"} <= set(other.report()["block_reasons"])
     with pytest.raises(Conflict):
-        other.reserve("c", 100, {})
+        other.reserve("c", 100, META)
 
 
 def test_offline(tmp_path, monkeypatch, cfg, capsys):
@@ -325,5 +353,5 @@ def test_budget_guard(stage):
     with pytest.raises(Conflict):
         stage.reserve("no-bound", None, {})
     with pytest.raises(Conflict):
-        stage.reserve("huge", 500000, {})
+        stage.reserve("huge", 500000, META)
     assert not stage.report()["attempts"]

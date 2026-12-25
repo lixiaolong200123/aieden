@@ -1,0 +1,258 @@
+[
+  {
+    "response": "deepseek-v4-pro",
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 5,
+      "total_tokens": 105
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "model_mismatch",
+        "unknown"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": true,
+      "held": 67584,
+      "unknown": 1,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 67584,
+      "all_miss_estimates": 0,
+      "estimated": 0,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-unknown",
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 5,
+      "total_tokens": 105
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "model_mismatch",
+        "unknown"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": true,
+      "held": 67584,
+      "unknown": 1,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 67584,
+      "all_miss_estimates": 0,
+      "estimated": 0,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 32768,
+      "completion_tokens": 256,
+      "total_tokens": 33024
+    },
+    "adopted": true,
+    "restart_equal": true,
+    "stage": {
+      "blocked": false,
+      "block_reasons": [],
+      "warning": false,
+      "near_limit": [],
+      "reconciliation_required": false,
+      "held": 0,
+      "unknown": 0,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 1,
+      "attempts": 1,
+      "used": 67584,
+      "all_miss_estimates": 1,
+      "estimated": 67584,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 33000,
+      "completion_tokens": 5,
+      "total_tokens": 33005
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "input_bound"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": false,
+      "held": 0,
+      "unknown": 0,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 66040,
+      "all_miss_estimates": 1,
+      "estimated": 66040,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 50000,
+      "completion_tokens": 5,
+      "total_tokens": 50005
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "estimate_overrun",
+        "input_bound",
+        "overrun"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": true,
+      "held": 0,
+      "unknown": 0,
+      "overrun_count": 1,
+      "overrun_microyuan": 32456,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 100040,
+      "all_miss_estimates": 1,
+      "estimated": 100040,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 100,
+      "completion_tokens": 257,
+      "total_tokens": 357
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "output_bound"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": false,
+      "held": 0,
+      "unknown": 0,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 2256,
+      "all_miss_estimates": 1,
+      "estimated": 2256,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  },
+  {
+    "response": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 33000,
+      "completion_tokens": 5,
+      "total_tokens": 33005,
+      "prompt_cache_hit_tokens": 33000,
+      "prompt_cache_miss_tokens": 0
+    },
+    "adopted": false,
+    "restart_equal": true,
+    "stage": {
+      "blocked": true,
+      "block_reasons": [
+        "input_bound"
+      ],
+      "warning": true,
+      "near_limit": [],
+      "reconciliation_required": false,
+      "held": 0,
+      "unknown": 0,
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "local_checks": 1,
+      "unsent": 0,
+      "reserved_count": 0,
+      "in_flight": 0,
+      "dispatched": 1,
+      "valid_responses": 0,
+      "attempts": 1,
+      "used": 1360,
+      "all_miss_estimates": 0,
+      "estimated": 1360,
+      "confirmed": 0,
+      "unconfirmed": 1,
+      "synthetic": true
+    }
+  }
+]

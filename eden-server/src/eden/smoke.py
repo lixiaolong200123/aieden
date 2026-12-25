@@ -10,7 +10,7 @@ import httpx
 from .config import LLM, Config, load
 from .core import Conflict
 from .decisions import MockDecider, reference
-from .deepseek import Adapter, trusted_bound
+from .deepseek import MODEL, Adapter, trusted_bound
 from .engine import Engine
 from .flash_budget import Policy, Stage
 from .memory import compact
@@ -178,7 +178,7 @@ def trial(path, case, seed, choice, stage):
         return httpx.Response(
             200,
             json={
-                "model": "deepseek-synthetic",
+                "model": MODEL,
                 "usage": {
                     "prompt_tokens": 1500,
                     "completion_tokens": 6,
@@ -196,20 +196,16 @@ def trial(path, case, seed, choice, stage):
             },
         )
 
-    fake = stage.policy.synthetic
-    e.gateway.adapter = (
-        Adapter(stage, httpx.MockTransport(respond), lambda: uuid4().hex)
-        if fake
-        else Adapter(stage)
+    e.gateway.adapter = Adapter(
+        stage, httpx.MockTransport(respond), lambda: uuid4().hex
     )
     e.execute("step")
     e.gateway.adapter = None
-    if fake and choice == "accept":
+    if choice == "accept":
         require([m.proposal.sender for m in e.state.social.meetings.values()] == [B])
     if case == "reading":
         e.execute("advance", target=510)
-        if fake:
-            check_read(e, choice)
+        check_read(e, choice)
     expected = trace(e)
     cfg.llm.provider = "replay"
     cfg.llm.source = e.state.run_id
@@ -230,14 +226,18 @@ def trial(path, case, seed, choice, stage):
     require(expected == trace(r))
     modes = e.gateway.ledger.rows("select mode,count(*) n from attempts group by mode")
     counts = {x["mode"]: x["n"] for x in modes}
-    require(
-        counts["flash" if fake else "live_flash"] == 1
-        and counts["replay"] == counts["mock"] + 1
-    )
+    require(counts["flash"] == 1 and counts["replay"] == counts["mock"] + 1)
+    (flash,) = e.gateway.ledger.rows("select attempt from attempts where mode='flash'")
+    adopted = e.store.query(
+        "select count(*) n from adoptions where adopted_attempt_id=?",
+        (flash["attempt"],),
+    )[0]["n"]
+    require(adopted == 1)
     mappings = e.gateway.ledger.rows("select count(*) n from replay_sources")
     require(mappings[0]["n"] == counts["replay"])
     return dict(
         case=case,
+        adopted=adopted,
         seed=seed,
         minute=pre + 1,
         trace=expected,
@@ -268,6 +268,8 @@ def check_read(e, choice):
 
 
 def run(folder, policy):
+    if not policy.synthetic:
+        raise Conflict("D-0 不可发送")
     stage = Stage(folder / "flash.sqlite3", policy)
     scenarios = [
         ("dual", 1, "accept"),
@@ -280,7 +282,7 @@ def run(folder, policy):
         trial(folder / policy.experiment / str(i), *case, stage)
         for i, case in enumerate(scenarios[: policy.attempts])
     ]
-    if policy.synthetic:
+    if len(cases) >= 2:
         require(
             cases[0]["order"] == cases[1]["order"][::-1]
             and cases[0]["pick"] != cases[1]["pick"]
@@ -289,12 +291,10 @@ def run(folder, policy):
         control.execute("advance", target=510)
         check_read(control, "continue")
     return {
-        "real_used_microyuan": 0 if policy.synthetic else stage.report()["used"],
+        "real_used_microyuan": 0,
         "synthetic_maximum_reservation": stage.db.execute(
             "select max(reserved) from charges"
-        ).fetchone()[0]
-        if policy.synthetic
-        else None,
+        ).fetchone()[0],
         "participants": 3,
         "routes": {
             a: {"plan": "mock", "decide": "flash" if a == A else "mock"}
@@ -303,34 +303,20 @@ def run(folder, policy):
         "cases": cases,
         "planned": len(cases),
         "stage": stage.report(),
-        "real_requests": 0 if policy.synthetic else len(cases),
-        "real_microyuan": 0 if policy.synthetic else None,
+        "adopted": sum(c["adopted"] for c in cases),
+        "real_requests": 0,
+        "real_microyuan": 0,
         "upper_bound": trusted_bound(),
         "maximum_reservation": None,
-        "status": "不可发送" if trusted_bound() is None else "需授权",
-        "block_reasons": ["缺少经验证的完整请求 token 上界"]
-        if trusted_bound() is None
-        else [],
-        "synthetic_bound": 32768 if policy.synthetic else None,
+        "status": "不可发送",
+        "block_reasons": ["D-0 未授权", "响应名映射未核实"]
+        + (["缺少经验证的完整请求 token 上界"] if trusted_bound() is None else []),
+        "synthetic_bound": 32768,
     }
 
 
 def main(args):
     if args.paid:
-        import re
-
-        if (
-            not args.experiment
-            or not re.fullmatch("[a-zA-Z0-9_-]{1,48}", args.experiment)
-            or not args.max_microyuan
-            or not args.max_attempts
-        ):
-            raise Conflict("须明确新实验标识、金额和次数")
-        policy = Policy(args.experiment, args.max_microyuan, args.max_attempts, False)
-        if trusted_bound() is None:
-            raise Conflict("不可发送，缺少经验证的完整请求 token 上界")
-        folder = Path.home() / ".eden" / "p32c"
-        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-        return run(folder, policy)
+        raise Conflict("D-0 不可发送")
     with TemporaryDirectory() as tmp:
         return run(Path(tmp), Policy("dry", 1_000_000, 6))

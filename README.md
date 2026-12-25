@@ -1,21 +1,37 @@
-# Project Eden · P3.2C 离线验收
+# Project Eden · P3.2D-0 离线验收
 
 12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。普通服务、仿真和观察端保持离线。
 
-## P3.2C 预演与复验
+## P3.2D-0 预演与复验
 
-在仓库根目录运行。默认预演通过内存 HTTP 传输验证五次 A01 行动选择，临时库随预演结束清理。只传 `deepseek-smoke` 效果相同。实付缺少可信输入上界，保持关闭。不要在命令行输入凭据。
+本阶段只允许离线运行。三人临时世界中，五个指定节点由 A01 使用内存 HTTP，其余决策及所有日计划走本地。环境变量、配置、启动服务和预演都不能授权付费。请在仓库根目录使用现有环境。
 
-```bash
+```zsh
 source .venv/bin/activate
 export PYTHONPATH="$PWD/eden-server/src"
-python -m eden deepseek-smoke --dry-run
-python -m pytest -q
-ruff check eden-server scripts
-python scripts/p32c_acceptance.py --output-dir "$(mktemp -d)"
+env -u DEEPSEEK_API_KEY python -m eden deepseek-smoke --dry-run
+env -u DEEPSEEK_API_KEY python -m pytest -q
+env -u DEEPSEEK_API_KEY ruff check eden-server scripts
+env -u DEEPSEEK_API_KEY python scripts/p32d0_acceptance.py --output-dir "$(mktemp -d)"
 ```
 
-[中文验收报告](docs/P3_2C_OFFLINE_ACCEPTANCE_REPORT.md) · [预演清单](reports/p32c/smoke.json) · [启停与核账](docs/CONFIGURATION.md#p32c-独立验证入口)。复验请指定空目录。历史世界没有采用记录时，回放会明确停止。
+[本轮验收报告](docs/P3_2D_0_OFFLINE_ACCEPTANCE_REPORT.md) · [逐轮对比](reports/p32d0/comparison.json) · [核账](docs/CONFIGURATION.md#p32c-独立验证入口) · [P3.2C 历史报告](docs/P3_2C_OFFLINE_ACCEPTANCE_REPORT.md)。请用新目录复验，历史世界缺少采用凭证时回放会停止。
+
+### 仅供所有者主动在个人终端检查格式
+
+在已激活上述环境的 macOS zsh 中运行。输入时不回显，临时变量随子 shell 退出消失。不要把内容粘贴到聊天、脚本或命令行参数中。
+
+```zsh
+(
+  set +x
+  unset DEEPSEEK_API_KEY eden_check_value
+  read -rs 'eden_check_value?请隐藏输入本地凭据：' || exit 2
+  printf '\n'
+  DEEPSEEK_API_KEY="$eden_check_value" python -B -m eden deepseek-key-check
+)
+```
+
+`python -m eden deepseek-key-check` 只读当前进程环境，未配置返回 2，格式不符合本地要求返回 1，本地格式通过返回 0。检查不联网，不验证余额、可用性或模型权限，也不会给后续 Codex 会话配置密钥。未来单独授权的实验需由所有者在个人终端重新输入。
 
 ## P3.2A / P3.2B 离线验收
 

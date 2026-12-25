@@ -1,0 +1,6 @@
+deepseek-v4-pro 100 5 advanced True estimated 240 blocked []
+deepseek-unknown 100 5 advanced True estimated 240 blocked []
+deepseek-flash 33000 5 advanced True estimated 66040 blocked []
+deepseek-flash 50000 5 advanced True estimated 100040 blocked ['overrun']
+deepseek-flash 100 257 advanced False estimated 2256 blocked []
+6 unsent {'blocked': True, 'block_reasons': ['attempts', 'experiment_attempts'], 'warning': True, 'near_limit': ['attempts', 'experiment_attempts'], 'reconciliation_required': False, 'held': 0, 'unknown': 0, 'overrun_count': 0, 'overrun_microyuan': 0, 'attempts': 6, 'used': 0, 'all_miss_estimates': 0, 'estimated': 0, 'confirmed': 0, 'unconfirmed': 0, 'synthetic': True}

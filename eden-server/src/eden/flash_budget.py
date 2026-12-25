@@ -1,5 +1,7 @@
 """One persistent Flash stage across all experiments. Monetary limits in microyuan."""
 
+import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -10,7 +12,8 @@ from .core import Conflict
 from .memory import compact
 
 BJ = timezone(timedelta(hours=8))
-VERSION = "flash-2026-12-24"
+MODEL = "deepseek-flash"
+VERSION = "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
 # hundredths of a microyuan per token (hit, miss, output)
 RATES = {"peak": (4, 200, 800), "idle": (2, 100, 400)}
 OUTPUT = 256
@@ -40,7 +43,7 @@ def applicable(start, end, holiday=None):
     return period(start, holiday)
 
 
-def price(usage, rate):
+def price(usage, rate, rates=RATES):
     i, o, n = (usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens"))
     h, m = "prompt_cache_hit_tokens", "prompt_cache_miss_tokens"
     estimate = h not in usage and m not in usage
@@ -52,7 +55,7 @@ def price(usage, rate):
         or not i
     ):
         raise ValueError
-    a, b, c = RATES[rate]
+    a, b, c = rates[rate]
     return (hit * a + miss * b + o * c + 99) // 100, estimate
 
 
@@ -92,6 +95,18 @@ class Stage:
         CREATE TABLE IF NOT EXISTS transitions(attempt TEXT,state TEXT,at TEXT DEFAULT CURRENT_TIMESTAMP);
         """)
         with self.write() as db:
+            columns = {r["name"] for r in db.execute("PRAGMA table_info(charges)")}
+            for name, kind in {
+                "input_bound": "INTEGER",
+                "output_bound": "INTEGER",
+                "binding": "TEXT",
+                "faults": "TEXT",
+                "valid": "INTEGER DEFAULT 0",
+            }.items():
+                if name not in columns:
+                    db.execute(f"ALTER TABLE charges ADD COLUMN {name} {kind}")
+            db.execute("""UPDATE charges SET faults='estimate_overrun'
+                WHERE binding IS NULL AND faults IS NULL AND cost>reserved""")
             if db.execute(
                 "SELECT 1 FROM experiments WHERE id=? OR synthetic!=?",
                 (policy.experiment, policy.synthetic),
@@ -112,6 +127,8 @@ class Stage:
         day = (now or datetime.now(BJ)).astimezone(BJ).date().isoformat()
         with self.lock:
             rows = list(self.db.execute("SELECT * FROM charges"))
+        checks = len(rows)
+        rows = [r for r in rows if r["status"] != "unsent"]
         p = self.policy
 
         def amount(r):
@@ -140,6 +157,18 @@ class Stage:
             for k, (v, n) in limits.items()
             if v + (1 if k.endswith("attempts") else required) > n
         ]
+        faults = {
+            f
+            for r in rows
+            for f in (r["faults"] or "").split()
+            if f != "model_mismatch" or r["confirmed"] is None
+        }
+        reasons.extend(sorted(faults))
+        if any(
+            r["binding"] is None and r["status"] in ("reserved", "sent", "unknown")
+            for r in rows
+        ):
+            reasons.append("legacy_unverified")
         if unknown:
             reasons.append("unknown")
         if over:
@@ -157,6 +186,12 @@ class Stage:
             "unknown": unknown,
             "overrun_count": len(over),
             "overrun_microyuan": sum(over),
+            "local_checks": checks,
+            "unsent": checks - len(rows),
+            "reserved_count": sum(r["status"] == "reserved" for r in rows),
+            "in_flight": sum(r["status"] == "sent" for r in rows),
+            "dispatched": sum(r["status"] != "reserved" for r in rows),
+            "valid_responses": sum(r["valid"] for r in rows),
             "attempts": len(rows),
             "used": total,
             "all_miss_estimates": sum(r["missing_split"] or 0 for r in rows),
@@ -172,8 +207,17 @@ class Stage:
         )
 
     def reserve(self, key, bound, metadata, now=None):
-        if type(bound) != int or not 0 < bound <= 10**9:
+        if not self.policy.synthetic:
+            raise Conflict("D-0 不可发送")
+        if type(bound) != int or not 0 < bound <= 10**9 - OUTPUT:
             raise Conflict("不可发送，缺少可信上界")
+        if metadata.get("model") != MODEL or not re.fullmatch(
+            "[a-f0-9]{64}", str(metadata.get("body", ""))
+        ):
+            raise Conflict("缺少请求绑定")
+        binding = compact(
+            {"request": MODEL, "response": MODEL, "version": VERSION, "rates": RATES}
+        )
         now = (now or datetime.now(BJ)).astimezone(BJ)
         worst = price(
             {
@@ -188,8 +232,8 @@ class Stage:
             if report["blocked"]:
                 raise Conflict("不可发送 " + ",".join(report["block_reasons"]))
             db.execute(
-                """INSERT INTO charges(attempt,experiment,day,reserved,status,metadata,rate)
-              VALUES(?,?,?,?,'reserved',?,?)""",
+                """INSERT INTO charges(attempt,experiment,day,reserved,status,metadata,rate,input_bound,output_bound,binding)
+              VALUES(?,?,?,?,'reserved',?,?,?,?,?)""",
                 (
                     key,
                     self.policy.experiment,
@@ -197,6 +241,9 @@ class Stage:
                     worst,
                     compact(metadata),
                     VERSION,
+                    bound,
+                    OUTPUT,
+                    binding,
                 ),
             )
             self.event(key, "reserved")
@@ -205,8 +252,8 @@ class Stage:
     def unsent(self, key):
         with self.write() as db:
             if db.execute(
-                "UPDATE charges SET status='unsent',cost=0,confirmed=0 WHERE attempt=? AND status='reserved'",
-                (key,),
+                "UPDATE charges SET status='unsent',cost=0,confirmed=0 WHERE attempt=? AND experiment=? AND status='reserved'",
+                (key, self.policy.experiment),
             ).rowcount:
                 self.event(key, "unsent")
                 return True
@@ -215,8 +262,8 @@ class Stage:
     def sent(self, key):
         with self.write() as db:
             if not db.execute(
-                "UPDATE charges SET status='sent' WHERE attempt=? AND status='reserved'",
-                (key,),
+                "UPDATE charges SET status='sent' WHERE attempt=? AND experiment=? AND status='reserved'",
+                (key, self.policy.experiment),
             ).rowcount:
                 raise Conflict("重复派发")
             self.event(key, "sent")
@@ -224,51 +271,97 @@ class Stage:
     def receipt(
         self, key, usage, model=None, reason="received", *, late=False, rate="peak"
     ):
+        if (
+            type(reason) is not str
+            or reason
+            not in {
+                "malformed",
+                "transport",
+                "received",
+                "failure",
+                "cancelled",
+                "timeout",
+                "connect",
+            }
+            and not re.fullmatch(r"http_[1-5][0-9]{2}", str(reason))
+        ):
+            reason = "failure"
         with self.write() as db:
-            row = db.execute(
-                "SELECT status FROM charges WHERE attempt=?", (key,)
-            ).fetchone()
-            if not row or row[0] not in (
+            row = db.execute("SELECT * FROM charges WHERE attempt=?", (key,)).fetchone()
+            if not row or row["status"] not in (
                 ("unknown", "sent", "reserved") if late else ("sent",)
             ):
                 return False
             self.event(key, reason)
-            try:
-                cost, missing = price(usage, rate)
-                safe = {
-                    k: usage[k]
-                    for k in (
-                        "prompt_tokens",
-                        "completion_tokens",
-                        "total_tokens",
-                        "prompt_cache_hit_tokens",
-                        "prompt_cache_miss_tokens",
-                    )
-                    if k in usage
-                }
-            except (TypeError, KeyError, ValueError):
-                db.execute(
-                    "UPDATE charges SET status='unknown',reason=? WHERE attempt=?",
-                    (reason, key),
-                )
-                self.event(key, "unknown")
+            if "model_mismatch" in (row["faults"] or ""):
                 return False
-            state = "late" if late else "estimated"
+            if not row["binding"]:
+                self.event(key, "legacy_unverified")
+                return False
+            contract = json.loads(row["binding"])
+            faults = set((row["faults"] or "").split())
+            matched = type(model) is str and model == contract["response"]
+            if not matched and (
+                model is not None
+                or usage is not None
+                or reason in ("http_200", "received")
+            ):
+                faults.add("model_mismatch")
+            safe = {}
+            if isinstance(usage, dict):
+                for field in (
+                    "prompt_tokens",
+                    "completion_tokens",
+                    "total_tokens",
+                    "prompt_cache_hit_tokens",
+                    "prompt_cache_miss_tokens",
+                ):
+                    value = usage.get(field)
+                    if type(value) is int and 0 <= value <= 10**9:
+                        safe[field] = value
+            try:
+                if not matched:
+                    cost = missing = None
+                else:
+                    cost, missing = price(usage, rate, contract["rates"])
+            except (TypeError, KeyError, ValueError):
+                cost = missing = None
+                self.event(key, "invalid_usage")
+            if safe.get("prompt_tokens", 0) > row["input_bound"]:
+                faults.add("input_bound")
+            if safe.get("completion_tokens", 0) > row["output_bound"]:
+                faults.add("output_bound")
+            if cost is not None and cost > row["reserved"]:
+                faults.add("estimate_overrun")
+            state = "unknown" if cost is None else ("late" if late else "estimated")
             db.execute(
-                """UPDATE charges SET status=?,cost=?,missing_split=?,usage=?,actual_model=coalesce(?,actual_model),rate=?,reason=? WHERE attempt=?""",
+                """UPDATE charges SET status=?,cost=?,missing_split=?,usage=coalesce(?,usage),
+                actual_model=?,rate=?,reason=?,faults=? WHERE attempt=?""",
                 (
                     state,
                     cost,
                     missing,
-                    compact(safe),
-                    model,
-                    VERSION + "/" + rate,
+                    compact(safe) if safe else None,
+                    model if matched else None,
+                    contract["version"] + ("/" + rate if cost is not None else ""),
                     reason,
+                    " ".join(sorted(faults)),
                     key,
                 ),
             )
+            for fault in sorted(faults):
+                self.event(key, fault)
             self.event(key, state)
-            return True
+            return cost is not None and not faults
+
+    def valid_response(self, key):
+        with self.write() as db:
+            if not db.execute(
+                "UPDATE charges SET valid=1 WHERE attempt=? AND experiment=? AND status='estimated' AND faults='' AND valid=0",
+                (key, self.policy.experiment),
+            ).rowcount:
+                raise Conflict("回执失效")
+            self.event(key, "valid")
 
     def confirm(self, key, microyuan):
         # Trusted supplier invoice only. This never releases an action.

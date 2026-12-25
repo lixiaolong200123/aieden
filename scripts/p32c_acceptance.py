@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 
-def main():
+def main(after_trial=None):
     if not __debug__:
         raise RuntimeError("需要启用断言")
     parser = argparse.ArgumentParser()
@@ -136,6 +136,9 @@ def main():
         inspect_run(e, report)
         report["adoptions"] = e.store.query("select count(*) n from adoptions")[0]["n"]
         assert report["adoptions"] == report["calls"]["potential"]["total"]
+
+        if after_trial:
+            after_trial(e, report)
 
     for days in (7, 30):
         a, b, c = [trial(days, seed, inspect) for seed in (1, 1, 2)]

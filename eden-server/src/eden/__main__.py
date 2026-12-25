@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import sys
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,6 +17,22 @@ from .world import check, create
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["deepseek-key-check"]:
+        from .core import Conflict
+        from .deepseek import credential
+
+        try:
+            if len(sys.argv) != 2:
+                raise Conflict()
+            credential()
+        except LookupError:
+            print("未配置")
+            raise SystemExit(2) from None
+        except Conflict:
+            print("格式不符合本地要求")
+            raise SystemExit(1) from None
+        print("本地格式通过，未联网验证")
+        raise SystemExit(0)
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--config", type=Path, default=os.getenv("EDEN_CONFIG", "configs")

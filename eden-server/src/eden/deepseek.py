@@ -1,4 +1,4 @@
-"""Fixed Flash contract. Only the dedicated CLI can install a live transport."""
+"""Fixed Flash contract. D-0 only permits in-memory transport."""
 
 import asyncio
 import json
@@ -11,12 +11,12 @@ import httpx
 
 from .core import Conflict
 from .decisions import bind
-from .flash_budget import BJ, OUTPUT, Stage, applicable
+from .flash_budget import BJ, MODEL, OUTPUT, Stage, applicable
 from .memory import compact
-from .projection import ITEM, digest
+from .projection import ITEM, digest, project
 
 URL = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
+TARGET = URL
 PROMPT = "resident-v1"
 CONTRACT = "pick-v1"
 CONNECT = 4
@@ -33,6 +33,9 @@ SYSTEM = (
 
 
 def build(view, c):
+    if getattr(c, "actor_id", None) != "A01":
+        raise Conflict("路由错误")
+    view.check(c)
     data = json.loads(view.payload)["data"]
     pairs = sorted((i, k) for k, group in data["options"].items() for i, _ in group)
     if pairs != list(enumerate((o.choice for o in c.options), 1)):
@@ -105,7 +108,9 @@ def trusted_bound():
 
 
 def credential():
-    value = os.getenv("DEEPSEEK_API_KEY", "")
+    value = os.getenv("DEEPSEEK_API_KEY")
+    if value is None:
+        raise LookupError
     if not re.fullmatch(r"[!-~]{16,256}", value):
         raise Conflict("本机凭据检查失败")
     return value
@@ -118,20 +123,17 @@ class Adapter:
     source: object = None
 
     def __post_init__(self):
-        if self.stage.policy.synthetic:
-            if not isinstance(self.transport, httpx.MockTransport) or not self.source:
-                raise Conflict("仅允许内存传输")
-        elif (
-            self.transport is not None
-            or self.source is not None
-            or trusted_bound() is None
-        ):
-            raise Conflict("不可发送")
+        self.check_transport()
 
-    async def exchange(self, key, body, secret):
-        transport = self.transport or httpx.AsyncHTTPTransport(
-            verify=True, retries=0, trust_env=False
-        )
+    def check_transport(self):
+        if not self.stage.policy.synthetic:
+            raise Conflict("D-0 不可发送")
+        if type(self.transport) is not httpx.MockTransport or not callable(self.source):
+            raise Conflict("仅允许内存传输")
+
+    async def exchange(self, key, wire, secret):
+        self.check_transport()
+        transport = self.transport
         async with (
             asyncio.timeout(TOTAL),
             httpx.AsyncClient(
@@ -142,10 +144,15 @@ class Adapter:
             ) as client,
         ):
             req = client.build_request(
-                "POST", URL, json=body, headers={"Authorization": "Bearer " + secret}
+                "POST",
+                TARGET,
+                content=wire,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + secret,
+                },
             )
             self.stage.sent(key)
-            # MockTransport and the network transport use the same single POST.
             # Reject a reused response before AsyncClient can rebind its request.
             response = await transport.handle_async_request(req)
             try:
@@ -158,23 +165,43 @@ class Adapter:
                 raise ValueError
             return response.status_code, response.content
 
-    def dispatch(self, key, body, count):
-        fake = self.stage.policy.synthetic
-        self.stage.reserve(key, 32768 if fake else trusted_bound(), metadata(body))
+    def dispatch(self, key, request, world, context, kind, limits):
+        self.check_transport()
+        if (
+            kind != "decide"
+            or getattr(context, "actor_id", None) != "A01"
+            or context.minute not in (422, 441, 457)
+            or context.minute != world.current_time
+            or MODEL != "deepseek-flash"
+            or OUTPUT != 256
+            or URL != TARGET
+            or set(world.residents) != {"A01", "A02", "A03"}
+        ):
+            raise Conflict("路由错误")
+        view = project(world, "A01", context, *limits, personal=True)
+        if (
+            request.view != view
+            or request.logical != digest([kind, "A01", context.minute, context.version])
+            or request.run != world.run_id
+        ):
+            raise Conflict("投影错误")
+        body = build(view, context)
+        wire = compact(body).encode()
+        if compact(request.body).encode() != wire:
+            raise Conflict("请求已变更")
+        count = len(view.ids)
+        self.stage.reserve(key, 32768, metadata(body))
         start = datetime.now(BJ)
         reason = "transport"
         packet = {}
         model = None
         try:
-            secret = (self.source if fake else credential)()
-            status, raw = asyncio.run(self.exchange(key, body, secret))
-            reason = "http_" + str(status)
+            secret = self.source()
+            status, raw = asyncio.run(self.exchange(key, wire, secret))
+            reason = "malformed"
             packet = strict(raw)
-            alias = packet.get("model")
-            if isinstance(alias, str) and re.fullmatch(
-                r"deepseek-[a-zA-Z0-9._-]{1,80}", alias
-            ):
-                model = alias
+            reason = "http_" + str(status)
+            model = packet.get("model")
         except (httpx.TimeoutException, TimeoutError):
             reason = "timeout"
         except asyncio.CancelledError:
@@ -195,14 +222,13 @@ class Adapter:
             reason,
             rate=applicable(start, datetime.now(BJ)),
         ):
-            raise Conflict("费用待核对")
-        if (
-            reason == "http_200"
-            and model
-            and packet["usage"]["completion_tokens"] <= OUTPUT
-        ):
+            raise Conflict("回执未通过，派发已冻结")
+        if reason == "http_200":
             try:
-                return parse(packet, count)
+                result = parse(packet, count)
             except (KeyError, ValueError, TypeError, RecursionError):
                 pass
+            else:
+                self.stage.valid_response(key)
+                return result
         raise Conflict("供应商响应无效")

@@ -24,6 +24,7 @@ class Request:
     day: int
     view: Projection
     body: dict | None = None
+    limits: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,7 @@ class Gateway:
             (c.minute - start) // 1440,
             view,
             body,
+            (p.request_chars, memory_limit),
         )
 
     def validate(self, s, c, kind, r, data):
@@ -123,7 +125,7 @@ class Gateway:
             usage = None
             if r.body is not None:
                 try:
-                    data = self.adapter.dispatch(attempt, r.body, len(r.view.ids))
+                    data = self.adapter.dispatch(attempt, r, s, c, kind, r.limits)
                 except Conflict:
                     ledger.finish(attempt, "error")
                     raise

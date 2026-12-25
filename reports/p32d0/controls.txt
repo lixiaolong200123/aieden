@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- ./.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 44 items
+
+eden-server/tests/test_p32d0.py::test_model[None] PASSED                 [  2%]
+eden-server/tests/test_p32d0.py::test_model[False] PASSED                [  4%]
+eden-server/tests/test_p32d0.py::test_model[42] PASSED                   [  6%]
+eden-server/tests/test_p32d0.py::test_model[model3] PASSED               [  9%]
+eden-server/tests/test_p32d0.py::test_model[model4] PASSED               [ 11%]
+eden-server/tests/test_p32d0.py::test_model[] PASSED                     [ 13%]
+eden-server/tests/test_p32d0.py::test_model[  ] PASSED                   [ 15%]
+eden-server/tests/test_p32d0.py::test_model[deepseek-flash-01] PASSED    [ 18%]
+eden-server/tests/test_p32d0.py::test_model[deepseek-v4-pro] PASSED      [ 20%]
+eden-server/tests/test_p32d0.py::test_model[deepseek-unknown] PASSED     [ 22%]
+eden-server/tests/test_p32d0.py::test_model[deepseek-synthetic] PASSED   [ 25%]
+eden-server/tests/test_p32d0.py::test_model[missing] PASSED              [ 27%]
+eden-server/tests/test_p32d0.py::test_limits[32768-256-False-67584-None] PASSED [ 29%]
+eden-server/tests/test_p32d0.py::test_limits[33000-5-False-66040-input_bound] PASSED [ 31%]
+eden-server/tests/test_p32d0.py::test_limits[50000-5-False-100040-input_bound] PASSED [ 34%]
+eden-server/tests/test_p32d0.py::test_limits[100-257-False-2256-output_bound] PASSED [ 36%]
+eden-server/tests/test_p32d0.py::test_limits[33000-5-True-1360-input_bound] PASSED [ 38%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad0] PASSED             [ 40%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad1] PASSED             [ 43%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad2] PASSED             [ 45%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad3] PASSED             [ 47%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad4] PASSED             [ 50%]
+eden-server/tests/test_p32d0.py::test_untrusted[bad5] PASSED             [ 52%]
+eden-server/tests/test_p32d0.py::test_six_unsent PASSED                  [ 54%]
+eden-server/tests/test_p32d0.py::test_transactions PASSED                [ 56%]
+eden-server/tests/test_p32d0.py::test_late_limit PASSED                  [ 59%]
+eden-server/tests/test_p32d0.py::test_migration PASSED                   [ 61%]
+eden-server/tests/test_p32d0.py::test_preflight[role] PASSED             [ 63%]
+eden-server/tests/test_p32d0.py::test_preflight[private] PASSED          [ 65%]
+eden-server/tests/test_p32d0.py::test_preflight[extra] PASSED            [ 68%]
+eden-server/tests/test_p32d0.py::test_preflight[options] PASSED          [ 70%]
+eden-server/tests/test_p32d0.py::test_preflight[expired] PASSED          [ 72%]
+eden-server/tests/test_p32d0.py::test_preflight[actor] PASSED            [ 75%]
+eden-server/tests/test_p32d0.py::test_preflight[route] PASSED            [ 77%]
+eden-server/tests/test_p32d0.py::test_preflight[model] PASSED            [ 79%]
+eden-server/tests/test_p32d0.py::test_preflight[output] PASSED           [ 81%]
+eden-server/tests/test_p32d0.py::test_preflight[url] PASSED              [ 84%]
+eden-server/tests/test_p32d0.py::test_preflight[system] PASSED           [ 86%]
+eden-server/tests/test_p32d0.py::test_stop PASSED                        [ 88%]
+eden-server/tests/test_p32d0.py::test_key[2-\u672a\u914d\u7f6e] PASSED   [ 90%]
+eden-server/tests/test_p32d0.py::test_key[1-\u683c\u5f0f\u4e0d\u7b26\u5408\u672c\u5730\u8981\u6c42] PASSED [ 93%]
+eden-server/tests/test_p32d0.py::test_key[0-\u672c\u5730\u683c\u5f0f\u901a\u8fc7\uff0c\u672a\u8054\u7f51\u9a8c\u8bc1] PASSED [ 95%]
+eden-server/tests/test_p32d0.py::test_reserve_rollback_and_crash PASSED  [ 97%]
+eden-server/tests/test_p32d0.py::test_redaction PASSED                   [100%]
+
+============================== 44 passed in 2.00s ==============================
