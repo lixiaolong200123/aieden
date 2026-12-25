@@ -108,7 +108,11 @@ class Gateway:
             except (ValueError, TypeError, KeyError):
                 raise Conflict("历史响应不合法") from None
             if p.provider == "replay" and cached["mode"] != "replay":
-                attempt = ledger.reserve(r, source_attempt=cached["attempt"])
+                attempt = ledger.reserve(
+                    r,
+                    source_attempt=cached["attempt"],
+                    live=cached["mode"] == "live_flash",
+                )
                 ledger.finish(attempt, "completed", response=compact(data))
             else:
                 attempt = cached["attempt"]
@@ -119,7 +123,11 @@ class Gateway:
             if not current():
                 raise Conflict("批次响应已失效")
             attempt = ledger.reserve(
-                r, live=r.body is not None and not self.adapter.stage.policy.synthetic
+                r,
+                live=r.body is not None and not self.adapter.stage.policy.synthetic,
+                attempt_id=getattr(self.adapter, "decision_key", None)
+                if r.body
+                else None,
             )
             stamp = (r.execution, r.context, attempt)
             usage = None

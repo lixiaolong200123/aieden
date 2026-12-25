@@ -17,6 +17,10 @@ from .world import check, create
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["deepseek-pilot"]:
+        from .pilot_local import cli
+
+        return cli(sys.argv[2:])
     if sys.argv[1:2] == ["deepseek-key-check"]:
         from .core import Conflict
         from .deepseek import credential

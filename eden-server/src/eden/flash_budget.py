@@ -56,6 +56,13 @@ def price(usage, rate, rates=RATES):
         or not i
     ):
         raise ValueError
+    details = usage.get("prompt_tokens_details", {})
+    if not isinstance(details, dict) or usage.get("server_tool_use"):
+        raise ValueError
+    if "cached_tokens" in details and (
+        type(details["cached_tokens"]) is not int or details["cached_tokens"] != hit
+    ):
+        raise ValueError
     a, b, c = rates[rate]
     return (hit * a + miss * b + o * c + 99) // 100, estimate
 
@@ -79,6 +86,36 @@ class Policy:
             or not 0 < self.attempts <= 6
         ):
             raise Conflict("缺少有效授权范围")
+
+
+def estimate(bound, output):
+    return price(
+        {
+            "prompt_tokens": bound,
+            "completion_tokens": output,
+            "total_tokens": bound + output,
+        },
+        "peak",
+    )[0]
+
+
+def contract(policy, metadata):
+    return compact(
+        {
+            "request": MODEL,
+            "response": MODEL,
+            "version": VERSION,
+            "rates": RATES,
+            "scope": [
+                policy.experiment,
+                policy.limit,
+                policy.attempts,
+                policy.daily,
+                policy.synthetic,
+            ],
+            "metadata_sha256": hashlib.sha256(metadata.encode()).hexdigest(),
+        }
+    )
 
 
 class Stage:
@@ -131,7 +168,7 @@ class Stage:
             self.db.execute("BEGIN IMMEDIATE")
             yield self.db
 
-    def report(self, required=1, now=None):
+    def report(self, required=1, now=None, *, slots=1, exclude=()):
         day = (now or datetime.now(BJ)).astimezone(BJ).date().isoformat()
         with self.lock:
             rows = list(self.db.execute("SELECT * FROM charges"))
@@ -163,7 +200,7 @@ class Stage:
         reasons = [
             k
             for k, (v, n) in limits.items()
-            if v + (1 if k.endswith("attempts") else required) > n
+            if v + (slots if k.endswith("attempts") else required) > n
         ]
         faults = {f for r in rows for f in (r["faults"] or "").split()}
         reasons.extend(sorted(faults))
@@ -176,7 +213,10 @@ class Stage:
             reasons.append("unknown")
         if over:
             reasons.append("overrun")
-        if any(r["status"] in ("reserved", "sent") for r in rows):
+        if any(
+            r["status"] in ("reserved", "sent") and r["attempt"] not in exclude
+            for r in rows
+        ):
             reasons.append("concurrency")
         near = [k for k, (v, n) in limits.items() if v * 5 >= 4 * n]
         return {
@@ -218,39 +258,32 @@ class Stage:
             "[a-f0-9]{64}", str(metadata.get("body", ""))
         ):
             raise Conflict("缺少请求绑定")
-        binding = compact(
-            {"request": MODEL, "response": MODEL, "version": VERSION, "rates": RATES}
-        )
         now = (now or datetime.now(BJ)).astimezone(BJ)
-        worst = price(
-            {
-                "prompt_tokens": bound,
-                "completion_tokens": OUTPUT,
-                "total_tokens": bound + OUTPUT,
-            },
-            "peak",
-        )[0]
-        with self.write() as db:
+        worst = estimate(bound, OUTPUT)
+        with self.write():
             report = self.report(worst, now)
             if report["blocked"]:
                 raise Conflict("不可发送 " + ",".join(report["block_reasons"]))
-            db.execute(
-                """INSERT INTO charges(attempt,experiment,day,reserved,status,metadata,rate,input_bound,output_bound,binding)
-              VALUES(?,?,?,?,'reserved',?,?,?,?,?)""",
-                (
-                    key,
-                    self.policy.experiment,
-                    str(now.date()),
-                    worst,
-                    compact(metadata),
-                    VERSION,
-                    bound,
-                    OUTPUT,
-                    binding,
-                ),
-            )
-            self.event(key, "reserved")
+            self._hold(key, bound, OUTPUT, metadata, now)
         return worst
+
+    def _hold(self, key, bound, output, metadata, now):
+        self.db.execute(
+            """INSERT INTO charges(attempt,experiment,day,reserved,status,metadata,rate,input_bound,output_bound,binding)
+              VALUES(?,?,?,?,'reserved',?,?,?,?,?)""",
+            (
+                key,
+                self.policy.experiment,
+                str(now.date()),
+                estimate(bound, output),
+                compact(metadata),
+                VERSION,
+                bound,
+                output,
+                contract(self.policy, compact(metadata)),
+            ),
+        )
+        self.event(key, "reserved")
 
     def unsent(self, key):
         with self.write() as db:
@@ -262,14 +295,62 @@ class Stage:
                 return True
             return False
 
+    def _dispatch_blocks(self, row):
+        day = datetime.fromisoformat(row["day"]).replace(tzinfo=BJ)
+        reasons = self.report(0, day, slots=0, exclude=(row["attempt"],))[
+            "block_reasons"
+        ]
+        if not self.policy.synthetic or row["output_bound"] != OUTPUT:
+            reasons.append("scope")
+        return reasons
+
     def sent(self, key):
         with self.write() as db:
-            if not db.execute(
-                "UPDATE charges SET status='sent' WHERE attempt=? AND experiment=? AND status='reserved'",
+            row = db.execute(
+                "SELECT * FROM charges WHERE attempt=? AND experiment=? AND status='reserved'",
                 (key, self.policy.experiment),
-            ).rowcount:
+            ).fetchone()
+            if not row or self.dispatched_row(key):
                 raise Conflict("重复派发")
-            self.event(key, "sent")
+            reasons = self._dispatch_blocks(row)
+            if (
+                row["binding"] != contract(self.policy, row["metadata"] or "")
+                or row["rate"] != VERSION
+                or not row["input_bound"]
+                or not row["output_bound"]
+                or row["reserved"] != estimate(row["input_bound"], row["output_bound"])
+                or row["confirmed"] is not None
+                or row["cost"] is not None
+            ):
+                reasons.append("binding")
+            if reasons:
+                db.execute(
+                    "UPDATE charges SET status='unsent',cost=0,confirmed=0,reason=? WHERE attempt=?",
+                    (",".join(reasons), key),
+                )
+                self.event(key, "unsent")
+            else:
+                db.execute("UPDATE charges SET status='sent' WHERE attempt=?", (key,))
+                self.event(key, "sent")
+        if reasons:
+            raise Conflict("派发冻结")
+
+    def check_clear(self):
+        if self.report(0, slots=0)["blocked"]:
+            raise Conflict("阶段冻结")
+
+    @contextmanager
+    def adoption(self, keys):
+        # Hold the stage writer lock across the independent world commit.
+        with self.write() as db:
+            self.check_clear()
+            for key in keys:
+                if not db.execute(
+                    "SELECT 1 FROM charges WHERE attempt=? AND experiment=? AND valid=1 AND status='estimated'",
+                    (key, self.policy.experiment),
+                ).fetchone():
+                    raise Conflict("无采纳凭证")
+            yield
 
     def dispatched_row(self, key):
         # D-0 could confirm even a reservation. Require independent dispatch history.
@@ -433,6 +514,7 @@ class Stage:
 
     def valid_response(self, key):
         with self.write() as db:
+            self.check_clear()
             if not db.execute(
                 "UPDATE charges SET valid=1 WHERE attempt=? AND experiment=? AND status='estimated' AND faults='' AND valid=0",
                 (key, self.policy.experiment),

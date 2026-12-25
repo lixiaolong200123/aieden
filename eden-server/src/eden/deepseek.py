@@ -72,13 +72,16 @@ def strict(raw):
             raise ValueError
         return dict(pairs)
 
-    value = json.loads(raw, object_pairs_hook=unique)
+    def invalid(_):
+        raise ValueError
+
+    value = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
     if type(value) != dict:
         raise ValueError
     return value
 
 
-def parse(packet, count):
+def content_object(packet):
     (choice,) = packet["choices"]
     message = choice["message"]
     if (
@@ -92,7 +95,11 @@ def parse(packet, count):
     content = message["content"]
     if not isinstance(content, str):
         raise TypeError
-    result = strict(content)
+    return strict(content)
+
+
+def parse(packet, count):
+    result = content_object(packet)
     if (
         set(result) != {"pick"}
         or type(result["pick"]) != int
@@ -223,6 +230,7 @@ class Adapter:
             rate=applicable(start, datetime.now(BJ)),
         ):
             raise Conflict("回执未通过，派发已冻结")
+        self.stage.check_clear()
         if reason == "http_200":
             try:
                 result = parse(packet, count)

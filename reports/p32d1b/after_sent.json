@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "transports": [
+    "one",
+    "two"
+  ],
+  "second_valid": 0,
+  "second_adopted": 0,
+  "second_cost": 240,
+  "second_status": "estimated",
+  "reason": "http_200",
+  "restart": {
+    "blocked": true,
+    "block_reasons": [
+      "input_bound"
+    ],
+    "warning": true,
+    "near_limit": [],
+    "reconciliation_required": true,
+    "held": 0,
+    "unknown": 0,
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "local_checks": 2,
+    "unsent": 0,
+    "reserved_count": 0,
+    "in_flight": 0,
+    "dispatched": 2,
+    "valid_responses": 0,
+    "attempts": 2,
+    "used": 66280,
+    "all_miss_estimates": 2,
+    "estimated": 66280,
+    "confirmed": 66040,
+    "unconfirmed": 1,
+    "synthetic": true
+  }
+}

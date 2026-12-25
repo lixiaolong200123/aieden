@@ -1,5 +1,6 @@
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 from random import Random
 from threading import RLock
 from uuid import uuid4
@@ -118,6 +119,7 @@ class Engine:
                 raise Conflict("即时调试命令仅用于独立场景")
 
             adoptions = []
+            flash_keys = []
             batch = None
 
             def ask(kind, contexts):
@@ -212,6 +214,8 @@ class Engine:
                 for a, (reply, attempt) in responses.items():
                     r = requests[a]
                     if attempt:
+                        if r.body and g.adapter:
+                            flash_keys.append(attempt)
                         adoptions.append((batch, r.logical, r.context, attempt))
                 return {a: x[0] for a, x in responses.items()}
 
@@ -319,9 +323,15 @@ class Engine:
             else:
                 raise ValueError("未知命令")
             check(s, c.simulation.physiology)
-            self.store.commit(
-                s, c, d.events, d.saves, previous, parent, d.audit, adoptions
+            guard = (
+                self.gateway.adapter.stage.adoption(flash_keys)
+                if flash_keys
+                else nullcontext()
             )
+            with guard:
+                self.store.commit(
+                    s, c, d.events, d.saves, previous, parent, d.audit, adoptions
+                )
             if (
                 switching
                 or signature == self.pending

@@ -1,0 +1,246 @@
+{
+  "parallel": {
+    "identical": {
+      "candidates": 15,
+      "old": "mismatch",
+      "meetings_after_retry": 1
+    },
+    "changed_sender": {
+      "candidates": 15,
+      "old": "mismatch",
+      "meetings_after_retry": 1
+    }
+  },
+  "dense": {
+    "turns": 48,
+    "peer": "甲",
+    "start": 424,
+    "end": 439,
+    "outcome": "completed",
+    "activity": "walk",
+    "place": "GARDEN"
+  },
+  "rate": "fixture-v1:microyuan/1000-bytes:250,750",
+  "race": [
+    {
+      "blocked": true,
+      "block_reasons": [
+        "total"
+      ],
+      "near_limit": [
+        "total"
+      ],
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "reconciliation_required": false,
+      "network_attempts": 0,
+      "real_calls": 0,
+      "real_microyuan": 0,
+      "sim_attempts": 2,
+      "reserved_total": 2000,
+      "held": 2000,
+      "settled": 0,
+      "unknown": 0,
+      "warning": true,
+      "replay_hits": 0
+    },
+    {
+      "blocked": false,
+      "block_reasons": [],
+      "near_limit": [],
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "reconciliation_required": false,
+      "network_attempts": 0,
+      "real_calls": 0,
+      "real_microyuan": 0,
+      "sim_attempts": 2,
+      "reserved_total": 2000,
+      "held": 0,
+      "settled": 1000,
+      "unknown": 0,
+      "warning": false,
+      "replay_hits": 0
+    }
+  ],
+  "timeout": [
+    {
+      "blocked": true,
+      "block_reasons": [
+        "unknown"
+      ],
+      "near_limit": [],
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "reconciliation_required": true,
+      "network_attempts": 0,
+      "real_calls": 0,
+      "real_microyuan": 0,
+      "sim_attempts": 1,
+      "reserved_total": 3341,
+      "held": 3341,
+      "settled": 0,
+      "unknown": 1,
+      "warning": true,
+      "replay_hits": 0
+    },
+    {
+      "blocked": false,
+      "block_reasons": [],
+      "near_limit": [],
+      "overrun_count": 0,
+      "overrun_microyuan": 0,
+      "reconciliation_required": false,
+      "network_attempts": 0,
+      "real_calls": 0,
+      "real_microyuan": 0,
+      "sim_attempts": 2,
+      "reserved_total": 6682,
+      "held": 0,
+      "settled": 459,
+      "unknown": 0,
+      "warning": false,
+      "replay_hits": 0
+    }
+  ],
+  "modes": {
+    "blocked": false,
+    "block_reasons": [],
+    "near_limit": [],
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "reconciliation_required": false,
+    "network_attempts": 0,
+    "real_calls": 0,
+    "real_microyuan": 0,
+    "sim_attempts": 8,
+    "reserved_total": 28706,
+    "held": 0,
+    "settled": 4698,
+    "unknown": 0,
+    "warning": false,
+    "replay_hits": 8
+  },
+  "paths": [
+    {
+      "batches": 1,
+      "adopted": 2,
+      "pause": false,
+      "restart": false,
+      "trajectory": "1550718860b1a0b682cbf3a78ec968b327900c861d820bfc08fca2c8c9d36747",
+      "ledger": {
+        "blocked": false,
+        "block_reasons": [],
+        "near_limit": [],
+        "overrun_count": 0,
+        "overrun_microyuan": 0,
+        "reconciliation_required": false,
+        "network_attempts": 0,
+        "real_calls": 0,
+        "real_microyuan": 0,
+        "sim_attempts": 2,
+        "reserved_total": 6681,
+        "held": 0,
+        "settled": 837,
+        "unknown": 0,
+        "warning": false,
+        "replay_hits": 2
+      }
+    },
+    {
+      "batches": 1,
+      "adopted": 2,
+      "pause": false,
+      "restart": true,
+      "trajectory": "1550718860b1a0b682cbf3a78ec968b327900c861d820bfc08fca2c8c9d36747",
+      "ledger": {
+        "blocked": false,
+        "block_reasons": [],
+        "near_limit": [],
+        "overrun_count": 0,
+        "overrun_microyuan": 0,
+        "reconciliation_required": false,
+        "network_attempts": 0,
+        "real_calls": 0,
+        "real_microyuan": 0,
+        "sim_attempts": 2,
+        "reserved_total": 6681,
+        "held": 0,
+        "settled": 837,
+        "unknown": 0,
+        "warning": false,
+        "replay_hits": 2
+      }
+    },
+    {
+      "batches": 1,
+      "adopted": 2,
+      "pause": true,
+      "restart": false,
+      "trajectory": "1550718860b1a0b682cbf3a78ec968b327900c861d820bfc08fca2c8c9d36747",
+      "ledger": {
+        "blocked": false,
+        "block_reasons": [],
+        "near_limit": [],
+        "overrun_count": 0,
+        "overrun_microyuan": 0,
+        "reconciliation_required": false,
+        "network_attempts": 0,
+        "real_calls": 0,
+        "real_microyuan": 0,
+        "sim_attempts": 2,
+        "reserved_total": 6681,
+        "held": 0,
+        "settled": 837,
+        "unknown": 0,
+        "warning": false,
+        "replay_hits": 2
+      }
+    },
+    {
+      "batches": 1,
+      "adopted": 2,
+      "pause": true,
+      "restart": true,
+      "trajectory": "1550718860b1a0b682cbf3a78ec968b327900c861d820bfc08fca2c8c9d36747",
+      "ledger": {
+        "blocked": false,
+        "block_reasons": [],
+        "near_limit": [],
+        "overrun_count": 0,
+        "overrun_microyuan": 0,
+        "reconciliation_required": false,
+        "network_attempts": 0,
+        "real_calls": 0,
+        "real_microyuan": 0,
+        "sim_attempts": 2,
+        "reserved_total": 6681,
+        "held": 0,
+        "settled": 837,
+        "unknown": 0,
+        "warning": false,
+        "replay_hits": 2
+      }
+    }
+  ],
+  "over": {
+    "blocked": true,
+    "block_reasons": [
+      "overrun"
+    ],
+    "near_limit": [],
+    "overrun_count": 1,
+    "overrun_microyuan": 49730,
+    "reconciliation_required": true,
+    "network_attempts": 0,
+    "real_calls": 0,
+    "real_microyuan": 0,
+    "sim_attempts": 1,
+    "reserved_total": 270,
+    "held": 0,
+    "settled": 50000,
+    "unknown": 0,
+    "warning": true,
+    "replay_hits": 0
+  }
+}

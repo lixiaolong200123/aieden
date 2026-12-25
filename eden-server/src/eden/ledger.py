@@ -90,7 +90,12 @@ class Ledger:
             return None
         row = cached[0]
         if (
-            row["request"] != r.view.payload
+            row["request"]
+            != (
+                digest(r.view.payload)
+                if row["mode"] == "live_flash"
+                else r.view.payload
+            )
             or row["logical"] != r.logical
             or row["context"] != r.context
             or row["binding"] != binding(row, row["response"])
@@ -118,9 +123,9 @@ class Ledger:
                 return copy
         return row
 
-    def reserve(self, r, *, source_attempt=None, live=False):
+    def reserve(self, r, *, source_attempt=None, live=False, attempt_id=None):
         p = self.policy
-        attempt = uuid4().hex
+        attempt = attempt_id or uuid4().hex
         fixture = p.provider == "fixture"
         mode = p.provider
         if r.body and mode != "replay":
@@ -167,7 +172,7 @@ class Ledger:
                     r.day,
                     RATE if fixture else None,
                     reserve,
-                    r.view.payload,
+                    digest(r.view.payload) if live else r.view.payload,
                     os.getpid(),
                 ),
             )
@@ -185,7 +190,7 @@ class Ledger:
             if not row or row["status"] != "held":
                 return False
             reason = status
-            cost = 0
+            cost = None if row["mode"] == "live_flash" else 0
             if row["mode"] == "fixture" and status != "unsent":
                 cost = charge(*usage) if usage is not None else None
                 if cost is None:

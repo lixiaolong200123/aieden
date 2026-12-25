@@ -1,0 +1,68 @@
+{
+  "mode": "离线预检 · 未付费",
+  "baseline": "d189cd330961b25a3f2142369951b0a06637c74a",
+  "checked_bj": "2026-12-25",
+  "stage": "eden-flash-p32",
+  "model": "deepseek-flash",
+  "exact_response_only": "deepseek-flash",
+  "service": "DeepSeek-V4.1-Flash-1214",
+  "currency": "CNY",
+  "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+  "hit_miss_output_hundredths_of_microyuan": {
+    "peak": [
+      4,
+      200,
+      800
+    ],
+    "idle": [
+      2,
+      100,
+      400
+    ]
+  },
+  "sources": [
+    "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/",
+    "https://api-docs.deepseek.com/zh-cn/guides/json_mode/",
+    "https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/"
+  ],
+  "estimation": "完整 UTF-8 JSON 字节数 × 2 + 1024 模板余量，输入全未命中，输出取上限，按高峰价向上取整。仅估算。",
+  "estimated_cost": 28100,
+  "verified_upper_bound": null,
+  "target_microyuan": 100000,
+  "phase_limit_microyuan": 1000000,
+  "phase_attempts_limit": 6,
+  "max_attempts": 2,
+  "automatic_retries": 0,
+  "concurrency": 1,
+  "resident": {
+    "actor": "A01",
+    "scenario": "dual",
+    "seed": 1,
+    "minute": 422,
+    "prompt": "resident-v1",
+    "contract": "pick-v1"
+  },
+  "requests": {
+    "T1": {
+      "sha256": "ff99c965e39a942161e019d224623956b341d0fda7047d5a112a72f54646499b",
+      "wire_bytes": 254,
+      "input_estimate": 1532,
+      "output_limit": 32,
+      "estimated_cost": 3320,
+      "verified_upper_bound": null
+    },
+    "T2": {
+      "sha256": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+      "wire_bytes": 5171,
+      "input_estimate": 11366,
+      "output_limit": 256,
+      "estimated_cost": 24780,
+      "verified_upper_bound": null
+    }
+  },
+  "paid_authorized": false,
+  "real_attempts": 0,
+  "live_result": null,
+  "invoice_confirmed": null
+}
