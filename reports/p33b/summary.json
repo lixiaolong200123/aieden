@@ -1,0 +1,774 @@
+{
+  "source": "模拟",
+  "attempts": 100,
+  "real_attempts": 0,
+  "valid": 100,
+  "adopted": 100,
+  "replayed": 100,
+  "complete_blocks": 33,
+  "distinct": 46,
+  "E5": {
+    "A02": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 10
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "10/10",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 10
+      },
+      "n": 10
+    },
+    "A03": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 10
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "10/10",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 10
+      },
+      "n": 10
+    }
+  },
+  "stimuli": {
+    "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9": {
+      "counts": {
+        "A02": 3,
+        "A03": 0,
+        "其他": 0
+      },
+      "modes": [
+        "A02"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "A02共读": 3
+      },
+      "n": 3
+    },
+    "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306": {
+      "counts": {
+        "A02": 3,
+        "A03": 0,
+        "其他": 0
+      },
+      "modes": [
+        "A02"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "A02共读": 3
+      },
+      "n": 3
+    },
+    "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 16
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "16/16",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 16
+      },
+      "n": 16
+    },
+    "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 3
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 3
+      },
+      "n": 3
+    },
+    "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 3
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 3
+      },
+      "n": 3
+    },
+    "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 3
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 3
+      },
+      "n": 3
+    },
+    "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 3
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 3
+      },
+      "n": 3
+    },
+    "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99": {
+      "counts": {
+        "A02": 0,
+        "A03": 3,
+        "其他": 0
+      },
+      "modes": [
+        "A03"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "A03共读": 3
+      },
+      "n": 3
+    },
+    "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826": {
+      "counts": {
+        "A02": 0,
+        "A03": 0,
+        "其他": 16
+      },
+      "modes": [
+        "其他"
+      ],
+      "share": "16/16",
+      "D": 0.0,
+      "actions": {
+        "继续阅读 #1": 16
+      },
+      "n": 16
+    },
+    "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce": {
+      "counts": {
+        "A02": 0,
+        "A03": 3,
+        "其他": 0
+      },
+      "modes": [
+        "A03"
+      ],
+      "share": "3/3",
+      "D": 0.0,
+      "actions": {
+        "A03共读": 3
+      },
+      "n": 3
+    }
+  },
+  "E7": {
+    "H1−H0": {
+      "layers": {
+        "A02第1": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": 1,
+          "baseline": "0/10"
+        },
+        "A02第2": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": 1,
+          "baseline": "0/10"
+        },
+        "A03第1": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": 1,
+          "baseline": "0/10"
+        },
+        "A03第2": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": 1,
+          "baseline": "0/10"
+        }
+      },
+      "delta": 1,
+      "observed": 1,
+      "alternative": 1,
+      "by_focus": [
+        1,
+        1
+      ],
+      "by_first": [
+        1,
+        1
+      ],
+      "leave_range": [
+        1,
+        1
+      ]
+    },
+    "H2−H0": {
+      "layers": {
+        "A02第1": {
+          "left": "0/3",
+          "right": "0/3",
+          "delta": 0,
+          "increase": 0,
+          "decrease": 0,
+          "same": 3,
+          "pairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "alternative": 0,
+          "baseline": "0/10"
+        },
+        "A02第2": {
+          "left": "0/3",
+          "right": "0/3",
+          "delta": 0,
+          "increase": 0,
+          "decrease": 0,
+          "same": 3,
+          "pairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "alternative": 0,
+          "baseline": "0/10"
+        },
+        "A03第1": {
+          "left": "0/3",
+          "right": "0/3",
+          "delta": 0,
+          "increase": 0,
+          "decrease": 0,
+          "same": 3,
+          "pairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "alternative": 0,
+          "baseline": "0/10"
+        },
+        "A03第2": {
+          "left": "0/3",
+          "right": "0/3",
+          "delta": 0,
+          "increase": 0,
+          "decrease": 0,
+          "same": 3,
+          "pairs": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "alternative": 0,
+          "baseline": "0/10"
+        }
+      },
+      "delta": 0,
+      "observed": 0,
+      "alternative": 0,
+      "by_focus": [
+        0,
+        0
+      ],
+      "by_first": [
+        0,
+        0
+      ],
+      "leave_range": [
+        0,
+        0
+      ]
+    },
+    "H1−H2": {
+      "layers": {
+        "A02第1": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": null,
+          "baseline": "0/10"
+        },
+        "A02第2": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": null,
+          "baseline": "0/10"
+        },
+        "A03第1": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": null,
+          "baseline": "0/10"
+        },
+        "A03第2": {
+          "left": "3/3",
+          "right": "0/3",
+          "delta": 1,
+          "increase": 3,
+          "decrease": 0,
+          "same": 0,
+          "pairs": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "alternative": null,
+          "baseline": "0/10"
+        }
+      },
+      "delta": 1,
+      "observed": 1,
+      "alternative": null,
+      "by_focus": [
+        1,
+        1
+      ],
+      "by_first": [
+        1,
+        1
+      ],
+      "leave_range": [
+        1,
+        1
+      ]
+    }
+  },
+  "history": {
+    "H0": {
+      "n": 12,
+      "焦点": 0,
+      "其他人": 0,
+      "任意接受": 0,
+      "继续阅读": 12,
+      "主动拒绝": 0
+    },
+    "H1": {
+      "n": 12,
+      "焦点": 12,
+      "其他人": 0,
+      "任意接受": 12,
+      "继续阅读": 0,
+      "主动拒绝": 0
+    },
+    "H2": {
+      "n": 12,
+      "焦点": 0,
+      "其他人": 0,
+      "任意接受": 0,
+      "继续阅读": 12,
+      "主动拒绝": 0
+    }
+  },
+  "E6": {
+    "E6-01": [
+      0,
+      0,
+      0
+    ],
+    "E6-02": [
+      0,
+      0,
+      0
+    ],
+    "E6-03": [
+      0,
+      0,
+      0
+    ],
+    "E6-04": [
+      0,
+      0,
+      0
+    ],
+    "E6-05": [
+      0,
+      0,
+      0
+    ],
+    "E6-06": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rates": {
+    "数低": "0/6",
+    "数高": "0/6",
+    "文低": "0/6",
+    "文高": "0/6"
+  },
+  "effects": [
+    0,
+    0,
+    0
+  ],
+  "E8": {
+    "混合": {
+      "全部": {
+        "首行": "0/16",
+        "小编号": "0/16",
+        "A02": "0/16",
+        "A03": "0/16",
+        "共读": "0/16",
+        "散步": "0/16"
+      },
+      "仅接受": {
+        "首行": "不可估计",
+        "小编号": "不可估计",
+        "A02": "不可估计",
+        "A03": "不可估计",
+        "共读": "不可估计",
+        "散步": "不可估计"
+      },
+      "位置差": 0,
+      "编号差": 0
+    },
+    "双方共读": {
+      "全部": {
+        "首行": "0/4",
+        "小编号": "0/4",
+        "A02": "0/4",
+        "A03": "0/4"
+      },
+      "仅接受": {
+        "首行": "不可估计",
+        "小编号": "不可估计",
+        "A02": "不可估计",
+        "A03": "不可估计"
+      },
+      "位置差": 0,
+      "编号差": 0
+    }
+  },
+  "bias": {
+    "E8-01": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E8-02": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E8-03": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E8-04": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "E8-05": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "missing": {},
+  "usage": {
+    "prompt_tokens": 150000,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 150000,
+    "completion_tokens": 500
+  },
+  "manifest": "cc771ffbfd0afceefb843429c29ea66cd412428434d6419fd6b7cdb94a2dc28f",
+  "hard_bound": null,
+  "target": 500000,
+  "legacy_used": 0,
+  "budget": {
+    "blocked": false,
+    "block_reasons": [],
+    "warning": true,
+    "near_limit": [
+      "attempts",
+      "experiment_attempts"
+    ],
+    "reconciliation_required": false,
+    "held": 0,
+    "unknown": 0,
+    "overrun_count": 0,
+    "overrun_microyuan": 0,
+    "local_checks": 100,
+    "unsent": 0,
+    "reserved_count": 0,
+    "in_flight": 0,
+    "dispatched": 100,
+    "valid_responses": 100,
+    "attempts": 100,
+    "used": 304000,
+    "all_miss_estimates": 0,
+    "estimated": 304000,
+    "confirmed": 0,
+    "unconfirmed": 100,
+    "synthetic": true,
+    "remaining_shared": 696000,
+    "remaining_daily": 696000,
+    "remaining_target": 196000
+  },
+  "total": 2530544,
+  "scope": "41afe66ac09f00e7f2b7090c91715e9932efce861d0e9003f4c01894b679a1c3",
+  "stop": "清单结束",
+  "invoice": null,
+  "network_or_key_attempts": 0
+}

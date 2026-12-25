@@ -1,3 +1,13 @@
+# Project Eden · P3.3B 居民决策波动与记忆效应
+
+[真实实验分析](docs/P3_3B_REAL_ANALYSIS.md) · [离线验收报告](docs/P3_3B_VALIDATION_REPORT.md) · [模拟分析](reports/p33b/report.md) · [冻结清单](reports/p33b/manifest.json) · [逐块检查](reports/p33b/pair_checks.json)
+
+**2026-12-25 真实实验已停止，等待总设计师审查。** 第 48 笔超时，费用未知，账本保持冻结。前 47 笔均采纳并通过回放，后 52 笔未发送，E6 与 E8 未执行。请保留全部账本和标记，禁止补发或续跑。
+
+本机只读查询使用 `./scripts/run_p33b_local.zsh --status` 和 `./scripts/run_p33b_local.zsh --report`。仓库 reports/p33b 仅包含离线证据。全套离线验收用 `bash scripts/p33b_acceptance.sh`，单独预演用 `./scripts/run_p33b_local.zsh --dry-run`。
+
+---
+
 # Project Eden · P3.3 AI 居民社会行为实验
 
 [验收与观察说明](docs/P3_3_VALIDATION_REPORT.md) · [离线报告](reports/p33/report.md) · [清单](reports/p33/manifest.json) · [逐块校验](reports/p33/pair_checks.json)

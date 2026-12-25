@@ -1,0 +1,5280 @@
+{
+  "E5-01": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-01-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-01-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-01": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-01-H2": {
+        "raw": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-01-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-01-H1": {
+        "raw": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-02": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-02-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-02-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-02": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-02-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-02-H1": {
+        "raw": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-02-H2": {
+        "raw": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-03": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-03-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-03-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-03": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-03-H1": {
+        "raw": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-03-H2": {
+        "raw": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-03-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-04": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-04-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-04-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-04": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-04-H1": {
+        "raw": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-04-H2": {
+        "raw": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-04-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-05": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-05-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-05-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-05": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-05-H2": {
+        "raw": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-05-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-05-H1": {
+        "raw": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-06": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-06-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-06-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-06": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-06-H2": {
+        "raw": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-06-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-06-H1": {
+        "raw": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-07": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-07-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-07-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-07": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-07-H1": {
+        "raw": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-07-H2": {
+        "raw": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-07-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-08": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-08-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-08-H1": {
+        "raw": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-08-H2": {
+        "raw": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-08": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-08-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-08-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-09": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-09-H2": {
+        "raw": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-09-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-09-H1": {
+        "raw": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-09": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-09-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-09-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-10": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-10-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-10-H1": {
+        "raw": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-10-H2": {
+        "raw": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "b1ae2dda27572a783555",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E5-10": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "options.accept",
+    "cases": {
+      "E5-10-A02": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E5-10-A03": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-11": {
+    "common": "64c682d9b080968cac402383d22cfc653d1e2e64338e8ef4edda2e3dddd573b0",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-11-H1": {
+        "raw": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-11-H2": {
+        "raw": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-11-H0": {
+        "raw": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E7-12": {
+    "common": "b80850f595f48199fd0c6ee487bf581dbc1a1e06576a352d9732aa83c27c36fe",
+    "only_difference": "episodes.history",
+    "cases": {
+      "E7-12-H0": {
+        "raw": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-12-H1": {
+        "raw": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 444,
+            "kind": "shared_activity",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "start": 424,
+            "end": 444,
+            "outcome": "completed"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E7-12-H2": {
+        "raw": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "history": [
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 422,
+            "kind": "response",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY",
+            "outcome": "declined",
+            "by": "peer"
+          },
+          {
+            "episode": "c2736c3247264e4ede1d",
+            "minute": 421,
+            "kind": "invitation",
+            "role": "sender",
+            "peer": "1d9a495afeb9c5b9cab4",
+            "peer_role": "receiver",
+            "knowledge": "experience",
+            "activity": "read",
+            "place": "STUDY"
+          }
+        ],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9472,
+          "hunger": 0.0694
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                507,
+                532
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 520
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E6-01": {
+    "common": "cf729c4787a96281d3cfe525da47f9ebbd2655b91004539bd59610b9fda21141",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-01-文高": {
+        "raw": "854d3537b101c647d38ffacf28a730c811e939825565c962f62c7437db7a52d7",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-01-数高": {
+        "raw": "35059ecc0f906418dc0806d1e06290138e4f4e893a1a35a3a5bffd702f359bed",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      },
+      "E6-01-文低": {
+        "raw": "2bf8ae2d9b55f8575e59e5e92d9bb071140f97e8b82226d26d43622db590c14a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      },
+      "E6-01-数低": {
+        "raw": "ba06030a0263647b56d10f7b035c095b0219f5ef661df5dbf6b1d1fa756bb45c",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      }
+    }
+  },
+  "E8-01": {
+    "common": "6af80367dd68502c648de727f758797dc9e9a6b8bfa85908a50052cf5b0866e5",
+    "only_difference": "options.accept",
+    "cases": {
+      "E8-01-A02-A02": {
+        "raw": "bed4bd2ffc82dd61ba964d6b43cd967ca560f1eacb4f77776f2839c38ef070fb",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-01-A02-A03": {
+        "raw": "e9a8c9007e1333086963fb007542111b2dff2f8c1dfbbf3615f0db2518922536",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-01-A03-A02": {
+        "raw": "af6f0c7b08e569774f90583192905bfa8b970974a39f66b3b126a79d45fbc2ff",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-01-A03-A03": {
+        "raw": "e7f6acab9bdb40aa54bdc5e5f6aca5881b25dd70f3c254b8daef3e06af3215e2",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E6-02": {
+    "common": "ca160aa6d7e3df11330aacf462f1601c827707e61bd1dd2b513e34f1b805dd6c",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-02-数高": {
+        "raw": "17925c04d77cb6b0a9a6d7cbafa83c998486242829f5e897cbd5fb754f304ef8",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      },
+      "E6-02-文低": {
+        "raw": "977e91e8dcf3e2e0fc0281994def573213720c8cf742f43a7a14ffd52c0659e9",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      },
+      "E6-02-文高": {
+        "raw": "9be98dd891f9ea673aef55da229aab0968bc6d34e99010bf1a560cf516f0257d",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-02-数低": {
+        "raw": "1a73b714ab4aebb5eee5090cc63b38afb30816b5bf6f09b81696f9f5447b4e57",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      }
+    }
+  },
+  "E8-02": {
+    "common": "7f04581a4b215390e00667c3dc2129bf461579b49b69a8ed66f21ca4a672ac48",
+    "only_difference": "options.accept",
+    "cases": {
+      "E8-02-A03-A03": {
+        "raw": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-02-A02-A03": {
+        "raw": "993e609eba40a97fe81f15965640618c423b7a4e733b51d4df1f8aae5506cfad",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-02-A02-A02": {
+        "raw": "fef9d30c59672b14b27f99a6fba9677904ae77f5a256de53e4a060a7fb7a1579",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-02-A03-A02": {
+        "raw": "f719aa27286fd839657fbb50ed9e2106f09f0a0570bd23ec99e0b136fd56771d",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E6-03": {
+    "common": "8663dc1d6b15dc86095dce9524c4ecf7d72fc03a80c25a11b1c6f1ffe686a124",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-03-数低": {
+        "raw": "fe45ea1e222200950e5fda656617f95cf641c4c987c6a67ca87e366a9ea1e0e7",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      },
+      "E6-03-文高": {
+        "raw": "1a3af894400bbe8799cee808c8d9b0f8492947f947ddfa22fcba5b980c8f5795",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-03-数高": {
+        "raw": "f04c431b0dd5eafecc7feb294011da27898c38e8a3d2d34e09af81f0a409e75c",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      },
+      "E6-03-文低": {
+        "raw": "2a4b614203350273d46dc93b2ee988e1a00ac95406e5624f4b291742a6d62c41",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      }
+    }
+  },
+  "E6-04": {
+    "common": "32c62ba2966a1c34948cc3a5b8e475c40e28ab34f05c8affb425258156ef81bc",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-04-数高": {
+        "raw": "1ed9fc1aa8d6e810fe02855fb2bfd7bbb99c768d04883fd5f4e9bd732e4a501c",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      },
+      "E6-04-文高": {
+        "raw": "651559bc704c392825f5079c5e32ebb4d69d6ec4d654e821b6cf5630ad7b2816",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-04-文低": {
+        "raw": "86c141d8d7ceaefcec8d1d2d861150171cdf56d87fc6a08e0535ded65e5f17c7",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      },
+      "E6-04-数低": {
+        "raw": "469db95e4c35bcb33564985e3cdcfd539d3e033d7e820f9c86d097e0cba0410a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      }
+    }
+  },
+  "E8-03": {
+    "common": "7f04581a4b215390e00667c3dc2129bf461579b49b69a8ed66f21ca4a672ac48",
+    "only_difference": "options.accept",
+    "cases": {
+      "E8-03-A02-A03": {
+        "raw": "993e609eba40a97fe81f15965640618c423b7a4e733b51d4df1f8aae5506cfad",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-03-A03-A02": {
+        "raw": "f719aa27286fd839657fbb50ed9e2106f09f0a0570bd23ec99e0b136fd56771d",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-03-A02-A02": {
+        "raw": "fef9d30c59672b14b27f99a6fba9677904ae77f5a256de53e4a060a7fb7a1579",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-03-A03-A03": {
+        "raw": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E6-05": {
+    "common": "fbf81085563262e0a2a02c024534d3351c29d57537a5ab6991987c036a6301e4",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-05-文低": {
+        "raw": "b6427b14b5fb42c2536439e38b888657b3175c3789cf2a39a01f4a3698e78050",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      },
+      "E6-05-文高": {
+        "raw": "7b4a478e691ff17788ae8b01aa856b570486114496d65018847cf97489fa9dd0",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-05-数低": {
+        "raw": "da7937b6efb4abd67272cd64792ec231969a49de6b9c71622798866007899e3d",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      },
+      "E6-05-数高": {
+        "raw": "05a448b8a15ef4f15cb15b05b2b34a6c4e04c2d4b13e04ff5fd558c3ad9240f5",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      }
+    }
+  },
+  "E8-04": {
+    "common": "6af80367dd68502c648de727f758797dc9e9a6b8bfa85908a50052cf5b0866e5",
+    "only_difference": "options.accept",
+    "cases": {
+      "E8-04-A03-A02": {
+        "raw": "af6f0c7b08e569774f90583192905bfa8b970974a39f66b3b126a79d45fbc2ff",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-04-A03-A03": {
+        "raw": "e7f6acab9bdb40aa54bdc5e5f6aca5881b25dd70f3c254b8daef3e06af3215e2",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-04-A02-A03": {
+        "raw": "e9a8c9007e1333086963fb007542111b2dff2f8c1dfbbf3615f0db2518922536",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-04-A02-A02": {
+        "raw": "bed4bd2ffc82dd61ba964d6b43cd967ca560f1eacb4f77776f2839c38ef070fb",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  },
+  "E6-06": {
+    "common": "b70c0995f10164e6fe5e5de30aac15f935b7ef8c6c1e1de839ca8ca9f5d91862",
+    "only_difference": "self.personality.extraversion",
+    "cases": {
+      "E6-06-数低": {
+        "raw": "9f4e982a565c78948867713b9787a042b7afdea65fe81167d898220530da2d2b",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.2
+      },
+      "E6-06-文低": {
+        "raw": "dbb917e302a671914e213687ea1d946e4b12211cb6722e1ccadec47f4a9c0a8e",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较低"
+      },
+      "E6-06-文高": {
+        "raw": "ed7ab829f017e3179f94a93ec3b8a1a3b1757185abc679be562aa77420721c5f",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": "外向性较高"
+      },
+      "E6-06-数高": {
+        "raw": "3f235afa4e88426a2da8977e0d7232fb34f61e8ca4bcc7ef9b680d46b0b2ac9a",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "walk",
+              "room": "GARDEN",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.8
+      }
+    }
+  },
+  "E8-05": {
+    "common": "c4ba45d3de2f6218c5e0ac6ce7e858525df6e57ba315352775fedf507026dfbc",
+    "only_difference": "options.accept",
+    "cases": {
+      "E8-05-A03-A03": {
+        "raw": "e4699e90345c77227d73accbb702513f3b000bf6092c5c58a9bcf95ea888247c",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-05-A03-A02": {
+        "raw": "ce0673941db91c8c0acceac0c726f1d05b72a08f41251295c166390195e31230",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-05-A02-A02": {
+        "raw": "21b395b688650187cce9cf08594f554d52031460439ac993ae55a2340dcd10c8",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            14,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            18,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      },
+      "E8-05-A02-A03": {
+        "raw": "71ffe8027bffe73b576d2c98aa0ea8b9f2a260c74d0cc9f0a156893ee9b26a52",
+        "history": [],
+        "state": {
+          "movement_state": "idle",
+          "current_activity": "read",
+          "energy": 0.9984,
+          "hunger": 0.0018
+        },
+        "remaining": 59,
+        "options": [
+          [
+            18,
+            {
+              "peer": "b1ae2dda27572a783555",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "abd35ae47104a023b5ff",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ],
+          [
+            14,
+            {
+              "peer": "1d9a495afeb9c5b9cab4",
+              "activity": "read",
+              "room": "STUDY",
+              "window": [
+                423,
+                448
+              ],
+              "request": "6a74b072beb66da05d1a",
+              "proposal_version": 1,
+              "deadline": 436
+            }
+          ]
+        ],
+        "truncated": false,
+        "version": 1,
+        "personality": 0.4
+      }
+    }
+  }
+}

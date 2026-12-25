@@ -1,0 +1,7483 @@
+{
+  "version": "p33b-v1",
+  "target": 500000,
+  "attempts": 100,
+  "hard_bound": null,
+  "seed": 1,
+  "schedule_seed": 3302,
+  "engine_digest": "899833d50c3d2fce9c6fc4f84c87c677f1958e724e321c91861993c72b2d1fe1",
+  "model": "deepseek-flash",
+  "contract": "pick-v1",
+  "prompt": "resident-v1",
+  "model_parameters": {
+    "stream": false,
+    "thinking": "disabled",
+    "max_tokens": 256,
+    "response_format": "json_object"
+  },
+  "sampling": "供应商默认，省略 temperature/top_p/seed",
+  "rates": {
+    "peak": [
+      4,
+      200,
+      800
+    ],
+    "idle": [
+      2,
+      100,
+      400
+    ]
+  },
+  "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+  "checked": "2026-12-25",
+  "analysis": "采纳回放一致，缺失排除。E5 三类 D。E7 四层等权配对 H1−H0 主，H2−H0、H1−H2 次，E5 替代敏感性。E6 完整块文字高低差减数值高低差。E8 完整块固定另一因素比较 A02 接受差。",
+  "stop": "整块不足、超限、冻结、请求变化、通信、回执、采纳或回放异常即停，不续跑。",
+  "cases": [
+    {
+      "case_id": "E5-01-A03",
+      "block": "E5-01",
+      "block_id": "E5-01",
+      "sequence": 1,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-01-A02",
+      "block": "E5-01",
+      "block_id": "E5-01",
+      "sequence": 2,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-01-H2",
+      "block": "E7-01",
+      "block_id": "E7-01",
+      "sequence": 3,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "e489facb2b85289cc90c2fadd73d496a45d62473ed73a5858b21c76f3415f583",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-01-H0",
+      "block": "E7-01",
+      "block_id": "E7-01",
+      "sequence": 4,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-01-H1",
+      "block": "E7-01",
+      "block_id": "E7-01",
+      "sequence": 5,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "74cfe1597a76bb79eda199d61c52d011e72f2b345fdd75dd90497be713d18065",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-02-A02",
+      "block": "E5-02",
+      "block_id": "E5-02",
+      "sequence": 6,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-02-A03",
+      "block": "E5-02",
+      "block_id": "E5-02",
+      "sequence": 7,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-02-H0",
+      "block": "E7-02",
+      "block_id": "E7-02",
+      "sequence": 8,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-02-H1",
+      "block": "E7-02",
+      "block_id": "E7-02",
+      "sequence": 9,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "2508e3b12a5c26f638aecc557431da4f47b0c49c6989771a15b486cc6a0a1dd0",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-02-H2",
+      "block": "E7-02",
+      "block_id": "E7-02",
+      "sequence": 10,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "f076c0d386161a5c4b3699f41bbe2c892acd539d7216813c4aa9566352e09c63",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-03-A03",
+      "block": "E5-03",
+      "block_id": "E5-03",
+      "sequence": 11,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-03-A02",
+      "block": "E5-03",
+      "block_id": "E5-03",
+      "sequence": 12,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-03-H1",
+      "block": "E7-03",
+      "block_id": "E7-03",
+      "sequence": 13,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "ffbb789ae860d376de0cfcebb37be45e589f40c9563a3e4a930a0d0c8d5cc177",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-03-H2",
+      "block": "E7-03",
+      "block_id": "E7-03",
+      "sequence": 14,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d9f74e858c6adcdf0e0e7da2ecc8cc8482b6e2dad7158990f8fd72e07ceee6aa",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-03-H0",
+      "block": "E7-03",
+      "block_id": "E7-03",
+      "sequence": 15,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-04-A02",
+      "block": "E5-04",
+      "block_id": "E5-04",
+      "sequence": 16,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 4,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-04-A03",
+      "block": "E5-04",
+      "block_id": "E5-04",
+      "sequence": 17,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 4,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-04-H1",
+      "block": "E7-04",
+      "block_id": "E7-04",
+      "sequence": 18,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "480f3c5121a7e1656b438d039bc46f98bbb3cbd590402bbbdd94ae3cd4a38396",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-04-H2",
+      "block": "E7-04",
+      "block_id": "E7-04",
+      "sequence": 19,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d0c3edc36652a861718b0287d908dfb60bee6137b66b605d8e0beab404ce42ba",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-04-H0",
+      "block": "E7-04",
+      "block_id": "E7-04",
+      "sequence": 20,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-05-A03",
+      "block": "E5-05",
+      "block_id": "E5-05",
+      "sequence": 21,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 5,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-05-A02",
+      "block": "E5-05",
+      "block_id": "E5-05",
+      "sequence": 22,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 5,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-05-H2",
+      "block": "E7-05",
+      "block_id": "E7-05",
+      "sequence": 23,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d9f74e858c6adcdf0e0e7da2ecc8cc8482b6e2dad7158990f8fd72e07ceee6aa",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-05-H0",
+      "block": "E7-05",
+      "block_id": "E7-05",
+      "sequence": 24,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-05-H1",
+      "block": "E7-05",
+      "block_id": "E7-05",
+      "sequence": 25,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "ffbb789ae860d376de0cfcebb37be45e589f40c9563a3e4a930a0d0c8d5cc177",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-06-A02",
+      "block": "E5-06",
+      "block_id": "E5-06",
+      "sequence": 26,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 6,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-06-A03",
+      "block": "E5-06",
+      "block_id": "E5-06",
+      "sequence": 27,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 6,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-06-H2",
+      "block": "E7-06",
+      "block_id": "E7-06",
+      "sequence": 28,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d0c3edc36652a861718b0287d908dfb60bee6137b66b605d8e0beab404ce42ba",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-06-H0",
+      "block": "E7-06",
+      "block_id": "E7-06",
+      "sequence": 29,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-06-H1",
+      "block": "E7-06",
+      "block_id": "E7-06",
+      "sequence": 30,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "480f3c5121a7e1656b438d039bc46f98bbb3cbd590402bbbdd94ae3cd4a38396",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-07-A02",
+      "block": "E5-07",
+      "block_id": "E5-07",
+      "sequence": 31,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 7,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-07-A03",
+      "block": "E5-07",
+      "block_id": "E5-07",
+      "sequence": 32,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 7,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-07-H1",
+      "block": "E7-07",
+      "block_id": "E7-07",
+      "sequence": 33,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "2508e3b12a5c26f638aecc557431da4f47b0c49c6989771a15b486cc6a0a1dd0",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-07-H2",
+      "block": "E7-07",
+      "block_id": "E7-07",
+      "sequence": 34,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "f076c0d386161a5c4b3699f41bbe2c892acd539d7216813c4aa9566352e09c63",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-07-H0",
+      "block": "E7-07",
+      "block_id": "E7-07",
+      "sequence": 35,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-08-H0",
+      "block": "E7-08",
+      "block_id": "E7-08",
+      "sequence": 36,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-08-H1",
+      "block": "E7-08",
+      "block_id": "E7-08",
+      "sequence": 37,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "74cfe1597a76bb79eda199d61c52d011e72f2b345fdd75dd90497be713d18065",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-08-H2",
+      "block": "E7-08",
+      "block_id": "E7-08",
+      "sequence": 38,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "e489facb2b85289cc90c2fadd73d496a45d62473ed73a5858b21c76f3415f583",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-08-A03",
+      "block": "E5-08",
+      "block_id": "E5-08",
+      "sequence": 39,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 8,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-08-A02",
+      "block": "E5-08",
+      "block_id": "E5-08",
+      "sequence": 40,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 8,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-09-H2",
+      "block": "E7-09",
+      "block_id": "E7-09",
+      "sequence": 41,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "8bc0fe9b315a36ae2a423f1c11590422008e47e84a1c04561b762c6f39202c5d",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "f076c0d386161a5c4b3699f41bbe2c892acd539d7216813c4aa9566352e09c63",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-09-H0",
+      "block": "E7-09",
+      "block_id": "E7-09",
+      "sequence": 42,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-09-H1",
+      "block": "E7-09",
+      "block_id": "E7-09",
+      "sequence": 43,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "6ac9e4217f070099ed02d0ef44cc663fe49ff037dd1f3516d48fb81427731306",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "2508e3b12a5c26f638aecc557431da4f47b0c49c6989771a15b486cc6a0a1dd0",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-2-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-09-A03",
+      "block": "E5-09",
+      "block_id": "E5-09",
+      "sequence": 44,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 9,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-09-A02",
+      "block": "E5-09",
+      "block_id": "E5-09",
+      "sequence": 45,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 9,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-10-H0",
+      "block": "E7-10",
+      "block_id": "E7-10",
+      "sequence": 46,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-10-H1",
+      "block": "E7-10",
+      "block_id": "E7-10",
+      "sequence": 47,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "23776da610dc70e9ba3ab75d439343d4f06e98160b3a1b6c6f91f7f25a70c5e9",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "480f3c5121a7e1656b438d039bc46f98bbb3cbd590402bbbdd94ae3cd4a38396",
+      "engine_context": "b7b7adccefe84257adb99a1fbcc4a7cbbd02988a48b67787235e9e72ca8a9931",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-10-H2",
+      "block": "E7-10",
+      "block_id": "E7-10",
+      "sequence": 48,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A02",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "dc9c02f65efd4a7ea6b7316c55a55f893cd5782a3e40ce0f8e18ede06398677c",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d0c3edc36652a861718b0287d908dfb60bee6137b66b605d8e0beab404ce42ba",
+      "engine_context": "624df82845dc8cc71742df2d28251d01d781d0f188640815875f0d6bc435e505",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-4-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E5-10-A02",
+      "block": "E5-10",
+      "block_id": "E5-10",
+      "sequence": 49,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 10,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E5-10-A03",
+      "block": "E5-10",
+      "block_id": "E5-10",
+      "sequence": 50,
+      "group": "E5",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 10,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-11-H1",
+      "block": "E7-11",
+      "block_id": "E7-11",
+      "sequence": 51,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fafc199beaef30dbef9cb6fd6cfecfdbd176dbf34a2ffd873399075998e420ce",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "74cfe1597a76bb79eda199d61c52d011e72f2b345fdd75dd90497be713d18065",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H1"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-11-H2",
+      "block": "E7-11",
+      "block_id": "E7-11",
+      "sequence": 52,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "c56f4504183a25126cb2c972f8d7ee7065cee0dd3ed91c4724b22ea116cc7e97",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "e489facb2b85289cc90c2fadd73d496a45d62473ed73a5858b21c76f3415f583",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H2"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-11-H0",
+      "block": "E7-11",
+      "block_id": "E7-11",
+      "sequence": 53,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 2,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "eea170114269b8946eeabd3afde653a7d5ad67233743958ef95fd4e2ea66a826",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "704df1f06475d2f113bf4146f77b60532a64b330a0bc422e84eceea2d9c4a710",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-1-H0",
+        "E3-2-H0"
+      ],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E7-12-H0",
+      "block": "E7-12",
+      "block_id": "E7-12",
+      "sequence": 54,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H0",
+      "history": "H0",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "842321068e5bb4f58b77d0f8cd25175ac09f45e102341828bf3a88226729b57a",
+        "wire_bytes": 5235,
+        "input_estimate": 11494,
+        "output_limit": 256,
+        "estimated_cost": 25036,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 25036,
+      "context": "241766bad26c6e8ecc73707056b1b801a89bf4250ee204215513af3733c76609",
+      "engine_context": "d8fb80b9529560286a127007a42c3ca1d6cfdbbc6137bd71dada84e36a9ac1ea",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H0",
+        "E3-4-H0"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-12-H1",
+      "block": "E7-12",
+      "block_id": "E7-12",
+      "sequence": 55,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H1",
+      "history": "H1",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e0f2b570166dce1803f5b1263b6cb53ab90cfba576afa97990d176a428409e99",
+        "wire_bytes": 5522,
+        "input_estimate": 12068,
+        "output_limit": 256,
+        "estimated_cost": 26184,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 26184,
+      "context": "ffbb789ae860d376de0cfcebb37be45e589f40c9563a3e4a930a0d0c8d5cc177",
+      "engine_context": "c1c6e75bbd1c368b16b3ff5920da8f784b906a47da2ff61b74a372ac00cf58ff",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H1"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E7-12-H2",
+      "block": "E7-12",
+      "block_id": "E7-12",
+      "sequence": 56,
+      "group": "E7",
+      "seed": 1,
+      "minute": 506,
+      "trajectory": null,
+      "round": 3,
+      "repeat": 3,
+      "scene": "共读/共读",
+      "focus": "A03",
+      "focus_position": 1,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "H2",
+      "history": "H2",
+      "small": null,
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "d3b7441882a733c8a652a119a4e3fae29b8190af4150333725780a26785e90cd",
+        "wire_bytes": 5734,
+        "input_estimate": 12492,
+        "output_limit": 256,
+        "estimated_cost": 27032,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 27032,
+      "context": "d9f74e858c6adcdf0e0e7da2ecc8cc8482b6e2dad7158990f8fd72e07ceee6aa",
+      "engine_context": "58d5836c181d4ff8c74fcb23926783ecb72dd820848ac6060e04102881c8b3cd",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [
+        "E3-3-H2"
+      ],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-01-文高",
+      "block": "E6-01",
+      "block_id": "E6-01",
+      "sequence": 57,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "854d3537b101c647d38ffacf28a730c811e939825565c962f62c7437db7a52d7",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "7079e46abb13d7c5c8c43b8726ac7cf99cfccf8664f450ae61278cc6790f1b9f",
+      "engine_context": "09a4cdee129588dfa7d535ed608bc6734d517508d2b209aba0266b22d4d70802",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-01-数高",
+      "block": "E6-01",
+      "block_id": "E6-01",
+      "sequence": 58,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "35059ecc0f906418dc0806d1e06290138e4f4e893a1a35a3a5bffd702f359bed",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "872f6e3a76ba7f289355a22e28d4863db9a83f06f776b2982a9185e91a2990d8",
+      "engine_context": "09a4cdee129588dfa7d535ed608bc6734d517508d2b209aba0266b22d4d70802",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-01-文低",
+      "block": "E6-01",
+      "block_id": "E6-01",
+      "sequence": 59,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "2bf8ae2d9b55f8575e59e5e92d9bb071140f97e8b82226d26d43622db590c14a",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "510513cbf66f066759a946c93facaa8c9118ed864d7003bb52bf44b1ebb2faeb",
+      "engine_context": "ebaea43d1d2a56057d7e99c63ab072fdef17604aed1dc47becaed80def9a549b",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-01-数低",
+      "block": "E6-01",
+      "block_id": "E6-01",
+      "sequence": 60,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "ba06030a0263647b56d10f7b035c095b0219f5ef661df5dbf6b1d1fa756bb45c",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "ca9ecde739172acfd3653c855cf520eec1564fd12c2e6505466ce8fcbceeac64",
+      "engine_context": "ebaea43d1d2a56057d7e99c63ab072fdef17604aed1dc47becaed80def9a549b",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-01-A02-A02",
+      "block": "E8-01",
+      "block_id": "E8-01",
+      "sequence": 61,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "A02-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "bed4bd2ffc82dd61ba964d6b43cd967ca560f1eacb4f77776f2839c38ef070fb",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "f29f7c054c4e64aa4ba724e42f7452cdda3f699de699234ca0be1be47316d3e7",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-01-A02-A03",
+      "block": "E8-01",
+      "block_id": "E8-01",
+      "sequence": 62,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "A02-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e9a8c9007e1333086963fb007542111b2dff2f8c1dfbbf3615f0db2518922536",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "3ab9d392440724d4758438e91f05cd9992ebbc08a60655bd22f014e529bdc9a4",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-01-A03-A02",
+      "block": "E8-01",
+      "block_id": "E8-01",
+      "sequence": 63,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "A03-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "af6f0c7b08e569774f90583192905bfa8b970974a39f66b3b126a79d45fbc2ff",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "3da90121d20f08054a1bd46b2234321e967407d464af0b1d29185a7f5074cb76",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-01-A03-A03",
+      "block": "E8-01",
+      "block_id": "E8-01",
+      "sequence": 64,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "A03-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e7f6acab9bdb40aa54bdc5e5f6aca5881b25dd70f3c254b8daef3e06af3215e2",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "495cf040ea803860900d9a4fa520bb98ba913165c5d17b6dc7f51a143b882f7e",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-02-数高",
+      "block": "E6-02",
+      "block_id": "E6-02",
+      "sequence": 65,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "17925c04d77cb6b0a9a6d7cbafa83c998486242829f5e897cbd5fb754f304ef8",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "2a754601390fa132d6a991a2a21b54a73f9eaebf49a005bf9dbe428f32ffebdc",
+      "engine_context": "11a53086880b72a5e39f78867ca4c666a91fd5e19452c300a784a5db80d69e18",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-02-文低",
+      "block": "E6-02",
+      "block_id": "E6-02",
+      "sequence": 66,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "977e91e8dcf3e2e0fc0281994def573213720c8cf742f43a7a14ffd52c0659e9",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "29c1b5aeaf4977d6d47c2c1bc327de05672bfe76c9bce67eeb4da899130d73e4",
+      "engine_context": "475c1cc7741557941974245e7587473b92e249c1f027f0eada3e64a5fa9279eb",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-02-文高",
+      "block": "E6-02",
+      "block_id": "E6-02",
+      "sequence": 67,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "9be98dd891f9ea673aef55da229aab0968bc6d34e99010bf1a560cf516f0257d",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "9f992e01223adb455196d97b1082ab1e088448ce109e73d1e7810c7c65ba4688",
+      "engine_context": "11a53086880b72a5e39f78867ca4c666a91fd5e19452c300a784a5db80d69e18",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-02-数低",
+      "block": "E6-02",
+      "block_id": "E6-02",
+      "sequence": 68,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "1a73b714ab4aebb5eee5090cc63b38afb30816b5bf6f09b81696f9f5447b4e57",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "c845a310bdb00f615f198bffab8f3acc8550504169d3848461575203cb12e50d",
+      "engine_context": "475c1cc7741557941974245e7587473b92e249c1f027f0eada3e64a5fa9279eb",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-02-A03-A03",
+      "block": "E8-02",
+      "block_id": "E8-02",
+      "sequence": 69,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "bcb2d736bcbdf291d57cf740bab9b48510e55589bf301a1ec6df2c8367332838",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-02-A02-A03",
+      "block": "E8-02",
+      "block_id": "E8-02",
+      "sequence": 70,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "993e609eba40a97fe81f15965640618c423b7a4e733b51d4df1f8aae5506cfad",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "49ed63c414035a50aeb431aeb41ba34312eabdead328029206c22150fc671eb8",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-02-A02-A02",
+      "block": "E8-02",
+      "block_id": "E8-02",
+      "sequence": 71,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fef9d30c59672b14b27f99a6fba9677904ae77f5a256de53e4a060a7fb7a1579",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "cd36f05bce056e0727a1cee613f2f9b997a311e9218fbb10e7febdbbe20fb39e",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-02-A03-A02",
+      "block": "E8-02",
+      "block_id": "E8-02",
+      "sequence": 72,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "f719aa27286fd839657fbb50ed9e2106f09f0a0570bd23ec99e0b136fd56771d",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "44bd682c62e1cf080febdbbc1064c4955468f8fb65d73678754fef59e93b4945",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-03-数低",
+      "block": "E6-03",
+      "block_id": "E6-03",
+      "sequence": 73,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fe45ea1e222200950e5fda656617f95cf641c4c987c6a67ca87e366a9ea1e0e7",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "a0ab109b20979c09bb82b737c9ce8e1381bfb78d5687d01afebfa10fa60c50eb",
+      "engine_context": "cd1fec1ed7fabcd8b6430d10ae3c5649da52f8c8dee550eaaf433178e3ff3eda",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-03-文高",
+      "block": "E6-03",
+      "block_id": "E6-03",
+      "sequence": 74,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "1a3af894400bbe8799cee808c8d9b0f8492947f947ddfa22fcba5b980c8f5795",
+        "wire_bytes": 5181,
+        "input_estimate": 11386,
+        "output_limit": 256,
+        "estimated_cost": 24820,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24820,
+      "context": "efa54813d864ddada02bc5f516f615a32eea96126bd9fac4dae35ea5e5d6c422",
+      "engine_context": "e5f6981c94d5b61bb2ca02b79a8862f63c08ab839644cac6905dfd6a0c230c95",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-03-数高",
+      "block": "E6-03",
+      "block_id": "E6-03",
+      "sequence": 75,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "f04c431b0dd5eafecc7feb294011da27898c38e8a3d2d34e09af81f0a409e75c",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "df76a2212b02d093931bf8bd0b5abbe4688334c920204854e737dde2f14ea7ca",
+      "engine_context": "e5f6981c94d5b61bb2ca02b79a8862f63c08ab839644cac6905dfd6a0c230c95",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-03-文低",
+      "block": "E6-03",
+      "block_id": "E6-03",
+      "sequence": 76,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 1,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "2a4b614203350273d46dc93b2ee988e1a00ac95406e5624f4b291742a6d62c41",
+        "wire_bytes": 5181,
+        "input_estimate": 11386,
+        "output_limit": 256,
+        "estimated_cost": 24820,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24820,
+      "context": "00098cd5233435249e4b56f082c5c8e3537ab11c067ca19221e0c6b40822982d",
+      "engine_context": "cd1fec1ed7fabcd8b6430d10ae3c5649da52f8c8dee550eaaf433178e3ff3eda",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-04-数高",
+      "block": "E6-04",
+      "block_id": "E6-04",
+      "sequence": 77,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "1ed9fc1aa8d6e810fe02855fb2bfd7bbb99c768d04883fd5f4e9bd732e4a501c",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "ae91d8178803b7afaaf28bf73990b8be5b3d1d74fd8a95a7e006a2012e1133a6",
+      "engine_context": "11a53086880b72a5e39f78867ca4c666a91fd5e19452c300a784a5db80d69e18",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-04-文高",
+      "block": "E6-04",
+      "block_id": "E6-04",
+      "sequence": 78,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "651559bc704c392825f5079c5e32ebb4d69d6ec4d654e821b6cf5630ad7b2816",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "ec79dcf20ac6235fc391713ae47083843402bfd9e47a8bc393182460f6ef1401",
+      "engine_context": "11a53086880b72a5e39f78867ca4c666a91fd5e19452c300a784a5db80d69e18",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-04-文低",
+      "block": "E6-04",
+      "block_id": "E6-04",
+      "sequence": 79,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "86c141d8d7ceaefcec8d1d2d861150171cdf56d87fc6a08e0535ded65e5f17c7",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "fe13f8dc9585a68cc01547ffed60e5f6e82f4208ffbe5ac85b3c122bdccd14aa",
+      "engine_context": "475c1cc7741557941974245e7587473b92e249c1f027f0eada3e64a5fa9279eb",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E6-04-数低",
+      "block": "E6-04",
+      "block_id": "E6-04",
+      "sequence": 80,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "469db95e4c35bcb33564985e3cdcfd539d3e033d7e820f9c86d097e0cba0410a",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "1bb60229fb6b2c4c3c63129b12f885c9e2c021ae1167933297eea27ce4f53282",
+      "engine_context": "475c1cc7741557941974245e7587473b92e249c1f027f0eada3e64a5fa9279eb",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-03-A02-A03",
+      "block": "E8-03",
+      "block_id": "E8-03",
+      "sequence": 81,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "993e609eba40a97fe81f15965640618c423b7a4e733b51d4df1f8aae5506cfad",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "49ed63c414035a50aeb431aeb41ba34312eabdead328029206c22150fc671eb8",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-03-A03-A02",
+      "block": "E8-03",
+      "block_id": "E8-03",
+      "sequence": 82,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "f719aa27286fd839657fbb50ed9e2106f09f0a0570bd23ec99e0b136fd56771d",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "44bd682c62e1cf080febdbbc1064c4955468f8fb65d73678754fef59e93b4945",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-03-A02-A02",
+      "block": "E8-03",
+      "block_id": "E8-03",
+      "sequence": 83,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "fef9d30c59672b14b27f99a6fba9677904ae77f5a256de53e4a060a7fb7a1579",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "cd36f05bce056e0727a1cee613f2f9b997a311e9218fbb10e7febdbbe20fb39e",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-03-A03-A03",
+      "block": "E8-03",
+      "block_id": "E8-03",
+      "sequence": 84,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "00354226c79a43d8421aed4b52b6492f1f1b528c1d41f06d357b3632bcf95acc",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "bcb2d736bcbdf291d57cf740bab9b48510e55589bf301a1ec6df2c8367332838",
+      "engine_context": "7e2217cc6c53a96d989e084e4d1d190f10621c91c26798ad4be1a9a88ccabcc1",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-05-文低",
+      "block": "E6-05",
+      "block_id": "E6-05",
+      "sequence": 85,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "b6427b14b5fb42c2536439e38b888657b3175c3789cf2a39a01f4a3698e78050",
+        "wire_bytes": 5181,
+        "input_estimate": 11386,
+        "output_limit": 256,
+        "estimated_cost": 24820,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24820,
+      "context": "77c9167016e82ecf0cb0e6ad7a3b1f7402d93eee348446e2bfc4ab1a00ff8648",
+      "engine_context": "cd1fec1ed7fabcd8b6430d10ae3c5649da52f8c8dee550eaaf433178e3ff3eda",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-05-文高",
+      "block": "E6-05",
+      "block_id": "E6-05",
+      "sequence": 86,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "7b4a478e691ff17788ae8b01aa856b570486114496d65018847cf97489fa9dd0",
+        "wire_bytes": 5181,
+        "input_estimate": 11386,
+        "output_limit": 256,
+        "estimated_cost": 24820,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24820,
+      "context": "22cd11f7b34b64998ad7769bf7142591ba7b3d193cc0848d527673368adcb1c9",
+      "engine_context": "e5f6981c94d5b61bb2ca02b79a8862f63c08ab839644cac6905dfd6a0c230c95",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-05-数低",
+      "block": "E6-05",
+      "block_id": "E6-05",
+      "sequence": 87,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "da7937b6efb4abd67272cd64792ec231969a49de6b9c71622798866007899e3d",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "1751426341b792ea66e8dd22b3d69ca93534b6429a2471b215a319143813f9a1",
+      "engine_context": "cd1fec1ed7fabcd8b6430d10ae3c5649da52f8c8dee550eaaf433178e3ff3eda",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-05-数高",
+      "block": "E6-05",
+      "block_id": "E6-05",
+      "sequence": 88,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "05a448b8a15ef4f15cb15b05b2b34a6c4e04c2d4b13e04ff5fd558c3ad9240f5",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "86247aef1a588f307da992eed6d8dc69ead168c00cebf79121be228f88b12c41",
+      "engine_context": "e5f6981c94d5b61bb2ca02b79a8862f63c08ab839644cac6905dfd6a0c230c95",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-04-A03-A02",
+      "block": "E8-04",
+      "block_id": "E8-04",
+      "sequence": 89,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "A03-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "af6f0c7b08e569774f90583192905bfa8b970974a39f66b3b126a79d45fbc2ff",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "3da90121d20f08054a1bd46b2234321e967407d464af0b1d29185a7f5074cb76",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-04-A03-A03",
+      "block": "E8-04",
+      "block_id": "E8-04",
+      "sequence": 90,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A03",
+      "condition": "A03-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e7f6acab9bdb40aa54bdc5e5f6aca5881b25dd70f3c254b8daef3e06af3215e2",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "495cf040ea803860900d9a4fa520bb98ba913165c5d17b6dc7f51a143b882f7e",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-04-A02-A03",
+      "block": "E8-04",
+      "block_id": "E8-04",
+      "sequence": 91,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "A02-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e9a8c9007e1333086963fb007542111b2dff2f8c1dfbbf3615f0db2518922536",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "3ab9d392440724d4758438e91f05cd9992ebbc08a60655bd22f014e529bdc9a4",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-04-A02-A02",
+      "block": "E8-04",
+      "block_id": "E8-04",
+      "sequence": 92,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "共读/散步",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "walk"
+      },
+      "first": "A02",
+      "condition": "A02-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "bed4bd2ffc82dd61ba964d6b43cd967ca560f1eacb4f77776f2839c38ef070fb",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "f29f7c054c4e64aa4ba724e42f7452cdda3f699de699234ca0be1be47316d3e7",
+      "engine_context": "27d7bfa2d6057b347326aac65492dd2534b58977bc400a14fc4ef8155e9b6832",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-06-数低",
+      "block": "E6-06",
+      "block_id": "E6-06",
+      "sequence": 93,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "数低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "9f4e982a565c78948867713b9787a042b7afdea65fe81167d898220530da2d2b",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "9299b6629c41117926bd3cf7937f1ca32bf2a66825765ac555693f7f00185e09",
+      "engine_context": "ebaea43d1d2a56057d7e99c63ab072fdef17604aed1dc47becaed80def9a549b",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-06-文低",
+      "block": "E6-06",
+      "block_id": "E6-06",
+      "sequence": 94,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "文低",
+      "history": null,
+      "small": null,
+      "extraversion": 0.2,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "dbb917e302a671914e213687ea1d946e4b12211cb6722e1ccadec47f4a9c0a8e",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "a0c664f15a798bd6f4fbb44b4f9e1e91278075312b0b84716a6c9d5cad0e2474",
+      "engine_context": "ebaea43d1d2a56057d7e99c63ab072fdef17604aed1dc47becaed80def9a549b",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-06-文高",
+      "block": "E6-06",
+      "block_id": "E6-06",
+      "sequence": 95,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "文高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "ed7ab829f017e3179f94a93ec3b8a1a3b1757185abc679be562aa77420721c5f",
+        "wire_bytes": 5187,
+        "input_estimate": 11398,
+        "output_limit": 256,
+        "estimated_cost": 24844,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24844,
+      "context": "e748c9bdf05463aee2f3b82ea258ab932a0e0d13c78ce00f8748962cf54fdd9b",
+      "engine_context": "09a4cdee129588dfa7d535ed608bc6734d517508d2b209aba0266b22d4d70802",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E6-06-数高",
+      "block": "E6-06",
+      "block_id": "E6-06",
+      "sequence": 96,
+      "group": "E6",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 2,
+      "scene": "散步/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "walk",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "数高",
+      "history": null,
+      "small": null,
+      "extraversion": 0.8,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "3f235afa4e88426a2da8977e0d7232fb34f61e8ca4bcc7ef9b680d46b0b2ac9a",
+        "wire_bytes": 5171,
+        "input_estimate": 11366,
+        "output_limit": 256,
+        "estimated_cost": 24780,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24780,
+      "context": "81eda3fbf8a1059f06dd14e419199dd60503bf12b98c20e138090ad3c72ade4f",
+      "engine_context": "09a4cdee129588dfa7d535ed608bc6734d517508d2b209aba0266b22d4d70802",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-05-A03-A03",
+      "block": "E8-05",
+      "block_id": "E8-05",
+      "sequence": 97,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "e4699e90345c77227d73accbb702513f3b000bf6092c5c58a9bcf95ea888247c",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "368fa10b7dceb9fdae310fcdd3917054b1856dc675d238169e2675e5c22ed44d",
+      "engine_context": "3158c7936b732dfc3765000f15cf93384c48c931f804a9f2d37b16aacaa095c7",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-05-A03-A02",
+      "block": "E8-05",
+      "block_id": "E8-05",
+      "sequence": 98,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A03",
+      "condition": "A03-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "ce0673941db91c8c0acceac0c726f1d05b72a08f41251295c166390195e31230",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "81e0fe2e643b1c00e6e9eefc0b48b162cedac248f8198cce63dc677ab1fc6d5a",
+      "engine_context": "3158c7936b732dfc3765000f15cf93384c48c931f804a9f2d37b16aacaa095c7",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A03",
+        "A02"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    },
+    {
+      "case_id": "E8-05-A02-A02",
+      "block": "E8-05",
+      "block_id": "E8-05",
+      "sequence": 99,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A02",
+      "history": null,
+      "small": "A02",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "21b395b688650187cce9cf08594f554d52031460439ac993ae55a2340dcd10c8",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "0a3020248ea4a527f5e1f89c2f5da43b86d46c3c5bb85f0cc75e3749785ef3aa",
+      "engine_context": "3158c7936b732dfc3765000f15cf93384c48c931f804a9f2d37b16aacaa095c7",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 18,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 14,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        14,
+        18
+      ]
+    },
+    {
+      "case_id": "E8-05-A02-A03",
+      "block": "E8-05",
+      "block_id": "E8-05",
+      "sequence": 100,
+      "group": "E8",
+      "seed": 1,
+      "minute": 422,
+      "trajectory": null,
+      "round": 2,
+      "repeat": 1,
+      "scene": "共读/共读",
+      "focus": null,
+      "focus_position": null,
+      "activities": {
+        "A02": "read",
+        "A03": "read"
+      },
+      "first": "A02",
+      "condition": "A02-A03",
+      "history": null,
+      "small": "A03",
+      "extraversion": null,
+      "quote": {
+        "model": "deepseek-flash",
+        "sha256": "71ffe8027bffe73b576d2c98aa0ea8b9f2a260c74d0cc9f0a156893ee9b26a52",
+        "wire_bytes": 5165,
+        "input_estimate": 11354,
+        "output_limit": 256,
+        "estimated_cost": 24756,
+        "verified_upper_bound": null,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1"
+      },
+      "model_parameters": {
+        "stream": false,
+        "thinking": "disabled",
+        "max_tokens": 256,
+        "response_format": "json_object"
+      },
+      "cost": 24756,
+      "context": "0382e9c55fd3701d85575865ba45e9cddec7c1fc6efe40edb9636d90c41e6b97",
+      "engine_context": "3158c7936b732dfc3765000f15cf93384c48c931f804a9f2d37b16aacaa095c7",
+      "mapping": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19
+      },
+      "original_stimuli": [],
+      "order": [
+        "A02",
+        "A03"
+      ],
+      "accept_ids": [
+        18,
+        14
+      ]
+    }
+  ],
+  "total": 2530544,
+  "checks": "1955a1df330b68b957752d7f2b220225985bc863709e31a99e4ce9597fb3e94f"
+}
