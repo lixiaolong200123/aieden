@@ -1,0 +1,62 @@
+[
+  {
+    "synthetic": true,
+    "invoice_first": true,
+    "transitions": [
+      "reserved",
+      "sent",
+      "timeout",
+      "unknown",
+      "confirmed",
+      "received",
+      "input_bound",
+      "late"
+    ],
+    "row": {
+      "status": "confirmed",
+      "usage": "{\"prompt_tokens\":33000,\"completion_tokens\":5,\"total_tokens\":33005}",
+      "cost": 66040,
+      "missing_split": 1,
+      "faults": "input_bound",
+      "valid": 0
+    },
+    "used": 66040,
+    "confirmed": 66040,
+    "blocks": [
+      "input_bound"
+    ],
+    "restarted_reserve": false,
+    "adopted": 0,
+    "world_attached": true
+  },
+  {
+    "synthetic": true,
+    "invoice_first": false,
+    "transitions": [
+      "reserved",
+      "sent",
+      "timeout",
+      "unknown",
+      "received",
+      "input_bound",
+      "late",
+      "confirmed"
+    ],
+    "row": {
+      "status": "confirmed",
+      "usage": "{\"prompt_tokens\":33000,\"completion_tokens\":5,\"total_tokens\":33005}",
+      "cost": 66040,
+      "missing_split": 1,
+      "faults": "input_bound",
+      "valid": 0
+    },
+    "used": 66040,
+    "confirmed": 66040,
+    "blocks": [
+      "input_bound"
+    ],
+    "restarted_reserve": false,
+    "adopted": 0,
+    "world_attached": true
+  }
+]

@@ -1,6 +1,10 @@
-# Project Eden · P3.2D-0 离线验收
+# Project Eden · P3.2D-1A 离线验收
 
 12 名陌生居民，17 个空间，5 类共享资源。P2 在 P1 基础上提供自主生活、个人观察、日计划、批量裁决、可恢复的单机世界、观察 API 与 Cocos 通信契约。离线场景仅验证工程行为，不能作为关系研究数据。普通服务、仿真和观察端保持离线。
+
+## P3.2D-1A 核账与首次实验准备
+
+[验收报告](docs/P3_2D_1A_OFFLINE_ACCEPTANCE_REPORT.md) · [五笔准备清单](reports/p32d1a/readiness.json)。根目录运行 `bash scripts/p32d1a_acceptance.sh`，在新临时目录复验。需要本地基线 fba8002 和现有 .venv。账单确认不清除技术异常。完整计费上界和响应名仍待核实，D-0 锁保持，当前授权 0 次。
 
 ## P3.2D-0 预演与复验
 
@@ -15,7 +19,7 @@ env -u DEEPSEEK_API_KEY ruff check eden-server scripts
 env -u DEEPSEEK_API_KEY python scripts/p32d0_acceptance.py --output-dir "$(mktemp -d)"
 ```
 
-[本轮验收报告](docs/P3_2D_0_OFFLINE_ACCEPTANCE_REPORT.md) · [逐轮对比](reports/p32d0/comparison.json) · [核账](docs/CONFIGURATION.md#p32c-独立验证入口) · [P3.2C 历史报告](docs/P3_2C_OFFLINE_ACCEPTANCE_REPORT.md)。请用新目录复验，历史世界缺少采用凭证时回放会停止。
+[D-0 验收报告](docs/P3_2D_0_OFFLINE_ACCEPTANCE_REPORT.md) · [逐轮对比](reports/p32d0/comparison.json) · [核账](docs/CONFIGURATION.md#p32c-独立验证入口) · [P3.2C 历史报告](docs/P3_2C_OFFLINE_ACCEPTANCE_REPORT.md)。请用新目录复验，历史世界缺少采用凭证时回放会停止。
 
 ### 仅供所有者主动在个人终端检查格式
 

@@ -259,7 +259,7 @@ def test_race_restart(tmp_path, stage):
     assert "concurrency" in stage.report()["block_reasons"]
     stage.sent(key)
     assert stage.receipt(key, USAGE, MODEL)
-    assert stage.confirm(key, 130) and not stage.confirm(key, 155)
+    assert stage.confirm(key, 130) and not stage.confirm(key, 130)
     assert stage.report()["confirmed"] == 130
     with pytest.raises(Conflict):
         Stage(tmp_path / "stage", stage.policy)
