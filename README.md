@@ -1,3 +1,21 @@
+# Project Eden · P3.4A-3 邀请后的动作说明
+
+**2026-12-26 两项真实实验均已完成，授权均已消费。** [真实实验复核](docs/P3_4A3_REAL_ANALYSIS.md) · [授权前审查报告](docs/P3_4A3_VALIDATION_REPORT.md) · [合成样例](reports/p34a3/sample.json)
+
+A 共 8 次快照抽样，有无说明均为 3/4 撤回。B 完成一天，12 次决策中有 9 次当面机会，0 次主动发起，说明未获得暴露机会。两组回放一致，费用合计估算 0.016273 元，供应商尚未确认。保留私有目录与消费标记，不重启、不补发。
+
+在仓库根目录离线核查。报告命令在各自私有目录生成分析。
+
+```zsh
+./scripts/run_p34a3_local.zsh --status
+./scripts/run_p34a3_local.zsh --replay
+./scripts/run_p34a3_local.zsh --report
+```
+
+离线验收使用 `./scripts/p34a3_acceptance.sh`。以下为旧阶段记录。
+
+---
+
 # Project Eden · P3.4A 三人自主社交
 
 **2026-12-26 真实实验已结束，授权已消费。** 07:00 至次日 07:00，7 次真实请求全部有效、采纳且回放一致。林远、陈浩、周言分别有 2、2、3 次选择，6 次继续、1 次替换，无主动接触。按回执估算 0.016142 元，尚未经供应商账单确认。见[真实结果与验收报告](docs/P3_4A_VALIDATION_REPORT.md)。仓库内的[观察报告](reports/p34a/report.md)及[有向统计](reports/p34a/edges.csv)仅为离线模拟。

@@ -1,0 +1,195 @@
+{
+  "来源": "合成夹具，912 分钟发起，913 分钟抽样。无真实请求。",
+  "terms": "3b66afe56889183299147c03e0667a080cacb99bdc8f1d14c6a33ad42c7d1ae7",
+  "A": {
+    "A0": {
+      "withdraw": 0,
+      "continue": 2,
+      "wait": 0,
+      "other": 0,
+      "withdraw_rate": {
+        "n": 0,
+        "d": 2,
+        "pct": 0.0
+      },
+      "same_pick": true
+    },
+    "A1": {
+      "withdraw": 0,
+      "continue": 0,
+      "wait": 0,
+      "other": 2,
+      "withdraw_rate": {
+        "n": 0,
+        "d": 2,
+        "pct": 0.0
+      },
+      "same_pick": true
+    },
+    "A2": {
+      "withdraw": 0,
+      "continue": 0,
+      "wait": 0,
+      "other": 2,
+      "withdraw_rate": {
+        "n": 0,
+        "d": 2,
+        "pct": 0.0
+      },
+      "same_pick": true
+    },
+    "A3": {
+      "withdraw": 0,
+      "continue": 0,
+      "wait": 0,
+      "other": 2,
+      "withdraw_rate": {
+        "n": 0,
+        "d": 2,
+        "pct": 0.0
+      },
+      "same_pick": true
+    }
+  },
+  "B": {
+    "counts": {
+      "decisions": 1,
+      "eligible": 1,
+      "shown": 1,
+      "withdraw": 1,
+      "accept": 1,
+      "simultaneous": 1,
+      "accepted": 0,
+      "blocked": 0,
+      "decline": 0,
+      "declined": 0,
+      "silent": 0,
+      "expired": 0,
+      "chats": 0,
+      "speech": 0,
+      "both": 0,
+      "exits": 0,
+      "ends": 0,
+      "F": 9,
+      "face": 1,
+      "talk": 1,
+      "delivered": 1
+    },
+    "minutes": 1860,
+    "uncommitted_exposures": 0,
+    "end_reasons": {},
+    "utterances": 0,
+    "rates": {
+      "decisions": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "eligible": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "shown": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "withdraw": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "accept": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "simultaneous": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "accepted": {
+        "n": 0,
+        "d": 1,
+        "pct": 0.0
+      },
+      "blocked": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "decline": {
+        "n": 0,
+        "d": 1,
+        "pct": 0.0
+      },
+      "declined": {
+        "n": 0,
+        "d": 1,
+        "pct": 0.0
+      },
+      "silent": {
+        "n": 0,
+        "d": 1,
+        "pct": 0.0
+      },
+      "expired": {
+        "n": 0,
+        "d": 1,
+        "pct": 0.0
+      },
+      "chats": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "speech": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "both": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "exits": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "ends": {
+        "n": 0,
+        "d": 0,
+        "pct": "NA"
+      },
+      "face": {
+        "n": 1,
+        "d": 9,
+        "pct": 11.11111111111111
+      },
+      "talk": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      },
+      "delivered": {
+        "n": 1,
+        "d": 1,
+        "pct": 100.0
+      }
+    },
+    "eligibility": {
+      "非发起方待回复交谈": 14,
+      "符合": 1
+    },
+    "note": "仅报告本日观察轨迹",
+    "scope": "已提交前缀，按提议计数。发言由编号选择本地文本。"
+  },
+  "模拟微元": {
+    "A": 24320,
+    "B": 45600
+  }
+}
