@@ -1,3 +1,17 @@
+# Project Eden · P3.4A 三人自主社交
+
+**2026-12-26 真实实验已结束，授权已消费。** 07:00 至次日 07:00，7 次真实请求全部有效、采纳且回放一致。林远、陈浩、周言分别有 2、2、3 次选择，6 次继续、1 次替换，无主动接触。按回执估算 0.016142 元，尚未经供应商账单确认。见[真实结果与验收报告](docs/P3_4A_VALIDATION_REPORT.md)。仓库内的[观察报告](reports/p34a/report.md)及[有向统计](reports/p34a/edges.csv)仅为离线模拟。
+
+在 Mac 项目根目录只读复核，不再派发或补发。
+
+```bash
+./scripts/run_p34a_local.zsh --status
+./scripts/run_p34a_local.zsh --report
+./scripts/run_p34a_local.zsh --replay
+```
+
+真实账本及报告仅在账户主目录 `~/.eden-p34a-v1/`，消费标记为同级 `.eden-p34a-v1.consumed`。中断后只核查，不重启或补发。未启动真实运行时，报告及回放入口读取仓库离线证据。以下为历史说明，原有付费授权均已消费。
+
 # Project Eden · P3.3B-R 受控恢复
 
 **2026-12-26 真实实验已结束。** A、B 两批共 100 次尝试，99 笔有效采纳并回放，32/33 个完整块。第 48 笔永久缺失，费用按 454 微元估算，未重试。授权已消费，无下一笔。见[最终中文分析与审查报告](docs/P3_3BR_REAL_ANALYSIS.md)。

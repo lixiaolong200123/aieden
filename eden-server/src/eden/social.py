@@ -977,7 +977,7 @@ class Batch:
         b = h.members[(h.members.index(a) + 1) % len(h.members)]
         if a == h.speaker:
             self.s.routines[a].reasons.append("turn")
-        elif h.last and h.last != a and a in h.alerts:
+        elif getattr(self.d, "listener_choices", False) or (h.last and h.last != a and a in h.alerts):
             self.s.routines[a].reasons.append("heard_turn")
         self.offer(a, "exit", b, request=h.key)
         if a != h.speaker:

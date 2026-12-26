@@ -35,6 +35,10 @@ SYSTEM = (
 def build(view, c):
     if getattr(c, "actor_id", None) != "A01":
         raise Conflict("路由错误")
+    return checked_body(view, c)
+
+
+def checked_body(view, c):
     view.check(c)
     data = json.loads(view.payload)["data"]
     pairs = sorted((i, k) for k, group in data["options"].items() for i, _ in group)

@@ -1,0 +1,7 @@
+sender,target,minutes,offered,opportunities,two,initiated,proposals,counters,delivered,accepted,declined,countered,silent,expired,pending,withdrawn,cancelled,completed,duration,initiation,acceptance,fulfillment,respond_accept,respond_decline,mutual,repeat_two,repeat_only,reencounter,repeat_memory
+A01,A02,172,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/2 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0
+A01,A03,74,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/2 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0
+A02,A01,172,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/2 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0
+A02,A03,286,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/2 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0
+A03,A01,74,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/3 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0
+A03,A02,286,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/3 (0.00%),0/0 不可估计,0/0 不可估计,0,0,False,0,0,0,0

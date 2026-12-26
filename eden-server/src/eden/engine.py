@@ -182,7 +182,11 @@ class Engine:
                 errors = {}
                 self.lock.release()
                 try:
-                    if len(contexts) == 1:
+                    if hasattr(g, "invoke_batch"):
+                        responses = g.invoke_batch(
+                            s, contexts, kind, requests, provider, current
+                        )
+                    elif len(contexts) == 1:
                         a = next(iter(contexts))
                         try:
                             responses[a] = invoke(a)
@@ -220,6 +224,7 @@ class Engine:
                 return {a: x[0] for a, x in responses.items()}
 
             d.ask = ask
+            d.listener_choices = getattr(self.gateway, "listener_choices", False)
             if command in ("create", "restore"):
                 d.emit(
                     "WORLD_CREATED" if command == "create" else "WORLD_RESTORED",
