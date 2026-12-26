@@ -268,7 +268,11 @@ class Stage:
             self._hold(key, bound, OUTPUT, metadata, now)
         return worst
 
+    def _pricing(self, metadata, bound, output):
+        return VERSION, contract(self.policy, metadata), estimate(bound, output)
+
     def _hold(self, key, bound, output, metadata, now):
+        version, binding, amount = self._pricing(compact(metadata), bound, output)
         self.db.execute(
             """INSERT INTO charges(attempt,experiment,day,reserved,status,metadata,rate,input_bound,output_bound,binding)
               VALUES(?,?,?,?,'reserved',?,?,?,?,?)""",
@@ -276,12 +280,12 @@ class Stage:
                 key,
                 self.policy.experiment,
                 str(now.date()),
-                estimate(bound, output),
+                amount,
                 compact(metadata),
-                VERSION,
+                version,
                 bound,
                 output,
-                contract(self.policy, compact(metadata)),
+                binding,
             ),
         )
         self.event(key, "reserved")
@@ -314,12 +318,15 @@ class Stage:
             if not row or self.dispatched_row(key):
                 raise Conflict("重复派发")
             reasons = self._dispatch_blocks(row)
+            version, binding, amount = self._pricing(
+                row["metadata"] or "", row["input_bound"] or 0, row["output_bound"] or 0
+            )
             if (
-                row["binding"] != contract(self.policy, row["metadata"] or "")
-                or row["rate"] != VERSION
+                row["binding"] != binding
+                or row["rate"] != version
                 or not row["input_bound"]
                 or not row["output_bound"]
-                or row["reserved"] != estimate(row["input_bound"], row["output_bound"])
+                or row["reserved"] != amount
                 or row["confirmed"] is not None
                 or row["cost"] is not None
             ):

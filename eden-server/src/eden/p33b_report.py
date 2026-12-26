@@ -253,6 +253,12 @@ def markdown(s, rows):
         if b["synthetic"]
         else "仅统计有效、采纳且回放一致的本轮回答。缺失不计零，旧答案不参与。",
         "",
+    ]
+    return "\n".join(lines) + "\n" + analysis_markdown(s, rows)
+
+
+def analysis_markdown(s, rows):
+    lines = [
         "## E5 · 相同输入的波动",
         "",
     ]

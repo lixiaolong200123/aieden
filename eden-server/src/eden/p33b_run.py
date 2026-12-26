@@ -160,7 +160,8 @@ def run(stage, folder, secret, transport):
     stop = "清单结束"
     for block, items in groupby(stage.manifest["cases"], lambda c: c["block"]):
         cases = list(items)
-        budget = stage.report(sum(c["cost"] for c in cases), slots=len(cases))
+        cost = getattr(stage, "amount", lambda c: c["cost"])
+        budget = stage.report(sum(map(cost, cases)), slots=len(cases))
         if budget["blocked"]:
             stop = block + " 块前停止 " + ",".join(budget["block_reasons"])
             break
@@ -171,7 +172,7 @@ def run(stage, folder, secret, transport):
             try:
                 unit(row, c, folder, stage, secret, transport)
             except (Exception, KeyboardInterrupt):  # noqa: BLE001 - never expose supplier data
-                stop = key + " " + row["missing"]
+                stop = key + " " + row["missing"].removeprefix(key + " ")
             account(stage.db, rows)
             with stage.write() as db:
                 db.execute("INSERT INTO results VALUES(?,?)", (key, compact(row)))

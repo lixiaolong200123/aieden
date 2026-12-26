@@ -223,16 +223,17 @@ class Pilot:
             require(type(self.transport) is httpx.MockTransport)
             transport = self.transport
         else:
-            require(fresh())
+            require(getattr(self.stage, "current_terms", fresh)())
             transport = self.transport()
             require(type(transport) is httpx.AsyncHTTPTransport)
+        total = getattr(self.stage, "total_timeout", ds.TOTAL)
         async with (
-            asyncio.timeout(ds.TOTAL),
+            asyncio.timeout(total),
             httpx.AsyncClient(
                 transport=transport,
                 trust_env=False,
                 follow_redirects=False,
-                timeout=httpx.Timeout(ds.TOTAL, connect=ds.CONNECT),
+                timeout=httpx.Timeout(total, connect=ds.CONNECT),
             ) as client,
         ):
             req = client.build_request(
@@ -250,6 +251,8 @@ class Pilot:
             if type(transport) is httpx.AsyncHTTPTransport:
                 self.outbound.append(key)
             response = await transport.handle_async_request(req)
+            if hasattr(self.stage, "total_timeout"):
+                self.details[key]["http"] = response.status_code
             try:
                 try:
                     require(response.request is req)
@@ -279,7 +282,22 @@ class Pilot:
                 or self.secret in str(packet.get("model"))
             )
             reason = f"http_{status}"
-        except (TimeoutError, httpx.TimeoutException):
+        except (TimeoutError, httpx.TimeoutException) as exc:
+            if hasattr(self.stage, "total_timeout"):
+                detail["error_class"] = next(
+                    (
+                        name
+                        for kind, name in (
+                            (httpx.ConnectTimeout, "connect"),
+                            (httpx.PoolTimeout, "pool"),
+                            (httpx.WriteTimeout, "write"),
+                            (httpx.ReadTimeout, "read"),
+                            (TimeoutError, "total"),
+                        )
+                        if isinstance(exc, kind)
+                    ),
+                    "timeout_unknown",
+                )
             reason = "timeout"
         except (KeyboardInterrupt, asyncio.CancelledError):
             reason = "cancelled"
@@ -289,6 +307,8 @@ class Pilot:
             packet = {}
         finally:
             detail["latency_ms"] = round((time.monotonic() - start) * 1000, 3)
+        if hasattr(self.stage, "total_timeout"):
+            detail.setdefault("error_class", None if reason == "http_200" else reason)
         if key not in self.transports:
             self.stage.unsent(key)
             self.stop = key + " 派发前阻断"
