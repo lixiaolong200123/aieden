@@ -27,15 +27,30 @@ def start(folder, adapter=None, record=None):
     e = Engine(c)
     c = config()
     s = create(c)
+    condition = (
+        record.get("condition") if record else getattr(adapter, "condition", None)
+    )
     if record:
         s.run_id, s.world_id = record["ids"]
     elif adapter.stage.policy.synthetic:
         s.run_id, s.world_id = digest("offline-run")[:32], digest("offline-world")[:32]
+        if condition:
+            s.run_id, s.world_id = adapter.ids
     d = Draft(s, c)
     d.emit("WORLD_CREATED", control=True)
+    if condition and not record and not adapter.stage.policy.synthetic:
+        require(
+            digest(s.model_dump(exclude={"run_id", "world_id"}))
+            == adapter.stage.approval["terms"]["initial"]
+        )
     e.store.commit(s, c, d.events, [], None, None)
     e._state, e._config = e.store.load()
-    g = e.gateway = Residents(e.store.path, c.llm)
+    if condition:
+        from .p34a2_route import Trial
+
+        g = e.gateway = Trial(e.store.path, c.llm, condition)
+    else:
+        g = e.gateway = Residents(e.store.path, c.llm)
     g.ledger.world = e.store
     g.origin = {}
     g.pending = []
@@ -61,11 +76,17 @@ def run(folder, adapter=None, record=None, checkpoint=None, prefix=False):
         "together": {a + b: 0 for a, b in permutations(ACTORS, 2)},
         "stop": "完整一天",
     }
+    if hasattr(g, "windows"):
+        data.update(
+            condition=[g.windows.mode, g.shuffle_groups], windows=[], trajectory=[]
+        )
     shadow = start(folder / "verify", record=data) if stage else None
     end = record["end"] if record else e.limit
 
     def command(name, **kwargs):
         g.pending = []
+        if "windows" in data:
+            g.windows.pending = []
         before = e._state
         if stage:
             stage.world_ok = lambda: (
@@ -82,6 +103,10 @@ def run(folder, adapter=None, record=None, checkpoint=None, prefix=False):
             if not stage:
                 raise
             stage.abort()
+            if "windows" in data:
+                data["failed_windows"] = [
+                    x | {"after": x["before"]} for x in g.windows.pending
+                ]
             data["stop"] = (
                 str(exc) if str(exc).startswith("整批停止 ") else "批次中断，未采纳"
             )
@@ -102,6 +127,21 @@ def run(folder, adapter=None, record=None, checkpoint=None, prefix=False):
             ):
                 data["together"][a + b] += s.current_time - before.current_time
         data["end"] = s.current_time
+        if "windows" in data:
+            data["windows"].extend(g.windows.pending)
+            state = s.model_dump(
+                exclude={
+                    "run_id",
+                    "world_id",
+                    "audit_sequence",
+                    "event_sequence",
+                    "world_version",
+                }
+            )
+            if state["social"]:
+                for key in ("used", "window_state"):
+                    state["social"].pop(key, None)
+            data["trajectory"].append([s.current_time, digest(state)])
         if checkpoint:
             save(
                 checkpoint,
@@ -111,8 +151,12 @@ def run(folder, adapter=None, record=None, checkpoint=None, prefix=False):
             try:
                 shadow.gateway.pending = []
                 shadow.gateway.tape = {x["execution"]: x for x in g.pending}
+                if "windows" in data:
+                    shadow.gateway.windows.pending = []
                 shadow.execute(name, **kwargs)
                 require(shadow._state == s and shadow.gateway.pending == g.pending)
+                if "windows" in data:
+                    require(shadow.gateway.windows.pending == g.windows.pending)
                 if g.pending:
                     require(
                         shadow.store.private_history(s.run_id)
@@ -149,7 +193,7 @@ def run(folder, adapter=None, record=None, checkpoint=None, prefix=False):
     elif record:
         require(
             data
-            == record
+            == {k: v for k, v in record.items() if k != "failed_windows"}
             | {
                 "stop": "完整一天",
                 "decisions": [x for x in record["decisions"] if x["adopted"]],

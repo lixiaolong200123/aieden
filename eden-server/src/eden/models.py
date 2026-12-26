@@ -244,6 +244,9 @@ class Social(Model):
     meetings: dict[str, Meeting] = {}
     chats: dict[str, Conversation] = {}
     used: dict[str, int] = {}
+    window_state: dict[str, dict[str, str]] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     seen: dict[str, list[str]] = {}
     known: dict[str, dict[str, str]] = {}
     cooldown: dict[str, int] = {}

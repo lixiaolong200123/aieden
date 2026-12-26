@@ -99,9 +99,18 @@ class Dynamic(Stage):
     _attempt_cap = 60
     total_timeout = 60
 
+    def directory(self, approval):
+        return pilot_local.directory().with_name(".eden-p34a-v1")
+
+    def policy_for(self, synthetic):
+        return Policy(synthetic)
+
+    def verified_terms(self):
+        return today() == CHECKED and self.approval["terms"] == manifest()
+
     def __init__(self, path, *, approval=None, authority=None):
         if approval is not None:
-            root = pilot_local.directory().with_name(".eden-p34a-v1")
+            root = self.directory(approval)
             require(
                 path == root / "stage.sqlite3"
                 and pilot_local.terminal()
@@ -118,7 +127,7 @@ class Dynamic(Stage):
         self.world_ok = lambda: True
         self.current = lambda: True
         require(not os.path.lexists(path))
-        super().__init__(path, Policy(approval is None))
+        super().__init__(path, self.policy_for(approval is None))
         self.inode = path.stat().st_ino
         self.version = self.db.execute("PRAGMA data_version").fetchone()[0]
         with self.write() as db:
@@ -137,13 +146,12 @@ class Dynamic(Stage):
             and (
                 self.policy.synthetic
                 or (
-                    today() == CHECKED
+                    self.verified_terms()
                     and pilot_local.terminal()
                     and deepseek.URL == "https://api.deepseek.com/chat/completions"
                     and deepseek.CONNECT == 4
                     and deepseek.OUTPUT == 256
                     and deepseek.MODEL == "deepseek-flash"
-                    and self.approval["terms"] == manifest()
                     and digest(self.approval) == self.scope
                     and self.authority()
                 )

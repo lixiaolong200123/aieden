@@ -367,13 +367,13 @@ class Batch:
             not h.private and h.room == room and h.turns == 0
             for h in self.z.chats.values()
         )
-        if (
-            not slots
-            or self.z.used.get(a, -1) >= slots[-1]
-            or not (free or new or joinable)
-        ):
+        if not slots or not (free or new or joinable):
             return
-        self.z.used[a] = slots[-1]
+        windows = getattr(self.d, "windows", None)
+        if windows is None:
+            if self.z.used.get(a, -1) >= slots[-1]:
+                return
+            self.z.used[a] = slots[-1]
         reasons = (["new_peer"] if new else []) + (["free_start"] if free else [])
         if joinable:
             reasons.append("public_chat")
@@ -391,6 +391,8 @@ class Batch:
                         window=[t + 2, t + self.cfg.reply_minutes + 12],
                     )
         self.contacts(a, peers)
+        if windows and not windows.filter(self, a, slots[-1], peers, reasons):
+            return
         targets = list(dict.fromkeys(b for k, b, _ in self.extra[a] if k in CONTACT))
         Random(f"{self.s.seed}/order/{a}/{t}").shuffle(targets)
         self.active[a] = {"visible": peers, "targets": targets, "triggers": reasons}
@@ -485,6 +487,8 @@ class Batch:
             for a, o in choices.items()
         }
         self.choices = choices
+        if getattr(self.d, "windows", None):
+            self.d.windows.resolve(self, contexts, choices)
         for a, option in choices.items():
             if (
                 option

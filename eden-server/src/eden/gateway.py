@@ -52,6 +52,7 @@ class Gateway:
         p = self.policy
         flash = (
             (self.adapter is not None or self.smoke_replay)
+            and not getattr(self, "local_only", False)
             and a == "A01"
             and kind == "decide"
         )

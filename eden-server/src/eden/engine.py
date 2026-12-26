@@ -224,6 +224,7 @@ class Engine:
                 return {a: x[0] for a, x in responses.items()}
 
             d.ask = ask
+            d.windows = getattr(self.gateway, "windows", None)
             d.listener_choices = getattr(self.gateway, "listener_choices", False)
             if command in ("create", "restore"):
                 d.emit(
