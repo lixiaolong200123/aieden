@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 import sys
@@ -8,12 +7,15 @@ from tempfile import TemporaryDirectory, mkdtemp
 from .. import pilot_local
 from ..p33br_audit import DB, Prefix
 from ..p33br_budget import append, exclusive
+from ..p34a_budget import neutral
 from ..p34b2.run import costs
 from ..p34b2a.regression import regression
 from ..pilot import offline, require
 from ..projection import digest
+from .analysis import markdown
+from .budget import VERSION
 from .diagnose import history_report
-from .experiment import CAP, execute, fresh, manifest, replay, root
+from .experiment import CAP, execute, fresh, manifest, preflight, replay, root
 from .history import verified
 
 
@@ -30,7 +32,30 @@ def rehearsal(tmp, data):
         execute(f, m, data)
         result = replay(f, data, True)
         require(fresh(f) is False and result == replay(f, data, True))
-        print(part, "内存模拟回放一致", result["stop"], result["cost"]["attempts"])
+        require(result["stop"] == ("完整配对" if part == "A" else "完整晚间"))
+        require(result["cost"]["usage"]["prompt_cache_hit_tokens"] == 0)
+        print(
+            part, "全未命中内存模拟回放一致", result["stop"], result["cost"]["attempts"]
+        )
+        if part == "A":
+            partial = tmp / "short"
+            execute(partial, m, data, handler=neutral)
+            stopped = replay(partial, data, True)
+            require(
+                stopped["stop"] == "逐笔余额不足，未完成"
+                and stopped["cost"]["attempts"] < 18
+            )
+            print("A 额度不足模拟", stopped["cost"]["attempts"], "笔后安全停止")
+
+
+def publish(part, data):
+    f = root(part)
+    if (f / DB).exists():
+        print(costs(f))
+    result = replay(f, data, False)
+    out = Path(mkdtemp(prefix="eden-people-audit-")) / "P3_4B2B_R_REAL_ANALYSIS.md"
+    out.write_text(markdown(result))
+    print("脱敏结果", out, result["stop"])
 
 
 def cli(args):
@@ -68,28 +93,19 @@ def cli(args):
                 report["ordinary"],
             )
             print(
-                "A 整组预留估算",
-                report["reserve"],
-                "上限",
+                VERSION,
+                "A 串行滚动预留范围（微元）",
+                report["individual_range"],
+                "最多",
+                CAP["A"][0],
+                "笔，上限",
                 CAP["A"][1],
-                "可信上界",
-                manifest("A", data, False)["terms"]["bound"],
             )
+            print("工程估算无法保证实际计费上限。B 独立授权，不自动启动。")
             for k in CAP:
                 print(k, "未运行" if fresh(root(k)) else "已锁定，请离线审计")
             if mode == "--replay":
-                f = root(part)
-                if (f / DB).exists():
-                    print(costs(f))
-                result = replay(f, data, False)
-                out = Path(mkdtemp()) / "P3_4B2B_REAL_ANALYSIS.md"
-                out.write_text(
-                    f"# P3.4B-2B {part} 单组回放\n\n仅描述已提交记录。供应商实扣未确认。\n\n```json\n"
-                    + json.dumps(result, ensure_ascii=False, indent=2)
-                    + "\n```\n"
-                )
-                print("脱敏结果", out)
-                return
+                return publish(part, data)
             if part is None:
                 if mode == "--dry-run":
                     rehearsal(path, data)
@@ -98,18 +114,14 @@ def cli(args):
                 append(out / "history.json", report)
                 for k in CAP:
                     m = manifest(k, data, False)
+                    preflight(m)
                     append(out / (k + ".json"), m)
                     print(k, "预演摘要", digest(m))
                 print("私有报告", out, "本次真实出站 0")
                 return
             m = manifest(part, data, False)
-            print(part, "授权前摘要", digest(m))
-            if m["terms"]["bound"] is None or (
-                part == "A" and report["reserve"] > CAP["A"][1]
-            ):
-                raise SystemExit(
-                    "可信 token 上界或整组预算不满足，停止在预演，未读取密钥。"
-                )
+            preflight(m)
+            require(fresh(root(part)))
             require(pilot_local.terminal())
             prefix = Prefix(pilot_local.directory())
         with exclusive(prefix) as lock:
@@ -123,8 +135,13 @@ def cli(args):
                             prior["cost"]["attempts"],
                             prior["cost"]["estimated"],
                         ]
-            execute(root(part), m, data, lock=lock)
-            print("已停止，请离线回放", part)
+            print(part, "授权前摘要", digest(m))
+            try:
+                execute(root(part), m, data, lock=lock)
+            finally:
+                if (root(part) / "checkpoint.json").exists():
+                    with offline():
+                        publish(part, data)
 
 
 if __name__ == "__main__":

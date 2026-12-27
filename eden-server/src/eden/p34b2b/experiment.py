@@ -7,28 +7,39 @@ from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from uuid import uuid4
+
+import httpx
 
 from .. import deepseek, pilot_local
+from ..core import Conflict
 from ..p33_budget import readonly
-from ..p33br_audit import DB, protect, receipts
+from ..p33br_audit import DB, protect
 from ..p33br_budget import append, today
 from ..p34a2_budget import read
 from ..p34a2_run import ledger
 from ..p34a3.history import archive, verify_db
-from ..p34a_budget import Adapter, Dynamic, Policy
+from ..p34a_budget import Dynamic, Policy, neutral
 from ..p34a_route import ROOT
 from ..p34a_run import save
 from ..p34b1.run import runtime
 from ..p34b2.run import money
-from ..p34b2.validation import cached
 from ..p34b2a import experiment as base
 from ..pilot import require
 from ..projection import digest
 from .analysis import answer, paired, trajectory
+from .budget import (
+    FROZEN,
+    STRATEGY,
+    VERSION,
+    Adapter,
+    audit,
+    frozen,
+    settle,
+    validate_quote,
+)
 from .diagnose import ORDER, plan
 from .history import SCRIPTS, SEAL, inventory, sources
-from .people import VERSION, Observed
+from .people import Observed
 
 CAP = {"A": [18, 60000], "B": [24, 90000]}
 
@@ -54,13 +65,14 @@ def terms():
         "shared": [42, 150000],
         "project": 1000000,
         "branch": "1135/G1/M/1155-1860",
-        "bound": deepseek.trusted_bound(),
+        "strategy": STRATEGY,
+        "ordered_bodies": FROZEN,
     }
 
 
 def manifest(part, data, mock):
     record, cps, h, nodes, report = data
-    run = "mock" if mock else uuid4().hex
+    run = "mock" if mock else digest([VERSION, today(), part, h.get("seal", None)])
     return {
         "part": part,
         "prior": [0, 0],
@@ -86,28 +98,14 @@ def preflight(m):
         and 0 <= m["prior"][1] <= 150000 - CAP[part][1]
         and h["project"] + h["available"] <= 1000000
     )
-    if part == "A":
-        require(len(m["plan"]) == 18 and len({r["execution"] for r in m["plan"]}) == 18)
-        # In-memory fixture always returns 1500 cached input tokens. Still
-        # allow all 256 output tokens in the mock group check.
-        total = sum(
-            60 + 256 * 8 if m["mock"] else x["quote"]["estimated_cost"]
-            for x in m["plan"]
-        )
-        require(total <= CAP[part][1])
+    require(len(m["plan"]) == 18 and len({r["execution"] for r in m["plan"]}) == 18)
+    for row in m["plan"]:
+        validate_quote(row["quote"])
     if not m["mock"]:
-        require(
-            h.get("seal") == SEAL
-            and deepseek.trusted_bound() is not None
-            and all(
-                x["quote"]["verified_upper_bound"] is not None
-                and type(x["quote"]["verified_upper_bound"]) is int
-                and 0
-                < x["quote"]["verified_upper_bound"]
-                <= x["quote"]["input_estimate"]
-                for x in m["plan"]
-            )
-        )
+        require(h.get("seal") == SEAL and frozen(m["plan"]) == FROZEN)
+    # Never add future quotes to the current hold.
+    if part == "A":
+        require(m["plan"][0]["quote"]["estimated_cost"] <= CAP["A"][1])
 
 
 def policy(part, mock):
@@ -120,6 +118,27 @@ class Stage(Dynamic):
         self.m = m
         self.gap = None
         super().__init__(f / DB, approval=None if m["mock"] else m, authority=stable)
+
+        with self.write():
+            self.db.execute(
+                "CREATE TABLE all_miss(attempt TEXT PRIMARY KEY REFERENCES charges(attempt))"
+            )
+
+            self.db.execute(
+                "CREATE TABLE invalid_picks(attempt TEXT PRIMARY KEY REFERENCES charges(attempt))"
+            )
+            self.db.execute(
+                "CREATE TABLE settlements(attempt TEXT PRIMARY KEY REFERENCES charges(attempt), period TEXT, usage_cost INTEGER, reserve_minus_cost INTEGER)"
+            )
+
+    def event(self, key, state):
+        super().event(key, state)
+        if state == "estimated":
+            settle(self.db, key)
+
+    def _hold(self, key, bound, output, metadata, now):
+        metadata["strategy"] = STRATEGY
+        super()._hold(key, bound, output, metadata, now)
 
     def directory(self, approval):
         return root(approval["part"])
@@ -143,17 +162,23 @@ class Stage(Dynamic):
         return r
 
     def reserve_batch(self, rows, current):
+        for row in rows:
+            validate_quote(row["quote"])
         if self.m["part"] == "A":
-            i = self.db.execute("SELECT count(*) FROM charges").fetchone()[0]
-            require(rows == [self.m["plan"][i]])
-        if not self.m["mock"]:
+            prior = list(
+                self.db.execute(
+                    "SELECT attempt,valid,status FROM charges ORDER BY rowid"
+                )
+            )
+            i = len(prior)
             require(
-                all(
-                    type(r["quote"]["verified_upper_bound"]) is int
-                    and 0
-                    < r["quote"]["verified_upper_bound"]
-                    <= r["quote"]["input_estimate"]
-                    for r in rows
+                i < 18
+                and rows == [self.m["plan"][i]]
+                and all(
+                    r["valid"]
+                    and r["status"] == "estimated"
+                    and r["attempt"] == self.m["plan"][j]["execution"]
+                    for j, r in enumerate(prior)
                 )
             )
         super().reserve_batch(rows, current)
@@ -162,13 +187,25 @@ class Stage(Dynamic):
 def probe(f, nodes, adapter):
     stage = adapter.stage
     actions = []
+    stop = "完整配对"
     save(
         f / "checkpoint.json",
         {"actions": actions, "binding": digest([stage.m, actions])},
     )
     try:
         for row, r in plan(nodes, stage.m["run"]):
-            stage.reserve_batch([row], lambda: True)
+            try:
+                stage.reserve_batch([row], lambda: True)
+            except Conflict:
+                if (
+                    not stage.gap
+                    or stage.batch
+                    or set(stage.gap["reasons"])
+                    - {"experiment", "experiment_attempts", "共享余额不足"}
+                ):
+                    raise
+                stop = "逐笔余额不足，未完成"
+                break
             action = adapter.choose(r)
             answer(nodes, row, r, action)
             with stage.adoption([r.execution]):
@@ -179,8 +216,8 @@ def probe(f, nodes, adapter):
                 )
             stage.batch = {}
         with stage.write():
-            stage.event("run", "完整配对")
-        return {"stop": "完整配对", "bills": ledger(stage.db)}
+            stage.event("run", stop)
+        return {"stop": stop, "gap": stage.gap, "bills": ledger(stage.db)}
     except BaseException:
         stage.abort()
         raise
@@ -195,7 +232,45 @@ def fresh(f):
     return not any(os.path.lexists(p) for p in (f, f.with_suffix(".consumed")))
 
 
-def execute(f, m, data, *, lock=None, handler=cached):
+def authorize(m, unchanged):
+    require(not m["mock"] and pilot_local.terminal() and unchanged())
+    print(
+        "核对官网版本、权限、生效时间、计费范围及所有账户限制。不确定请退出。仅发送虚构个人输入与候选。"
+    )
+    print(*m["terms"]["base"]["evidence"], sep="\n")
+    require(
+        input("别名 版本 峰值命中 未命中 输出 空闲命中 未命中 输出元每百万 > ").split()
+        == [
+            "deepseek-flash",
+            "DeepSeek-V4.1-Flash-1214",
+            "0.04",
+            "2",
+            "8",
+            "0.02",
+            "1",
+            "4",
+        ]
+    )
+    n, limit = CAP[m["part"]]
+    print(
+        "外发虚构居民的个人投影、候选、合法人物资料和五维状态。确认未使用在聊天中出现过的密钥。"
+    )
+    phrase = f"本人已核实价格参数权限及新密钥，授权 {m['part']} 最多{n}次 {limit}微元 {digest(m)}"
+    print(phrase)
+    require(input("> ") == phrase and unchanged())
+    return pilot_local.read_credential()
+
+
+def uncached_fixture(request):
+    """Fixed synthetic usage for the complete no-cache rehearsal, no change to holds."""
+    packet = neutral(request).json()
+    packet["usage"].update(
+        prompt_tokens=1000, prompt_cache_miss_tokens=1000, total_tokens=1005
+    )
+    return httpx.Response(200, json=packet)
+
+
+def execute(f, m, data, *, lock=None, handler=uncached_fixture):
     preflight(m)
     mock = m["mock"]
     require(fresh(f))
@@ -228,22 +303,29 @@ def execute(f, m, data, *, lock=None, handler=cached):
     secret = None
     if not mock:
         require(f == root(m["part"]) and unchanged())
+        peer = root("B" if m["part"] == "A" else "A")
+        if fresh(peer):
+            require(m["prior"] == [0, 0])
+        else:
+            prior = replay(peer, data, False)
+            require(
+                prior["stop"] in ("完整配对", "完整晚间")
+                and m["prior"]
+                == [prior["cost"]["attempts"], prior["cost"]["estimated"]]
+            )
         print(
-            "核对官网版本、权限、生效时间、计费范围及所有账户限制。不确定请退出。仅发送虚构个人输入与候选。"
+            "工程估算无法保证实际计费上限。每笔按最终 UTF-8 字节数 × 2 + 1024 估算输入，全未命中、峰价、输出 256。"
         )
-        print(*m["terms"]["base"]["evidence"], sep="\n")
-        require(
-            input("别名 版本 峰值命中 未命中 输出元每百万 > ").split()
-            == ["deepseek-flash", "DeepSeek-V4.1-Flash-1214", "0.04", "2", "8"]
-        )
-        n, limit = CAP[m["part"]]
         print(
-            "外发虚构居民的个人投影、候选、合法人物资料和五维状态。确认未使用在聊天中出现过的密钥。"
+            VERSION,
+            digest(m),
+            "历史估算",
+            h["project"],
+            "A 单笔预留范围",
+            report["individual_range"],
+            "微元",
         )
-        phrase = f"本人已核实价格参数权限及新密钥，授权 {m['part']} 最多{n}次 {limit}微元 {digest(m)}"
-        print(phrase)
-        require(input("> ") == phrase and unchanged())
-        secret = pilot_local.read_credential()
+        secret = authorize(m, unchanged)
         require(unchanged())
     append(marker, digest(m))
     f.mkdir(mode=0o700)
@@ -259,6 +341,7 @@ def execute(f, m, data, *, lock=None, handler=cached):
                 shadow = branch(Path(tmp) / "shadow", m, record)
                 bundle = base.advance(f, d, shadow, adapter)
             require(not mock or not adapter.outbound)
+            bundle["accounting"] = digest(audit(stage.db, m, stage.policy, stage.scope))
             append(f / "bundle.json", bundle)
             append(f / "sealed.json", digest([m, read(f / "checkpoint.json"), bundle]))
         finally:
@@ -276,34 +359,49 @@ def replay(f, data, mock):
         and m["history"] == h
         and m["inputs"] == digest([record, cps, report])
     )
+    if not mock:
+        require(frozen(m["plan"]) == FROZEN and h.get("seal") == SEAL)
     requests = list(plan(nodes, m["run"]))
     require(m["plan"] == [x for x, _ in requests])
     with closing(readonly(f / DB)) as db:
         scope = db.execute("SELECT scope FROM authorization").fetchone()[0]
-        receipts(db)
+        details = audit(db, m, policy(m["part"], mock), scope)
         bills = ledger(db)
     require(mock or scope == digest(m))
     cp = read(f / "checkpoint.json")
     sealed = (f / "sealed.json").exists()
     if sealed:
         b = read(f / "bundle.json")
-        require(read(f / "sealed.json") == digest([m, cp, b]) and b["bills"] == bills)
+        require(
+            read(f / "sealed.json") == digest([m, cp, b])
+            and b["bills"] == bills
+            and b["accounting"] == digest(details)
+        )
         verify_db(f, scope, policy(m["part"], mock), bills, b["stop"], m["date"])
     if m["part"] == "A":
         require(cp["binding"] == digest([m, cp["actions"]]))
         cp = cp["actions"]
-        require(len(cp) <= 18 and (not sealed or len(cp) == 18))
+        require(len(cp) <= 18)
+        if sealed:
+            require(
+                (len(cp) == 18 and b["stop"] == "完整配对")
+                or (
+                    len(cp) < 18
+                    and b["stop"] == "逐笔余额不足，未完成"
+                    and sum(v["cost"] for v in bills.values())
+                    + m["plan"][len(cp)]["quote"]["estimated_cost"]
+                    > CAP["A"][1]
+                )
+            )
         rows = m["plan"][: len(cp)]
         results = {
             (row["minute"], row["cell"]): answer(nodes, row, r, action)
             for (row, r), action in zip(requests, cp)
         }
         invalid = None
-        if len(cp) < 18:
+        if len(cp) < 18 and details and details[-1].get("reason") == "invalid_pick":
             x = m["plan"][len(cp)]
-            bill = bills.get(x["execution"], {})
-            if bill.get("reason") == "http_200" and not bill.get("valid"):
-                invalid = (x["minute"], x["cell"])
+            invalid = (x["minute"], x["cell"])
         analysis = paired(report, results, invalid)
     else:
         with TemporaryDirectory() as tmp, runtime():
@@ -347,14 +445,19 @@ def replay(f, data, mock):
             )
         )
     usage = money(bills)
-    require(
-        usage["attempts"] <= CAP[m["part"]][0]
-        and usage["estimated"] + usage["unknown"] + usage["held"] <= CAP[m["part"]][1]
+    require(usage["attempts"] <= CAP[m["part"]][0])
+    usage["time_rate_estimate"] = sum(x.get("rate_cost", 0) for x in details)
+    usage["over_budget"] = max(
+        0, usage["estimated"] + usage["unknown"] + usage["held"] - CAP[m["part"]][1]
     )
+    if sealed:
+        require(not usage["over_budget"])
     return {
         "part": m["part"],
         "mock": mock,
         "stop": b["stop"] if sealed else "故障冻结，仅核验已提交前缀",
-        "cost": money(bills),
+        "cost": usage,
+        "details": details,
+        "strategy": STRATEGY,
         "analysis": analysis,
     }

@@ -445,3 +445,279 @@ def test_physical_visibility(tmp_path, sample):
         s.residents[A].physical.current_activity = "read"
         b.see(s, 1023)
         assert b.lookup(A, R, 1023, "M")["encounters"] == 2
+
+
+def test_rolling_final_wire_release_and_isolation(tmp_path, sample):
+    from contextlib import closing
+    from hashlib import sha256
+
+    from eden.p33_budget import readonly
+    from eden.p34a_budget import neutral
+    from eden.p34b2b.analysis import markdown
+    from eden.p34b2b.budget import STRATEGY
+
+    f = tmp_path / "A"
+    m = manifest("A", sample, True)
+    assert sum(x["quote"]["estimated_cost"] for x in m["plan"]) > 60000
+    seen = []
+
+    def dispatch(req):
+        q = m["plan"][len(seen)]["quote"]
+        assert q["sha256"] == sha256(req.content).hexdigest()
+        assert q["estimated_cost"] == (2 * len(req.content) + 1024) * 2 + 256 * 8
+        assert q["verified_upper_bound"] is None
+        with closing(readonly(f / "stage.sqlite3")) as db:
+            rows = list(
+                db.execute("select status,cost,valid from charges order by rowid")
+            )
+            assert len(rows) == len(seen) + 1 and rows[-1]["status"] == "sent"
+            assert all(tuple(r) == ("estimated", 2040, 1) for r in rows[:-1])
+        seen.append(q)
+        packet = neutral(req).json()
+        u = packet["usage"]
+        u.update(prompt_tokens=1000, prompt_cache_miss_tokens=1000, total_tokens=1005)
+        return httpx.Response(200, json=packet)
+
+    execute(f, m, sample, handler=dispatch)
+    result = replay(f, sample, True)
+    assert len(seen) == 18 and result["cost"]["estimated"] == 36720
+    assert result["cost"]["held"] == 0 and result["strategy"] == STRATEGY
+    assert not (tmp_path / "B").exists() and not (tmp_path / "B.consumed").exists()
+    with pytest.raises(Conflict):
+        markdown(result)
+
+
+def test_insufficient_sends_nothing_more(tmp_path, sample):
+    from eden.p34a_budget import neutral
+
+    f = tmp_path / "A"
+    m = manifest("A", sample, True)
+    seen = []
+
+    def dispatch(req):
+        seen.append(1)
+        return neutral(req)
+
+    execute(f, m, sample, handler=dispatch)
+    result = replay(f, sample, True)
+    n = len(seen)
+    assert (
+        n < 18
+        and result["cost"]["attempts"] == n
+        and result["stop"] == "逐笔余额不足，未完成"
+    )
+    assert 3040 * n <= 60000 < 3040 * n + m["plan"][n]["quote"]["estimated_cost"]
+    assert sum(x["缺失"] for x in result["analysis"]["counts"].values()) == 18 - n
+    with pytest.raises(Conflict):
+        execute(f, m, sample, handler=dispatch)
+    assert len(seen) == n
+
+
+@pytest.mark.parametrize(
+    "case", ["cost", "input", "output", "usage", "wrong_model", "invalid_choice"]
+)
+def test_breach_and_unknown_audit(tmp_path, sample, case):
+    f = tmp_path / "A"
+    m = manifest("A", sample, True)
+    q = m["plan"][0]["quote"]
+    calls = []
+
+    def bad(req):
+        calls.append(1)
+        packet = cached(req).json()
+        u = packet["usage"]
+        if case in ("input", "cost"):
+            n = 40000 if case == "cost" else q["input_estimate"] + 1
+            hit = n if case == "input" else 0
+            u.update(
+                prompt_tokens=n,
+                total_tokens=n + 5,
+                prompt_cache_hit_tokens=hit,
+                prompt_cache_miss_tokens=n - hit,
+                prompt_tokens_details={"cached_tokens": hit},
+            )
+        if case == "output":
+            u.update(completion_tokens=257, total_tokens=1757)
+        if case == "usage":
+            del packet["usage"]
+        if case == "wrong_model":
+            packet["model"] = "other"
+        if case == "invalid_choice":
+            packet["choices"][0]["message"]["content"] = "{}"
+        return httpx.Response(200, json=packet)
+
+    with pytest.raises(Conflict):
+        execute(f, m, sample, handler=bad)
+    with pytest.raises(Conflict):
+        execute(f, m, sample, handler=bad)
+    result = replay(f, sample, True)
+    assert len(calls) == result["cost"]["attempts"] == 1
+    if case == "cost":
+        assert (
+            result["cost"]["estimated"] == 80040
+            and result["cost"]["over_budget"] == 20040
+        )
+        assert "estimate_overrun" in result["details"][0]["faults"]
+    elif case in ("input", "output"):
+        assert case + "_bound" in result["details"][0]["faults"]
+        assert result["cost"]["estimated"] < q["estimated_cost"]
+    else:
+        assert (
+            result["cost"]["unknown"] == q["estimated_cost"]
+            and not result["cost"]["estimated"]
+        )
+    assert replay(f, sample, True) == result
+
+
+@pytest.mark.parametrize("missing", ["both", "one"])
+def test_no_cache_assumption(tmp_path, sample, missing):
+    f = tmp_path / "A"
+    m = manifest("A", sample, True)
+
+    def respond(req):
+        packet = cached(req).json()
+        u = packet["usage"]
+        del u["prompt_cache_miss_tokens"]
+        if missing == "both":
+            del u["prompt_cache_hit_tokens"]
+        return httpx.Response(200, json=packet)
+
+    execute(f, m, sample, handler=respond)
+    r = replay(f, sample, True)
+    assert all(x["assume_all_miss"] and x["peak_cost"] == 3040 for x in r["details"])
+
+
+def test_cross_process_lock_and_consumed(tmp_path, sample):
+    import os
+    import subprocess
+    import sys
+
+    f = tmp_path / "A"
+    a = SimpleNamespace(first=tmp_path / "lock", unchanged=lambda: True)
+    a.first.with_suffix(".initialized").touch()
+    m = manifest("A", sample, True)
+
+    def timeout(req):
+        raise httpx.ReadTimeout("test")
+
+    with pytest.raises(Conflict):
+        execute(f, m, sample, handler=timeout)
+    with exclusive(a):
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                """
+from pathlib import Path
+from types import SimpleNamespace
+from eden.p33br_budget import exclusive
+from eden.p34b2b.experiment import fresh
+assert not fresh(Path("A"))
+try:
+    with exclusive(SimpleNamespace(first=Path("lock"),unchanged=lambda:True)):
+        raise AssertionError
+except BlockingIOError:
+    pass
+""",
+            ],
+            cwd=tmp_path,
+            env={
+                "PYTHONPATH": str(history.ROOT / "eden-server/src"),
+                "PATH": os.environ["PATH"],
+            },
+            check=True,
+        )
+    assert (
+        costs(f)["attempts"] == 1
+        and costs(f)["unknown"] == m["plan"][0]["quote"]["estimated_cost"]
+    )
+
+
+def test_legacy_isolation_and_manifest(sample, tmp_path):
+    from eden import deepseek, pilot, pilot_local
+    from eden.p34b2b.budget import STRATEGY, VERSION
+
+    m = manifest("A", sample, False)
+    assert manifest("A", sample, False) == m
+    assert m["terms"]["version"] == VERSION != "p34b2b-v1"
+    assert m["terms"]["strategy"] == STRATEGY and not STRATEGY["hard_bound_verified"]
+    assert deepseek.trusted_bound() is None
+    assert all(pilot.quote(r.body) == x["quote"] for x, r in plan(sample[3], m["run"]))
+    with patch.object(pilot_local, "read_credential") as read_key:
+        with pytest.raises(Conflict):
+            execute(tmp_path / "A", m, sample)
+        read_key.assert_not_called()
+    old = deepcopy(m)
+    old["terms"]["version"] = "p34b2b-v1"
+    with pytest.raises(Conflict):
+        preflight(old)
+
+
+def test_before_send_reject_wrong_order(tmp_path, sample):
+    m = manifest("A", sample, True)
+    stage = Stage(tmp_path, m, None)
+    try:
+        with pytest.raises(Conflict):
+            stage.reserve_batch([m["plan"][1]], lambda: True)
+        assert not stage.report(0, slots=0)["attempts"]
+    finally:
+        stage.db.close()
+
+
+@pytest.mark.parametrize(
+    "price", ["unaudited", "deepseek-flash DeepSeek-V4.1-Flash-1214 0.04 2 8 0.02 1 4"]
+)
+def test_price_or_confirmation_failure_never_reads(sample, price):
+    from eden import pilot_local
+    from eden.p34b2b.experiment import authorize
+
+    m = manifest("A", sample, False)
+    with (
+        patch.object(pilot_local, "terminal", return_value=True),
+        patch.object(pilot_local, "read_credential") as credential,
+        patch("builtins.input", side_effect=[price, "wrong digest"]),
+        pytest.raises(Conflict),
+    ):
+        authorize(m, lambda: True)
+    credential.assert_not_called()
+
+
+def test_receipt_transaction_and_tamper(tmp_path, sample):
+    import sqlite3
+    from contextlib import closing
+
+    f = tmp_path / "A"
+    m = manifest("A", sample, True)
+    execute(f, m, sample)
+    result = replay(f, sample, True)
+    with closing(sqlite3.connect(f / "stage.sqlite3")) as db:
+        rows = db.execute(
+            "select usage_cost,reserve_minus_cost from settlements order by rowid"
+        ).fetchall()
+        assert len(rows) == 18
+        assert sum(x for x, _ in rows) == result["cost"]["time_rate_estimate"]
+        assert all(
+            x + y == r["quote"]["estimated_cost"]
+            for (x, y), r in zip(rows, m["plan"], strict=True)
+        )
+        db.execute("update settlements set usage_cost=0 where rowid=1")
+        db.commit()
+    with pytest.raises(Conflict):
+        replay(f, sample, True)
+
+
+def test_reject_altered_wire(tmp_path, sample):
+    from eden.p34b2b.budget import Adapter
+
+    m = manifest("A", sample, True)
+    stage = Stage(tmp_path, m, None)
+    try:
+        x, r = next(plan(sample[3], "mock"))
+        stage.reserve_batch([x], lambda: True)
+        adapter = Adapter(stage)
+        r.body["max_tokens"] = 128
+        with pytest.raises(Conflict):
+            adapter.choose(r)
+        assert adapter.transports == [] and stage.report(0, slots=0)["dispatched"] == 0
+    finally:
+        stage.db.close()

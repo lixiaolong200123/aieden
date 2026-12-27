@@ -176,3 +176,85 @@ def trajectory(day, old):
         "first_choice": next((x for x in diffs if x["choice_changed"]), None),
         "ordinary": [x for x in diffs if x["origin"] == "ordinary"],
     }
+
+
+def markdown(result):
+    import json
+
+    require(not result["mock"])
+    cost = result["cost"]
+    lines = [
+        f"# P3.4B-2B-R 实验 {result['part']} · {result['stop']}",
+        "",
+        f"出站 {cost['attempts']} 笔，按用量峰价估算 {cost['estimated']} 微元，按时段估算 {cost['time_rate_estimate']} 微元。未知 {cost['unknown']} 微元，未释放 {cost['held']} 微元。供应商实扣未确认。",
+        "工程预留并非计费保证。缓存拆分缺失按全未命中，时段按北京时间，未核实法定节假日时保守计价。",
+        "",
+        "|序号|输入估算|实际输入|实际减估算|输出|命中 / 未命中|预留|峰价 / 时段微元|异常|",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for d in result["details"]:
+        if "unknown" in d:
+            lines.append(f"|{d['index']}|—|—|—|—|—|{d['unknown']}|未知|{d['reason']}|")
+            continue
+        u = d["usage"]
+        split = (
+            "缺失，按全未命中"
+            if d["assume_all_miss"]
+            else f"{u['prompt_cache_hit_tokens']} / {u['prompt_cache_miss_tokens']}"
+        )
+        lines.append(
+            f"|{d['index']}|{d['estimate']}|{u['prompt_tokens']}|{d['actual_minus_estimate']}|{u['completion_tokens']}|{split}|{d['reserve']}|{d['peak_cost']} / {d['rate_cost']}|{', '.join(d['faults']) or '—'}|"
+        )
+    a = result["analysis"]
+    if result["part"] == "A":
+        lines.extend(
+            ["", "|分钟|H|I|M|旧 H 参考|隔离寻找结果|", "|---|---|---|---|---|---|"]
+        )
+
+        def cell(x):
+            text = x["choice"]
+            if "pick" in x:
+                text += f" #{x['pick']}"
+            if x.get("peer"):
+                text += f" {x['peer']}（线索 {x['age']} 分钟）"
+            return text
+
+        for n in a["nodes"]:
+            choices = "|".join(cell(n["choices"][k]) for k in "HIM")
+            reach = "、".join(k + " " + v[0] for k, v in n["reach"].items())
+            lines.append(f"|{n['minute']}|{choices}|{n['old']}|{reach}|")
+        lines.extend(["", "按已完成菜单统计寻找次数，年龄为离线对照信息。"])
+        for k, v in a["counts"].items():
+            lines.append(
+                f"- {k} 选择寻找 {v['seek']} 次，有效 {6 - v['缺失'] - v['无效']} 次。"
+            )
+        for pair, v in a["changes"].items():
+            diff = sum(n for change, n in v.items() if change.endswith("→seek")) - sum(
+                n for change, n in v.items() if change.startswith("seek→")
+            )
+            total = sum(n for change, n in v.items() if "→" in change)
+            lines.append(
+                f"- {pair[0]}→{pair[1]} 有效配对 {total}，寻找净变化 {diff:+d}。"
+                if total
+                else f"- {pair} 暂无有效配对。"
+            )
+        lines.extend(
+            [
+                "",
+                "只观察 6 个菜单，每格一次生成。H→I 描述身份增量，I→M 描述整组记忆增量。无法排除采样波动，不能归因至单个字段。没有执行选择，未据此推断自然轨迹。",
+            ]
+        )
+    lines.extend(
+        [
+            "",
+            "## 脱敏核验汇总",
+            "",
+            "```json",
+            json.dumps(
+                {"usage": cost["usage"], "analysis": a}, ensure_ascii=False, indent=2
+            ),
+            "```",
+            "",
+        ]
+    )
+    return "\n".join(lines)

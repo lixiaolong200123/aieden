@@ -12,7 +12,8 @@ from ..p34b2a.engine import Day
 from ..p34b2a.experiment import next_time
 from ..pilot import quote, require
 from ..projection import digest
-from .people import VERSION, Observed, aliases, peers, variant
+from .budget import STRATEGY, VERSION, estimate
+from .people import Observed, aliases, peers, variant
 
 ORDER = list(map("".join, permutations("HIM")))
 Random(34024).shuffle(ORDER)
@@ -31,7 +32,7 @@ def plan(nodes, run):
                     "logical": r.logical,
                     "execution": r.execution,
                     "context": r.context,
-                    "quote": quote(r.body),
+                    "quote": estimate(r.body),
                 },
                 r,
             )
@@ -174,7 +175,7 @@ def history_report(path, cps):
                 )
             sizes = {}
             for cell in "HIM":
-                q = quote(variant(c, r, book, cell).body)
+                q = estimate(variant(c, r, book, cell).body)
                 delta = q["wire_bytes"] - saved["quote"]["wire_bytes"]
                 sizes[cell] = [
                     delta,
@@ -198,7 +199,10 @@ def history_report(path, cps):
                 }
             )
         require(old == d.checkpoint() and list(d.nodes) == list(review.SLOTS))
-        result["reserve"] = sum(
-            x["quote"]["estimated_cost"] for x, _ in plan(d.nodes, "offline")
+        holds = [x["quote"]["estimated_cost"] for x, _ in plan(d.nodes, "offline")]
+        result.update(
+            strategy=STRATEGY,
+            individual_range=[min(holds), max(holds)],
+            sum_of_quotes=sum(holds),
         )
         return d.nodes, result
