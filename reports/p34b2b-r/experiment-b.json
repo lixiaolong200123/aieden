@@ -1,0 +1,252 @@
+{
+  "version": "p34b2b-r-v1",
+  "experiment": "B",
+  "real": true,
+  "prefix_minute": 1135,
+  "end": 1860,
+  "period": [
+    1155,
+    1860
+  ],
+  "decisions": [
+    {
+      "minute": 1155,
+      "actor": "A02",
+      "origin": "schedule_review",
+      "pick": 4,
+      "choice": "continue",
+      "target": null,
+      "G1_pick": 4,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": "read",
+      "destination": null,
+      "seek_options": 2,
+      "knock_options": 0,
+      "last_seen_age_min": {
+        "A03": 79,
+        "A01": 78
+      },
+      "same_request_as_A_M": true
+    },
+    {
+      "minute": 1162,
+      "actor": "A01",
+      "origin": "schedule_review",
+      "pick": 3,
+      "choice": "continue",
+      "target": null,
+      "G1_pick": 3,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": "read",
+      "destination": null,
+      "seek_options": 1,
+      "knock_options": 0,
+      "last_seen_age_min": {
+        "A02": 85
+      },
+      "same_request_as_A_M": true
+    },
+    {
+      "minute": 1169,
+      "actor": "A03",
+      "origin": "schedule_review",
+      "pick": 6,
+      "choice": "seek",
+      "target": "A02",
+      "G1_pick": 4,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": null,
+      "destination": "KITCHEN_DINING",
+      "seek_options": 1,
+      "knock_options": 0,
+      "last_seen_age_min": {
+        "A02": 93
+      },
+      "same_request_as_A_M": true
+    },
+    {
+      "minute": 1219,
+      "actor": "A02",
+      "origin": "ordinary",
+      "pick": 17,
+      "choice": "solitude",
+      "target": null,
+      "G1_pick": 14,
+      "same_request_as_G1": true
+    },
+    {
+      "minute": 1290,
+      "actor": "A01",
+      "origin": "schedule_review",
+      "pick": 6,
+      "choice": "postpone",
+      "target": null,
+      "G1_pick": 3,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": "alone",
+      "destination": null,
+      "seek_options": 1,
+      "knock_options": 0,
+      "last_seen_age_min": {
+        "A02": 213
+      },
+      "same_request_as_A_M": true
+    },
+    {
+      "minute": 1297,
+      "actor": "A03",
+      "origin": "schedule_review",
+      "pick": 3,
+      "choice": "continue",
+      "target": null,
+      "G1_pick": 4,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": "alone",
+      "destination": null,
+      "seek_options": 2,
+      "knock_options": 2,
+      "last_seen_age_min": {
+        "A01": 180,
+        "A02": 17
+      },
+      "same_request_as_A_M": false
+    },
+    {
+      "minute": 1304,
+      "actor": "A02",
+      "origin": "schedule_review",
+      "pick": 3,
+      "choice": "continue",
+      "target": null,
+      "G1_pick": 3,
+      "same_request_as_G1": false,
+      "eligible": true,
+      "activity": "wait",
+      "destination": null,
+      "seek_options": 1,
+      "knock_options": 0,
+      "last_seen_age_min": {
+        "A01": 227
+      },
+      "same_request_as_A_M": false
+    }
+  ],
+  "comparison": {
+    "G1": {
+      "居民对": {
+        "A01A02": [
+          0,
+          0
+        ],
+        "A01A03": [
+          0,
+          0
+        ],
+        "A02A03": [
+          1,
+          6
+        ]
+      },
+      "居留合计": {
+        "独处": 668,
+        "同室": 12,
+        "移动": 12,
+        "未知": 0
+      },
+      "清醒人分钟": 692,
+      "检查生成展示提交": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "请求": 7,
+      "原有请求": 1,
+      "同室时有交谈候选": 1,
+      "补充": 0,
+      "实际发言": 0,
+      "交谈提议": 0,
+      "双方有效发言会话": 0
+    },
+    "B": {
+      "居民对": {
+        "A01A02": [
+          0,
+          0
+        ],
+        "A01A03": [
+          0,
+          0
+        ],
+        "A02A03": [
+          2,
+          23
+        ]
+      },
+      "居留合计": {
+        "独处": 634,
+        "同室": 46,
+        "移动": 12,
+        "未知": 0
+      },
+      "清醒人分钟": 692,
+      "检查生成展示提交": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "请求": 7,
+      "原有请求": 1,
+      "同室时有交谈候选": 1,
+      "补充": 0,
+      "实际发言": 0,
+      "交谈提议": 0,
+      "双方有效发言会话": 0
+    }
+  },
+  "usage": {
+    "prompt_tokens": 6498,
+    "completion_tokens": 35,
+    "total_tokens": 6533,
+    "prompt_cache_hit_tokens": 3710,
+    "prompt_cache_miss_tokens": 2788
+  },
+  "billing_microyuan": {
+    "peak": 6007,
+    "by_period": 3005,
+    "unknown": 0,
+    "held": 0,
+    "provider_confirmed": null
+  },
+  "estimated_input_tokens": 52466,
+  "journeys": [
+    {
+      "minute": 1169,
+      "actor": "A03",
+      "target": "A02",
+      "dest": "KITCHEN_DINING",
+      "status": "抵达",
+      "arrival": 1170,
+      "found": false,
+      "peers": []
+    }
+  ],
+  "ordinary_co_presence_A02_A03": [
+    [
+      1219,
+      1231,
+      "LIVING_ROOM"
+    ],
+    [
+      1269,
+      1280,
+      "GARDEN"
+    ]
+  ]
+}
