@@ -1,0 +1,8 @@
+{
+ "stage":"p34b2a-v1",
+ "baseline":"fee0a9b0d8d666f1a7fb336892f1e81637ffa4e7",
+ "slot_seed":34022,"order_seed":34023,"times":[1155,1290],"spacing":7,
+ "arrival_expiry":10,"caps":{"G0":[16,60000],"G1":[24,90000]},
+ "calls":40,"target":150000,"project":1000000,
+ "stop":"同刻整批预留，独立组限额不足仅停该组，其他故障冻结整轮，禁止自动重试或续跑"
+}
