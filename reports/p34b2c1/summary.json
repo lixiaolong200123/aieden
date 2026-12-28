@@ -1,0 +1,3596 @@
+{
+  "comparison": [
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": null,
+        "choice": "continue",
+        "peer": null,
+        "pick": 4
+      },
+      "M_equal_B": true,
+      "t": 1155
+    },
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": null,
+        "choice": "continue",
+        "peer": null,
+        "pick": 3
+      },
+      "M_equal_B": true,
+      "t": 1162
+    },
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": 93,
+        "choice": "seek",
+        "peer": "A02",
+        "pick": 6
+      },
+      "M_equal_B": true,
+      "t": 1169
+    },
+    {
+      "G1_equal_B": true,
+      "t": 1219
+    },
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": 213,
+        "choice": "seek",
+        "peer": "A02",
+        "pick": 1
+      },
+      "M_equal_B": true,
+      "t": 1290
+    },
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": null,
+        "choice": "continue",
+        "peer": null,
+        "pick": 3
+      },
+      "M_equal_B": false,
+      "t": 1297
+    },
+    {
+      "G1_equal_B": false,
+      "M": {
+        "age": null,
+        "choice": "continue",
+        "peer": null,
+        "pick": 3
+      },
+      "M_equal_B": false,
+      "t": 1304
+    }
+  ],
+  "history_costs": {
+    "A": [
+      18,
+      8738
+    ],
+    "B": [
+      7,
+      6007
+    ]
+  },
+  "new_microyuan": 0,
+  "outbound": 0,
+  "project_microyuan": 261277,
+  "stage": "P3.4B-2C-1",
+  "tracks": {
+    "B": {
+      "arrivals": [
+        {
+          "actor": "A03",
+          "added": false,
+          "original": false,
+          "seen": [],
+          "spent_new": false,
+          "t": 1170,
+          "tests": {
+            "destination": true,
+            "head": true,
+            "source": 1169,
+            "stationary": true,
+            "valid": true,
+            "version": true
+          }
+        }
+      ],
+      "awake": 692,
+      "checks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "coverage": {
+        "both": "0/2",
+        "direction": "1/4",
+        "roles": {
+          "A01": {
+            "both": "N/A",
+            "entrant": "N/A",
+            "present": "N/A",
+            "unknown": "N/A"
+          },
+          "A02": {
+            "both": "N/A",
+            "entrant": "1/2",
+            "present": "N/A",
+            "unknown": "N/A"
+          },
+          "A03": {
+            "both": "N/A",
+            "entrant": "N/A",
+            "present": "0/2",
+            "unknown": "N/A"
+          }
+        },
+        "segment": "1/2"
+      },
+      "decisions": [
+        {
+          "actor": "A02",
+          "chosen": [
+            4,
+            "continue",
+            null,
+            "read",
+            "BALCONY"
+          ],
+          "id": "D16",
+          "origin": "schedule_review",
+          "t": 1155
+        },
+        {
+          "actor": "A01",
+          "chosen": [
+            3,
+            "continue",
+            null,
+            "read",
+            "BEDROOM_A01"
+          ],
+          "id": "D17",
+          "origin": "schedule_review",
+          "t": 1162
+        },
+        {
+          "actor": "A03",
+          "chosen": [
+            6,
+            "seek",
+            "A02",
+            null,
+            "KITCHEN_DINING"
+          ],
+          "id": "D18",
+          "origin": "schedule_review",
+          "t": 1169
+        },
+        {
+          "actor": "A02",
+          "chosen": [
+            17,
+            "solitude",
+            null,
+            null,
+            null
+          ],
+          "id": "D19",
+          "origin": "ordinary",
+          "t": 1219
+        },
+        {
+          "actor": "A01",
+          "chosen": [
+            6,
+            "postpone",
+            null,
+            "alone",
+            "BEDROOM_A01"
+          ],
+          "id": "D20",
+          "origin": "schedule_review",
+          "t": 1290
+        },
+        {
+          "actor": "A03",
+          "chosen": [
+            3,
+            "continue",
+            null,
+            "alone",
+            "LIVING_ROOM"
+          ],
+          "id": "D21",
+          "origin": "schedule_review",
+          "t": 1297
+        },
+        {
+          "actor": "A02",
+          "chosen": [
+            3,
+            "continue",
+            null,
+            "wait",
+            "GARDEN"
+          ],
+          "id": "D22",
+          "origin": "schedule_review",
+          "t": 1304
+        }
+      ],
+      "events": [
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "delivered",
+          "context_reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "filter": {
+            "actor": "A02",
+            "after": "face",
+            "before": "remote",
+            "counts": [
+              6,
+              5
+            ],
+            "legal": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          },
+          "filter_order": 1,
+          "id": "E113.1",
+          "kept": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ]
+          ],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "picks": [
+            8
+          ],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "prior": "D15",
+          "raw": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ],
+            [
+              "knock",
+              "A01"
+            ]
+          ],
+          "reasons": [
+            "new_peer",
+            "free_start"
+          ],
+          "request": "D19",
+          "room": "LIVING_ROOM",
+          "route": "social",
+          "seen": [
+            [],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 1,
+          "slot": false,
+          "t": 1219,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "stop": "already_offered"
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A03",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              7,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A02"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer"
+            ],
+            "visible": [
+              "A02"
+            ],
+            "window": 1080
+          },
+          "filter_order": 2,
+          "id": "E113.2",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "prior": "D14",
+          "raw": [
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "talk",
+              "A02"
+            ],
+            [
+              "whisper",
+              "A02"
+            ],
+            [
+              "knock",
+              "A01"
+            ],
+            [
+              "seek",
+              "A01"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 2,
+          "slot": false,
+          "t": 1219,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              12
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E114.1",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "move",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [
+              "A03"
+            ],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 3,
+          "slot": false,
+          "t": 1231,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E114.2",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "move",
+            null,
+            "GARDEN"
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [
+              "A02"
+            ],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 4,
+          "slot": false,
+          "t": 1231,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        },
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A02",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              6,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1269,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          },
+          "filter_order": 1,
+          "id": "E118.1",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "read",
+            "GARDEN",
+            null
+          ],
+          "prior": "D19",
+          "raw": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ],
+            [
+              "seek",
+              "A01"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "GARDEN",
+          "seen": [
+            [],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 1,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 5,
+          "slot": false,
+          "t": 1269,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              12
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A03",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              5,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1269,
+            "raw": {
+              "face": [
+                "A02"
+              ],
+              "join": [],
+              "remote": []
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer"
+            ],
+            "visible": [
+              "A02"
+            ],
+            "window": 1080
+          },
+          "filter_order": 2,
+          "id": "E118.2",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "read",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "GARDEN",
+            null
+          ],
+          "prior": "D14",
+          "raw": [
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "talk",
+              "A02"
+            ],
+            [
+              "whisper",
+              "A02"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "GARDEN",
+          "seen": [
+            [],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 1,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 6,
+          "slot": false,
+          "t": 1269,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              14
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E119.1",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "move",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "read",
+            "GARDEN",
+            null
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "GARDEN",
+          "seen": [
+            [
+              "A03"
+            ],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 1,
+          "self": {
+            "activity": "read",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 7,
+          "slot": false,
+          "t": 1280,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E119.2",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "read",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "read",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "move",
+            null,
+            "LIVING_ROOM"
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "GARDEN",
+          "seen": [
+            [
+              "A02"
+            ],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 1,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 8,
+          "slot": false,
+          "t": 1280,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        }
+      ],
+      "invalid": 0,
+      "journeys": [
+        {
+          "actor": "A03",
+          "arrival": 1170,
+          "arrival_kind": "empty",
+          "dest": "KITCHEN_DINING",
+          "found": false,
+          "minute": 1169,
+          "next": [
+            "read",
+            "GARDEN"
+          ],
+          "peers": [],
+          "status": "抵达",
+          "target": "A02",
+          "target_state": [
+            "read",
+            "BALCONY"
+          ]
+        }
+      ],
+      "legacy": 1,
+      "offered": 1,
+      "options": {
+        "accept": [
+          0,
+          0
+        ],
+        "decline": [
+          0,
+          0
+        ],
+        "invite": [
+          3,
+          0
+        ],
+        "join": [
+          0,
+          0
+        ],
+        "knock": [
+          2,
+          0
+        ],
+        "pass": [
+          0,
+          0
+        ],
+        "say": [
+          0,
+          0
+        ],
+        "seek": [
+          8,
+          1
+        ],
+        "silent": [
+          0,
+          0
+        ],
+        "stay": [
+          0,
+          0
+        ],
+        "talk": [
+          1,
+          0
+        ],
+        "whisper": [
+          1,
+          0
+        ],
+        "withdraw": [
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "accept": 0,
+        "blocked": 0,
+        "both": 0,
+        "decline": 0,
+        "delivered": 0,
+        "expired": 0,
+        "failed_before_submit": 0,
+        "opened": 0,
+        "refusal_rate": "N/A",
+        "response_rate": "N/A",
+        "silent": 0,
+        "speech": 0,
+        "submitted": 0,
+        "withdrawn": 0
+      },
+      "pairs": {
+        "A01A02": [
+          0,
+          0
+        ],
+        "A01A03": [
+          0,
+          0
+        ],
+        "A02A03": [
+          2,
+          23
+        ]
+      },
+      "people": {
+        "同室": 46,
+        "未知": 0,
+        "独处": 634,
+        "移动": 12
+      },
+      "requests": 7,
+      "segments": [
+        {
+          "directions": [
+            {
+              "actor": "A02",
+              "delay": 0,
+              "events": [
+                "E113.1",
+                "E114.1"
+              ],
+              "role": "entrant"
+            },
+            {
+              "actor": "A03",
+              "delay": null,
+              "events": [
+                "E113.2",
+                "E114.2"
+              ],
+              "role": "present"
+            }
+          ],
+          "end": 1231,
+          "entering": [
+            "A02"
+          ],
+          "left": false,
+          "no_new_event": [
+            [
+              1220,
+              1231
+            ]
+          ],
+          "pair": [
+            "A02",
+            "A03"
+          ],
+          "right": false,
+          "room": "LIVING_ROOM",
+          "source": [
+            "ordinary"
+          ],
+          "start": 1219,
+          "visibility": [
+            [
+              1219,
+              1231,
+              [
+                true,
+                true
+              ]
+            ]
+          ]
+        },
+        {
+          "directions": [
+            {
+              "actor": "A02",
+              "delay": null,
+              "events": [
+                "E118.1",
+                "E119.1"
+              ],
+              "role": "entrant"
+            },
+            {
+              "actor": "A03",
+              "delay": null,
+              "events": [
+                "E118.2",
+                "E119.2"
+              ],
+              "role": "present"
+            }
+          ],
+          "end": 1280,
+          "entering": [
+            "A02"
+          ],
+          "left": false,
+          "no_new_event": [
+            [
+              1270,
+              1280
+            ]
+          ],
+          "pair": [
+            "A02",
+            "A03"
+          ],
+          "right": false,
+          "room": "GARDEN",
+          "source": [
+            "ordinary"
+          ],
+          "start": 1269,
+          "visibility": [
+            [
+              1269,
+              1280,
+              [
+                true,
+                true
+              ]
+            ]
+          ]
+        }
+      ],
+      "selection": "0/1",
+      "sources": [
+        {
+          "commit": [
+            "resolve",
+            "replace",
+            "face"
+          ],
+          "request": {
+            "actor": "A03",
+            "chosen": [
+              13,
+              "replace",
+              null,
+              "alone",
+              "GARDEN"
+            ],
+            "id": "D14",
+            "menu": [
+              [
+                18,
+                "invite",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                3,
+                "invite",
+                "A01",
+                null,
+                "STUDY"
+              ],
+              [
+                15,
+                "invite",
+                "A01",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                13,
+                "replace",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                16,
+                "whisper",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                9,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                10,
+                "postpone",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                7,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                12,
+                "postpone",
+                null,
+                "rest",
+                "GARDEN"
+              ],
+              [
+                8,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                4,
+                "postpone",
+                null,
+                "alone",
+                "BALCONY"
+              ],
+              [
+                11,
+                "talk",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                14,
+                "continue",
+                null,
+                "read",
+                "GARDEN"
+              ],
+              [
+                2,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                5,
+                "solitude",
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                6,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                17,
+                "seek",
+                "A02",
+                null,
+                "KITCHEN_DINING"
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1093
+          },
+          "window": {
+            "actor": "A03",
+            "after": "face",
+            "before": "open",
+            "counts": [
+              6,
+              6
+            ],
+            "legal": {
+              "face": [
+                "A01"
+              ],
+              "join": [],
+              "remote": [
+                "A02"
+              ]
+            },
+            "minute": 1093,
+            "raw": {
+              "face": [
+                "A01"
+              ],
+              "join": [],
+              "remote": [
+                "A02"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A01"
+            ],
+            "window": 1080
+          }
+        },
+        {
+          "commit": [
+            "resolve",
+            "continue",
+            "remote"
+          ],
+          "request": {
+            "actor": "A02",
+            "chosen": [
+              2,
+              "continue",
+              null,
+              "read",
+              "BALCONY"
+            ],
+            "id": "D15",
+            "menu": [
+              [
+                11,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                7,
+                "postpone",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                1,
+                "postpone",
+                null,
+                "rest",
+                "BALCONY"
+              ],
+              [
+                6,
+                "postpone",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                8,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                4,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                10,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                14,
+                "solitude",
+                null,
+                null,
+                null
+              ],
+              [
+                3,
+                "seek",
+                "A01",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                5,
+                "seek",
+                "A03",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                13,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                2,
+                "continue",
+                null,
+                "read",
+                "BALCONY"
+              ],
+              [
+                12,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                9,
+                "replace",
+                null,
+                "alone",
+                "BALCONY"
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1135
+          },
+          "window": {
+            "actor": "A02",
+            "after": "remote",
+            "before": "open",
+            "counts": [
+              2,
+              2
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": [
+                "A01",
+                "A03"
+              ]
+            },
+            "minute": 1135,
+            "raw": {
+              "face": [],
+              "join": [],
+              "remote": [
+                "A01",
+                "A03"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "free_start"
+            ],
+            "visible": [],
+            "window": 1080
+          }
+        },
+        {
+          "commit": [
+            "resolve",
+            "solitude",
+            "face"
+          ],
+          "request": {
+            "actor": "A02",
+            "chosen": [
+              17,
+              "solitude",
+              null,
+              null,
+              null
+            ],
+            "id": "D19",
+            "menu": [
+              [
+                1,
+                "postpone",
+                null,
+                "alone",
+                "BALCONY"
+              ],
+              [
+                18,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                13,
+                "postpone",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                12,
+                "postpone",
+                null,
+                "rest",
+                "LIVING_ROOM"
+              ],
+              [
+                2,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                14,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                5,
+                "postpone",
+                null,
+                "alone",
+                "BEDROOM_A02"
+              ],
+              [
+                15,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                9,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                6,
+                "whisper",
+                "A03",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                7,
+                "replace",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                8,
+                "talk",
+                "A03",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                16,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                3,
+                "continue",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                4,
+                "invite",
+                "A03",
+                null,
+                "GARDEN"
+              ],
+              [
+                10,
+                "invite",
+                "A03",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                11,
+                "invite",
+                "A03",
+                null,
+                "STUDY"
+              ],
+              [
+                17,
+                "solitude",
+                null,
+                null,
+                null
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1219
+          },
+          "window": {
+            "actor": "A02",
+            "after": "face",
+            "before": "remote",
+            "counts": [
+              6,
+              5
+            ],
+            "legal": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          }
+        }
+      ],
+      "supplement": 0,
+      "trials": [
+        {
+          "actor": "A03",
+          "t": 1219,
+          "targets": [
+            "A02"
+          ]
+        },
+        {
+          "actor": "A02",
+          "t": 1269,
+          "targets": [
+            "A03"
+          ]
+        },
+        {
+          "actor": "A03",
+          "t": 1269,
+          "targets": [
+            "A02"
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "G1": {
+      "arrivals": [],
+      "awake": 692,
+      "checks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "coverage": {
+        "both": "0/1",
+        "direction": "0/2",
+        "roles": {
+          "A01": {
+            "both": "N/A",
+            "entrant": "N/A",
+            "present": "N/A",
+            "unknown": "N/A"
+          },
+          "A02": {
+            "both": "N/A",
+            "entrant": "N/A",
+            "present": "0/1",
+            "unknown": "N/A"
+          },
+          "A03": {
+            "both": "N/A",
+            "entrant": "0/1",
+            "present": "N/A",
+            "unknown": "N/A"
+          }
+        },
+        "segment": "0/1"
+      },
+      "decisions": [
+        {
+          "actor": "A02",
+          "chosen": [
+            4,
+            "continue",
+            null,
+            "read",
+            "BALCONY"
+          ],
+          "id": "D16",
+          "origin": "schedule_review",
+          "t": 1155
+        },
+        {
+          "actor": "A01",
+          "chosen": [
+            3,
+            "continue",
+            null,
+            "read",
+            "BEDROOM_A01"
+          ],
+          "id": "D17",
+          "origin": "schedule_review",
+          "t": 1162
+        },
+        {
+          "actor": "A03",
+          "chosen": [
+            4,
+            "continue",
+            null,
+            "read",
+            "GARDEN"
+          ],
+          "id": "D18",
+          "origin": "schedule_review",
+          "t": 1169
+        },
+        {
+          "actor": "A02",
+          "chosen": [
+            14,
+            "postpone",
+            null,
+            "eat",
+            "KITCHEN_DINING"
+          ],
+          "id": "D19",
+          "origin": "ordinary",
+          "t": 1219
+        },
+        {
+          "actor": "A01",
+          "chosen": [
+            3,
+            "postpone",
+            null,
+            "rest",
+            "BEDROOM_A01"
+          ],
+          "id": "D20",
+          "origin": "schedule_review",
+          "t": 1290
+        },
+        {
+          "actor": "A03",
+          "chosen": [
+            4,
+            "postpone",
+            null,
+            "read",
+            "LIVING_ROOM"
+          ],
+          "id": "D21",
+          "origin": "schedule_review",
+          "t": 1297
+        },
+        {
+          "actor": "A02",
+          "chosen": [
+            3,
+            "continue",
+            null,
+            "read",
+            "GARDEN"
+          ],
+          "id": "D22",
+          "origin": "schedule_review",
+          "t": 1304
+        }
+      ],
+      "events": [
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "delivered",
+          "context_reasons": [
+            "free_start",
+            "new_peer"
+          ],
+          "filter": {
+            "actor": "A02",
+            "after": "face",
+            "before": "remote",
+            "counts": [
+              6,
+              5
+            ],
+            "legal": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          },
+          "filter_order": 1,
+          "id": "E110.1",
+          "kept": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ]
+          ],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "picks": [
+            8
+          ],
+          "post": [
+            "move",
+            null,
+            "KITCHEN_DINING"
+          ],
+          "prior": "D15",
+          "raw": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ],
+            [
+              "knock",
+              "A01"
+            ]
+          ],
+          "reasons": [
+            "new_peer",
+            "free_start"
+          ],
+          "request": "D19",
+          "room": "LIVING_ROOM",
+          "route": "social",
+          "seen": [
+            [],
+            [
+              "A03"
+            ]
+          ],
+          "segment": null,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 1,
+          "slot": false,
+          "t": 1219,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "stop": "already_offered"
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A03",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              7,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A02"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer"
+            ],
+            "visible": [],
+            "window": 1080
+          },
+          "filter_order": 2,
+          "id": "E110.2",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A02"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "move",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "prior": "D14",
+          "raw": [
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "talk",
+              "A02"
+            ],
+            [
+              "whisper",
+              "A02"
+            ],
+            [
+              "knock",
+              "A01"
+            ],
+            [
+              "seek",
+              "A01"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [],
+            [
+              "A02"
+            ]
+          ],
+          "segment": null,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 2,
+          "slot": false,
+          "t": 1219,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              12
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A02",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              6,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1279,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          },
+          "filter_order": 1,
+          "id": "E118.1",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A03"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "prior": "D19",
+          "raw": [
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "invite",
+              "A03"
+            ],
+            [
+              "talk",
+              "A03"
+            ],
+            [
+              "whisper",
+              "A03"
+            ],
+            [
+              "knock",
+              "A01"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 3,
+          "slot": false,
+          "t": 1279,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              18
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "spent_face",
+          "filter": {
+            "actor": "A03",
+            "after": "face",
+            "before": "face",
+            "counts": [
+              7,
+              0
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1279,
+            "raw": {
+              "face": [
+                "A02"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "spent_face",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A02"
+            ],
+            "window": 1080
+          },
+          "filter_order": 2,
+          "id": "E118.2",
+          "kept": [],
+          "mode": "fixed",
+          "moves_before": [
+            [
+              1,
+              "A03"
+            ]
+          ],
+          "new_peer": true,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "prior": "D14",
+          "raw": [
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "invite",
+              "A02"
+            ],
+            [
+              "talk",
+              "A02"
+            ],
+            [
+              "whisper",
+              "A02"
+            ],
+            [
+              "knock",
+              "A01"
+            ],
+            [
+              "seek",
+              "A01"
+            ]
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 4,
+          "slot": false,
+          "t": 1279,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 1,
+            "options": [
+              "continue",
+              "postpone",
+              "postpone",
+              "replace",
+              "abandon",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "postpone",
+              "wait",
+              "quiet",
+              "solitude",
+              "invite",
+              "invite",
+              "invite",
+              "talk",
+              "whisper"
+            ],
+            "picks": [
+              12
+            ],
+            "reuse": false,
+            "stop": "menu"
+          }
+        },
+        {
+          "actor": "A02",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E119.1",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "alone",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "move",
+            null,
+            "GARDEN"
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [
+              "A03"
+            ],
+            [
+              "A03"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 5,
+          "slot": false,
+          "t": 1285,
+          "target": "A03",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        },
+        {
+          "actor": "A03",
+          "after_window": {
+            "1080": "face",
+            "660": "face",
+            "840": "face"
+          },
+          "block": "no_trigger",
+          "id": "E119.2",
+          "moves_before": [],
+          "new_peer": false,
+          "other": {
+            "activity": "idle",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": null,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "peer_post": "move",
+          "perceived": true,
+          "phases": [
+            1,
+            2,
+            4
+          ],
+          "picks": [],
+          "post": [
+            "alone",
+            "LIVING_ROOM",
+            null
+          ],
+          "reasons": [],
+          "request": null,
+          "room": "LIVING_ROOM",
+          "seen": [
+            [
+              "A02"
+            ],
+            [
+              "A02"
+            ]
+          ],
+          "segment": 0,
+          "self": {
+            "activity": "alone",
+            "available": true,
+            "busy": false,
+            "chat": false,
+            "cool": false,
+            "interruptible": true,
+            "must_leave": false,
+            "pending": false,
+            "protected": false,
+            "review_busy": false,
+            "talkable": true
+          },
+          "sequence": 6,
+          "slot": false,
+          "t": 1285,
+          "target": "A02",
+          "travel": null,
+          "trial": {
+            "additional": 0,
+            "stop": [
+              "spent_face"
+            ]
+          }
+        }
+      ],
+      "invalid": 0,
+      "journeys": [],
+      "legacy": 1,
+      "offered": 1,
+      "options": {
+        "accept": [
+          0,
+          0
+        ],
+        "decline": [
+          0,
+          0
+        ],
+        "invite": [
+          3,
+          0
+        ],
+        "join": [
+          0,
+          0
+        ],
+        "knock": [
+          2,
+          0
+        ],
+        "pass": [
+          0,
+          0
+        ],
+        "say": [
+          0,
+          0
+        ],
+        "seek": [
+          8,
+          0
+        ],
+        "silent": [
+          0,
+          0
+        ],
+        "stay": [
+          0,
+          0
+        ],
+        "talk": [
+          1,
+          0
+        ],
+        "whisper": [
+          1,
+          0
+        ],
+        "withdraw": [
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "accept": 0,
+        "blocked": 0,
+        "both": 0,
+        "decline": 0,
+        "delivered": 0,
+        "expired": 0,
+        "failed_before_submit": 0,
+        "opened": 0,
+        "refusal_rate": "N/A",
+        "response_rate": "N/A",
+        "silent": 0,
+        "speech": 0,
+        "submitted": 0,
+        "withdrawn": 0
+      },
+      "pairs": {
+        "A01A02": [
+          0,
+          0
+        ],
+        "A01A03": [
+          0,
+          0
+        ],
+        "A02A03": [
+          1,
+          6
+        ]
+      },
+      "people": {
+        "同室": 12,
+        "未知": 0,
+        "独处": 668,
+        "移动": 12
+      },
+      "requests": 7,
+      "segments": [
+        {
+          "directions": [
+            {
+              "actor": "A02",
+              "delay": null,
+              "events": [
+                "E118.1",
+                "E119.1"
+              ],
+              "role": "present"
+            },
+            {
+              "actor": "A03",
+              "delay": null,
+              "events": [
+                "E118.2",
+                "E119.2"
+              ],
+              "role": "entrant"
+            }
+          ],
+          "end": 1285,
+          "entering": [
+            "A03"
+          ],
+          "left": false,
+          "no_new_event": [
+            [
+              1280,
+              1285
+            ]
+          ],
+          "pair": [
+            "A02",
+            "A03"
+          ],
+          "right": false,
+          "room": "LIVING_ROOM",
+          "source": [
+            "ordinary"
+          ],
+          "start": 1279,
+          "visibility": [
+            [
+              1279,
+              1285,
+              [
+                true,
+                true
+              ]
+            ]
+          ]
+        }
+      ],
+      "selection": "0/1",
+      "sources": [
+        {
+          "commit": [
+            "resolve",
+            "replace",
+            "face"
+          ],
+          "request": {
+            "actor": "A03",
+            "chosen": [
+              13,
+              "replace",
+              null,
+              "alone",
+              "GARDEN"
+            ],
+            "id": "D14",
+            "menu": [
+              [
+                18,
+                "invite",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                3,
+                "invite",
+                "A01",
+                null,
+                "STUDY"
+              ],
+              [
+                15,
+                "invite",
+                "A01",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                13,
+                "replace",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                16,
+                "whisper",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                9,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                10,
+                "postpone",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                7,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                12,
+                "postpone",
+                null,
+                "rest",
+                "GARDEN"
+              ],
+              [
+                8,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                4,
+                "postpone",
+                null,
+                "alone",
+                "BALCONY"
+              ],
+              [
+                11,
+                "talk",
+                "A01",
+                null,
+                "GARDEN"
+              ],
+              [
+                14,
+                "continue",
+                null,
+                "read",
+                "GARDEN"
+              ],
+              [
+                2,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                5,
+                "solitude",
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                6,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                17,
+                "seek",
+                "A02",
+                null,
+                "KITCHEN_DINING"
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1093
+          },
+          "window": {
+            "actor": "A03",
+            "after": "face",
+            "before": "open",
+            "counts": [
+              6,
+              6
+            ],
+            "legal": {
+              "face": [
+                "A01"
+              ],
+              "join": [],
+              "remote": [
+                "A02"
+              ]
+            },
+            "minute": 1093,
+            "raw": {
+              "face": [
+                "A01"
+              ],
+              "join": [],
+              "remote": [
+                "A02"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A01"
+            ],
+            "window": 1080
+          }
+        },
+        {
+          "commit": [
+            "resolve",
+            "continue",
+            "remote"
+          ],
+          "request": {
+            "actor": "A02",
+            "chosen": [
+              2,
+              "continue",
+              null,
+              "read",
+              "BALCONY"
+            ],
+            "id": "D15",
+            "menu": [
+              [
+                11,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                7,
+                "postpone",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                1,
+                "postpone",
+                null,
+                "rest",
+                "BALCONY"
+              ],
+              [
+                6,
+                "postpone",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                8,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                4,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                10,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                14,
+                "solitude",
+                null,
+                null,
+                null
+              ],
+              [
+                3,
+                "seek",
+                "A01",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                5,
+                "seek",
+                "A03",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                13,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                2,
+                "continue",
+                null,
+                "read",
+                "BALCONY"
+              ],
+              [
+                12,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                9,
+                "replace",
+                null,
+                "alone",
+                "BALCONY"
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1135
+          },
+          "window": {
+            "actor": "A02",
+            "after": "remote",
+            "before": "open",
+            "counts": [
+              2,
+              2
+            ],
+            "legal": {
+              "face": [],
+              "join": [],
+              "remote": [
+                "A01",
+                "A03"
+              ]
+            },
+            "minute": 1135,
+            "raw": {
+              "face": [],
+              "join": [],
+              "remote": [
+                "A01",
+                "A03"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "free_start"
+            ],
+            "visible": [],
+            "window": 1080
+          }
+        },
+        {
+          "commit": [
+            "resolve",
+            "postpone",
+            "face"
+          ],
+          "request": {
+            "actor": "A02",
+            "chosen": [
+              14,
+              "postpone",
+              null,
+              "eat",
+              "KITCHEN_DINING"
+            ],
+            "id": "D19",
+            "menu": [
+              [
+                1,
+                "postpone",
+                null,
+                "alone",
+                "BALCONY"
+              ],
+              [
+                18,
+                "postpone",
+                null,
+                "alone",
+                "STUDY"
+              ],
+              [
+                13,
+                "postpone",
+                null,
+                "alone",
+                "GARDEN"
+              ],
+              [
+                12,
+                "postpone",
+                null,
+                "rest",
+                "LIVING_ROOM"
+              ],
+              [
+                2,
+                "postpone",
+                null,
+                "alone",
+                "KITCHEN_DINING"
+              ],
+              [
+                14,
+                "postpone",
+                null,
+                "eat",
+                "KITCHEN_DINING"
+              ],
+              [
+                5,
+                "postpone",
+                null,
+                "alone",
+                "BEDROOM_A02"
+              ],
+              [
+                15,
+                "wait",
+                null,
+                null,
+                null
+              ],
+              [
+                9,
+                "quiet",
+                null,
+                null,
+                null
+              ],
+              [
+                6,
+                "whisper",
+                "A03",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                7,
+                "replace",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                8,
+                "talk",
+                "A03",
+                null,
+                "LIVING_ROOM"
+              ],
+              [
+                16,
+                "abandon",
+                null,
+                null,
+                null
+              ],
+              [
+                3,
+                "continue",
+                null,
+                "alone",
+                "LIVING_ROOM"
+              ],
+              [
+                4,
+                "invite",
+                "A03",
+                null,
+                "GARDEN"
+              ],
+              [
+                10,
+                "invite",
+                "A03",
+                null,
+                "KITCHEN_DINING"
+              ],
+              [
+                11,
+                "invite",
+                "A03",
+                null,
+                "STUDY"
+              ],
+              [
+                17,
+                "solitude",
+                null,
+                null,
+                null
+              ]
+            ],
+            "origin": "ordinary",
+            "t": 1219
+          },
+          "window": {
+            "actor": "A02",
+            "after": "face",
+            "before": "remote",
+            "counts": [
+              6,
+              5
+            ],
+            "legal": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": []
+            },
+            "minute": 1219,
+            "raw": {
+              "face": [
+                "A03"
+              ],
+              "join": [],
+              "remote": [
+                "A01"
+              ]
+            },
+            "reason": "offer",
+            "triggers": [
+              "new_peer",
+              "free_start"
+            ],
+            "visible": [
+              "A03"
+            ],
+            "window": 1080
+          }
+        }
+      ],
+      "supplement": 0,
+      "trials": [
+        {
+          "actor": "A03",
+          "t": 1219,
+          "targets": [
+            "A02"
+          ]
+        },
+        {
+          "actor": "A02",
+          "t": 1279,
+          "targets": [
+            "A03"
+          ]
+        },
+        {
+          "actor": "A03",
+          "t": 1279,
+          "targets": [
+            "A02"
+          ]
+        }
+      ],
+      "unassigned": [
+        "E110.1",
+        "E110.2"
+      ]
+    }
+  },
+  "verified": true
+}
