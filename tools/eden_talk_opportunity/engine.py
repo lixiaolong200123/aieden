@@ -91,7 +91,7 @@ def check(b, a, p, fields, c):
     return None
 
 
-def preview(day, b, c, bindings):
+def projected(day, b, c):
     g = copy(day.g)
     g.origin = {}
     a = c.actor_id
@@ -110,7 +110,13 @@ def preview(day, b, c, bindings):
         book = deepcopy(day.book)
         book.see(b.s, b.t)
         r = variant(c, r, book, day.mode)
-    if not r.body:
+    require((r.body is not None) == (review.route(c) == "social"))
+    return r
+
+
+def preview(day, b, c, bindings):
+    r = projected(day, b, c)
+    if r.body is None:
         return None
     menu = wire(c, r, bindings)
     data = json.loads(r.body["messages"][1]["content"])
@@ -174,7 +180,7 @@ def construct(day, b, contexts, ledger, rows):
             rows.append([b.t, a, None, "construction"])
             continue
         plans[a] = (c, bindings, extra, q, prior)
-    new = set(plans) - contexts.keys()
+    new = {a for a, plan in plans.items() if plan[4] is None}
     if not ledger.admit(b.t, new):
         for a in sorted(new):
             del plans[a]
@@ -250,6 +256,7 @@ class Experiment(Observed):
         ordinary = None
         planned = {}
         actual = {}
+        expected = {}
         selected = {}
 
         def capture(b, a):
@@ -293,6 +300,15 @@ class Experiment(Observed):
 
         def verify(g, s, contexts, kind, requests, *rest):
             if kind == "decide":
+                if planned:
+                    require(set(contexts) == set(requests) == set(expected))
+                    require(
+                        {
+                            a: quote(r.body) if r.body is not None else None
+                            for a, r in requests.items()
+                        }
+                        == expected
+                    )
                 for a, r in requests.items():
                     if not r.body:
                         continue
@@ -318,14 +334,24 @@ class Experiment(Observed):
                 planned.update(construct(self, b, contexts, ledger, blocks))
             independent = set(planned) - contexts.keys()
             sent = dict(contexts)
+            if planned:
+                for a, c in contexts.items():
+                    if a in planned:
+                        prior = planned[a][4]
+                        expected[a] = prior[0] if prior else None
+                    else:
+                        r = projected(self, b, c)
+                        expected[a] = quote(r.body) if r.body is not None else None
             if not self.shadow:
-                for a, (c, bindings, *_) in planned.items():
+                for a, (c, bindings, _, q, _) in planned.items():
+                    expected[a] = q
                     b.bindings.update(bindings)
                     if a in contexts:
                         contexts[a].options = c.options
                     else:
                         sent[a] = c
             replies = ask(kind, dict(sorted(sent.items())))
+            require(set(actual) == {a for a, q in expected.items() if q} or not planned)
             for a in sorted(set(actual) | planned.keys()):
                 extra = {}
                 delta = cost = 0
@@ -353,14 +379,16 @@ class Experiment(Observed):
                             b.resumed.add(a)
                 targets.update(extra)
                 if targets:
-                    ledger.record(b.t, window(b), a, targets, extra, a in independent)
+                    new = bool(extra and prior is None)
+                    ledger.record(b.t, window(b), a, targets, extra, new)
                     log.append(
                         {
                             "t": b.t,
                             "a": a,
                             "targets": sorted(targets),
                             "extra": extra,
-                            "new": a in independent,
+                            "new": new,
+                            "independent": a in independent,
                             "converted": bool(
                                 extra and a not in independent and not prior
                             ),

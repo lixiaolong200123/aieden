@@ -1,0 +1,97 @@
+{
+  "stage": "P3.4B-2C-3",
+  "version": "p34b2c3-target-v1",
+  "count_version": "p34b2c3-count-v1",
+  "acceptance": {
+    "passed": true,
+    "source": "966ad4a28e93f7d45acee7ed46092416d7a24e1afa2b0b6df04bceb35bde0714",
+    "unique": 845,
+    "groups": {
+      "eden-server.tests": 695,
+      "tools.eden_encounter_audit": 40,
+      "tools.eden_talk_opportunity": 58,
+      "tools.eden_target_probe": 52
+    }
+  },
+  "history": {
+    "costs": {
+      "A": [
+        18,
+        8738
+      ],
+      "B": [
+        7,
+        6007
+      ]
+    },
+    "project_microyuan": 261277,
+    "pending": 0,
+    "c2_sha256": "45bbe63a837939a8a58cf988ca06854cd2cfd053121c8769a1515ef29880ce95",
+    "verified_conversion_rows": 37,
+    "local_conversions": 0,
+    "coverage_B": {
+      "BASE": "1/4",
+      "TARGET": "2/4",
+      "REUNION30": "4/4"
+    },
+    "G1_1219": "instant",
+    "base_A03_1219": "N/A"
+  },
+  "design": {
+    "digest": "93d58aeb2d8bb01558c4f6ecc864016dc5acc6f56d668946716d9ced1c7aa11f",
+    "seed": 34025,
+    "order": [
+      "B",
+      "G1",
+      "G1",
+      "B",
+      "B",
+      "G1"
+    ],
+    "menus": {
+      "G1": {
+        "bytes": 2555,
+        "reserve": 14316
+      },
+      "B": {
+        "bytes": 2793,
+        "reserve": 15268
+      }
+    },
+    "mapping": {
+      "1": "continue alone",
+      "2": "talk A02"
+    },
+    "cap_microyuan": 40000,
+    "calls": 6,
+    "serial_reserve_sum": 88752,
+    "hard_bound_verified": false,
+    "verified_upper_bound": null
+  },
+  "rehearsal": {
+    "outbound": 0,
+    "mock": [
+      {
+        "dispatches": 6,
+        "peak": 12240,
+        "pending": 0,
+        "complete": true
+      },
+      {
+        "dispatches": 3,
+        "peak": 6120,
+        "pending": 0,
+        "complete": true
+      }
+    ]
+  },
+  "real": {
+    "A": "未运行",
+    "outbound": 0,
+    "settled": 0,
+    "pending": 0,
+    "project_remaining_estimate": 738723,
+    "supplier_verified": false,
+    "B": "锁定，仅离线预注册"
+  }
+}

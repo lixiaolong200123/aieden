@@ -29,7 +29,7 @@ def mutual(s, a, p):
 class Ledger:
     mode: str = "BASE"
     threshold: int = 30
-    version: str = "p34b2c2-v1"
+    version: str = "p34b2c3-count-v1"
     encounters: dict = field(default_factory=dict)
     shown: dict = field(default_factory=dict)
     reunions: dict = field(default_factory=dict)
@@ -41,7 +41,7 @@ class Ledger:
         require(
             self.mode in MODES
             and self.threshold in (15, 30, 45)
-            and self.version == "p34b2c2-v1"
+            and self.version == "p34b2c3-count-v1"
         )
 
     def signature(self):
@@ -110,6 +110,9 @@ class Ledger:
         return len(new) + self.added.get(str(t // 1440), 0) <= 6
 
     def record(self, t, w, a, targets, extras, new):
+        key = f"{w}/{a}"
+        if any(self.shown.get(f"{key}/{p}") != t for p in extras):
+            require(self.decisions.get(key, 0) < 2 and (not new or self.admit(t, {a})))
         fresh = False
         for p in sorted(targets):
             k = f"{w}/{a}/{p}"

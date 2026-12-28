@@ -1,5 +1,6 @@
 """Frozen offline choices and public aggregates. No provider or authorization path."""
 
+from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -82,6 +83,13 @@ def strategy(name):
 def summarize(d):
     log = [x for x in d.log if x["t"] >= 1155]
     additions = [x for x in log if x["extra"]]
+    require(
+        all(
+            x["new"] == (x["independent"] or x["converted"])
+            and not (x["converted"] and x["independent"])
+            for x in additions
+        )
+    )
     segs, _, _ = timeline(d.minutes, {}, 1155, 1860)
     directions = {(x["t"], x["a"], p) for x in log for p in x["targets"]}
     spans = []
@@ -139,7 +147,8 @@ def summarize(d):
         "extra_bytes": sum(x["bytes"] for x in additions),
         "extra_reserve": sum(x["reserve"] for x in additions),
         "opportunities": [r for r in d.blocks if r[0] >= 1155],
-        "ledger": d.ledger.signature()[:16],
+        # Preserve the published C-2 comparison fingerprint for its CLI only.
+        "ledger": digest(asdict(d.ledger) | {"version": "p34b2c2-v1"})[:16],
     }
 
 
