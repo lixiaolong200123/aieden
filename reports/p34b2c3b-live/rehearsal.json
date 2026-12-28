@@ -1,0 +1,323 @@
+{
+  "accepted": "50bf881692470a5f9803a3bffd7866eaa7342816",
+  "design": "6140fdadf16eace72bdcfed146cf777fb7d6529fdd0baaeb08dc62c29b3de5b5",
+  "source": "b5adf717b9d95b7cee84d74c885c560bbea770483516f7ba6f3849140d779bfa",
+  "unused": true,
+  "outbound": 0,
+  "authorized": false,
+  "experiment": "未运行",
+  "microyuan": 0,
+  "planned_terms": {
+    "version": "p34b2c3b-controlled-v1",
+    "model": "deepseek-flash",
+    "service": "DeepSeek-V4.1-Flash-1214",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "contract": "pick-v1",
+    "connect": 4,
+    "total": 60,
+    "retries": 0,
+    "output": 256,
+    "pricing": {
+      "bound_mode": "conservative_estimate_v1",
+      "verified_upper_bound": null,
+      "hard_bound_verified": false,
+      "input_estimate": "2 * UTF8_bytes(final_body) + 1024",
+      "reserve_microyuan": "2 * input_estimate + 256 * 8",
+      "settlement": "usage at peak for budget; report time-of-day estimate separately; missing split = all miss",
+      "B": "one atomic hold per simultaneous batch",
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "hundredths_per_token": {
+        "peak": [
+          4,
+          200,
+          800
+        ],
+        "idle": [
+          2,
+          100,
+          400
+        ]
+      }
+    },
+    "calls": 24,
+    "limit": 120000,
+    "project": 1000000,
+    "daily": 1000000,
+    "seed": 1,
+    "policy": "TARGET",
+    "window": "fixed",
+    "mode": "M",
+    "begin": 1155,
+    "cut": 1219,
+    "end": 1860,
+    "paid": true
+  },
+  "neither": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 5,
+    "adopted": 5,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 10988,
+    "tokens": [
+      5334,
+      40
+    ],
+    "time_estimate": 10988,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 34552,
+    "flow": 84480,
+    "peak": 34552,
+    "supplier_verified": false
+  },
+  "zhou": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 15,
+    "adopted": 15,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 36770,
+    "tokens": [
+      17905,
+      120
+    ],
+    "time_estimate": 36770,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 44028,
+    "flow": 276244,
+    "peak": 61292,
+    "supplier_verified": false
+  },
+  "mutual": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 15,
+    "adopted": 15,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 38168,
+    "tokens": [
+      18604,
+      120
+    ],
+    "time_estimate": 38168,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 48024,
+    "flow": 284628,
+    "peak": 63418,
+    "supplier_verified": false
+  },
+  "depart": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 5,
+    "adopted": 5,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 11708,
+    "tokens": [
+      5694,
+      40
+    ],
+    "time_estimate": 11708,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 34552,
+    "flow": 88792,
+    "peak": 34552,
+    "supplier_verified": false
+  },
+  "timeout": {
+    "stop": "timeout",
+    "last": 1218,
+    "sent": 2,
+    "adopted": 0,
+    "denied": null,
+    "not_adopted": [
+      [
+        1219,
+        "A02",
+        3
+      ],
+      [
+        1219,
+        "A03",
+        null
+      ]
+    ],
+    "staged": 1,
+    "settled": 2596,
+    "tokens": [
+      1266,
+      8
+    ],
+    "time_estimate": 2596,
+    "unknown": 15268,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 34552,
+    "flow": 34552,
+    "peak": 34552,
+    "supplier_verified": false
+  },
+  "mid_chat": {
+    "stop": "timeout",
+    "last": 1220,
+    "sent": 6,
+    "adopted": 4,
+    "denied": null,
+    "not_adopted": [
+      [
+        1221,
+        "A02",
+        2
+      ],
+      [
+        1221,
+        "A03",
+        null
+      ]
+    ],
+    "staged": 1,
+    "settled": 12512,
+    "tokens": [
+      6096,
+      40
+    ],
+    "time_estimate": 12512,
+    "unknown": 19016,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 44028,
+    "flow": 112632,
+    "peak": 48550,
+    "supplier_verified": false
+  },
+  "overrun": {
+    "stop": "overrun",
+    "last": 1218,
+    "sent": 1,
+    "adopted": 0,
+    "denied": null,
+    "not_adopted": [
+      [
+        1219,
+        "A02",
+        null
+      ]
+    ],
+    "staged": 0,
+    "settled": 140064,
+    "tokens": [
+      70000,
+      8
+    ],
+    "time_estimate": 140064,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 34552,
+    "flow": 34552,
+    "peak": 34552,
+    "supplier_verified": false
+  },
+  "invalid": {
+    "stop": "invalid_receipt",
+    "last": 1218,
+    "sent": 1,
+    "adopted": 0,
+    "denied": null,
+    "not_adopted": [
+      [
+        1219,
+        "A02",
+        null
+      ]
+    ],
+    "staged": 0,
+    "settled": 2596,
+    "tokens": [
+      1266,
+      8
+    ],
+    "time_estimate": 2596,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 34552,
+    "flow": 34552,
+    "peak": 34552,
+    "supplier_verified": false
+  },
+  "heavy": {
+    "stop": "budget",
+    "last": 1221,
+    "sent": 6,
+    "adopted": 6,
+    "denied": [
+      1222,
+      2,
+      36760
+    ],
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 112632,
+    "tokens": [
+      50172,
+      1536
+    ],
+    "time_estimate": 112632,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 44028,
+    "flow": 112632,
+    "peak": 112632,
+    "supplier_verified": false
+  },
+  "fallback": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 15,
+    "adopted": 15,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 36770,
+    "tokens": [
+      17905,
+      120
+    ],
+    "time_estimate": 36770,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 15,
+    "first": 34552,
+    "largest": 44028,
+    "flow": 276244,
+    "peak": 61292,
+    "supplier_verified": false
+  }
+}
