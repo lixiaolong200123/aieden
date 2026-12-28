@@ -1,0 +1,607 @@
+{
+  "stage": "P3.4B-2C-3B",
+  "sample": "B",
+  "mode": "live",
+  "policy": "TARGET",
+  "seed": 1,
+  "audit": {
+    "entry": "tools.eden_target_live --replay B",
+    "checkout": "746d4b4f3d8fd19de756da8f6a32ae2dae0a833b",
+    "status": "analysis_validation_failed",
+    "sealed": null,
+    "seal_check_reached": false,
+    "official_replay_passed": false,
+    "source": "只读回放报错时已重建的中间状态，未修改校验。历史对照取自原只读历史比较器和已发布结果。",
+    "world_complete": true,
+    "all_journal_rows_matched_before_analysis": true,
+    "new_api_attempts": 0,
+    "new_cost_microyuan": 0,
+    "exception": {
+      "location": "tools/eden_target_branch/observe.py:118",
+      "actor": "A03",
+      "minute": 1298,
+      "episode_minute": 1298,
+      "kind": "search",
+      "owner_episode_match": true,
+      "strictly_earlier": false
+    }
+  },
+  "outcome": {
+    "basis": "provisional_reconstruction",
+    "primary_proposals": 1,
+    "primary_expired": 1,
+    "primary_conversations": 0,
+    "primary_open_at_stop": false,
+    "strict_bilateral": false,
+    "legacy_bilateral": 0,
+    "effective_utterances": {
+      "A02": 0,
+      "A03": 0
+    },
+    "actual_heard": {
+      "A02": 0,
+      "A03": 0,
+      "A01": 0
+    },
+    "all_talk": {
+      "submitted": 2,
+      "delivered": 2,
+      "accept": 1,
+      "decline": 0,
+      "silent": 0,
+      "withdrawn": 0,
+      "expired": 1,
+      "blocked": 0,
+      "opened": 1,
+      "speech": 0,
+      "both": 0,
+      "response_rate": "1/2",
+      "refusal_rate": "0/2"
+    }
+  },
+  "first_offer": {
+    "A02": {
+      "talk": [
+        8,
+        "A03"
+      ],
+      "selected": [
+        14,
+        "postpone",
+        "eat"
+      ],
+      "adopted": true
+    },
+    "A03": {
+      "talk": [
+        2,
+        "A02"
+      ],
+      "selected": [
+        2,
+        "talk",
+        "A02"
+      ],
+      "adopted": true
+    },
+    "A01": null
+  },
+  "proposals": [
+    {
+      "label": "P1",
+      "primary": true,
+      "minute": 1219,
+      "room": "LIVING_ROOM",
+      "from": "A03",
+      "to": "A02",
+      "directly_delivered": true,
+      "together_after": false,
+      "response_menu": [],
+      "response": null,
+      "closed": [
+        1234,
+        "expired"
+      ],
+      "conversation": null
+    },
+    {
+      "label": "P2",
+      "primary": false,
+      "minute": 1298,
+      "room": "GARDEN",
+      "from": "A03",
+      "to": "A02",
+      "directly_delivered": true,
+      "together_after": true,
+      "response_menu": [
+        1299,
+        "accept",
+        "silent",
+        "decline"
+      ],
+      "response": [
+        1299,
+        "accept"
+      ],
+      "withdraw_offered": true,
+      "withdraw_selected": false,
+      "conversation": {
+        "members": [
+          "A03",
+          "A02"
+        ],
+        "start": 1299,
+        "end": 1300,
+        "reason": "schedule",
+        "turns": 0,
+        "bye_selected": true,
+        "bye_spoken": false,
+        "utterances": [],
+        "heard": []
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "minute": 1219,
+      "actor": "A02",
+      "pick": 14,
+      "action": "postpone",
+      "target": null,
+      "goal": "eat",
+      "room": "KITCHEN_DINING",
+      "adopted": true,
+      "new_episode_views": [],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1219,
+      "actor": "A03",
+      "pick": 2,
+      "action": "talk",
+      "target": "A02",
+      "goal": null,
+      "room": "LIVING_ROOM",
+      "adopted": true,
+      "new_episode_views": [],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1290,
+      "actor": "A01",
+      "pick": 3,
+      "action": "postpone",
+      "target": null,
+      "goal": "rest",
+      "room": "BEDROOM_A01",
+      "adopted": true,
+      "new_episode_views": [],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1297,
+      "actor": "A03",
+      "pick": 6,
+      "action": "seek",
+      "target": "A01",
+      "goal": null,
+      "room": "GARDEN",
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1234,
+          "kind": "deadline",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1219,
+          "kind": "invitation",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": [
+        "A02"
+      ]
+    },
+    {
+      "minute": 1298,
+      "actor": "A03",
+      "pick": 1,
+      "action": "talk",
+      "target": "A02",
+      "goal": null,
+      "room": "GARDEN",
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1298,
+          "kind": "search",
+          "earlier": false,
+          "match": true
+        },
+        {
+          "minute": 1234,
+          "kind": "deadline",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1299,
+      "actor": "A02",
+      "pick": 1,
+      "action": "accept",
+      "target": "A03",
+      "goal": null,
+      "room": "GARDEN",
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1298,
+          "kind": "invitation",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1234,
+          "kind": "deadline",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1219,
+          "kind": "invitation",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1299,
+      "actor": "A03",
+      "pick": 7,
+      "action": "continue",
+      "target": null,
+      "goal": "wait",
+      "room": "GARDEN",
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1298,
+          "kind": "invitation",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1298,
+          "kind": "search",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1234,
+          "kind": "deadline",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1300,
+      "actor": "A02",
+      "pick": 11,
+      "action": "wait",
+      "target": null,
+      "goal": null,
+      "room": null,
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1234,
+          "kind": "deadline",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1299,
+          "kind": "response",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": []
+    },
+    {
+      "minute": 1300,
+      "actor": "A03",
+      "pick": 5,
+      "action": "bye",
+      "target": "A02",
+      "goal": null,
+      "room": null,
+      "adopted": true,
+      "new_episode_views": [
+        {
+          "minute": 1298,
+          "kind": "search",
+          "earlier": true,
+          "match": true
+        },
+        {
+          "minute": 1299,
+          "kind": "response",
+          "earlier": true,
+          "match": true
+        }
+      ],
+      "M_peers_with_new_interaction": []
+    }
+  ],
+  "memory": {
+    "before": {
+      "A02": {
+        "last_interaction": null,
+        "bilateral_chats": 0,
+        "evidence": []
+      },
+      "A03": {
+        "last_interaction": null,
+        "bilateral_chats": 0,
+        "evidence": []
+      }
+    },
+    "after": {
+      "A02": {
+        "last_interaction": [
+          1299,
+          "accepted",
+          "sent"
+        ],
+        "bilateral_chats": 0,
+        "evidence": [
+          [
+            1219,
+            "invitation",
+            "received"
+          ],
+          [
+            1298,
+            "invitation",
+            "received"
+          ],
+          [
+            1299,
+            "accepted",
+            "sent"
+          ]
+        ]
+      },
+      "A03": {
+        "last_interaction": [
+          1299,
+          "accepted",
+          "received"
+        ],
+        "bilateral_chats": 0,
+        "evidence": [
+          [
+            1219,
+            "invitation",
+            "sent"
+          ],
+          [
+            1298,
+            "invitation",
+            "sent"
+          ],
+          [
+            1299,
+            "accepted",
+            "received"
+          ]
+        ]
+      }
+    },
+    "other_records": [
+      [
+        1234,
+        "A02",
+        "deadline",
+        "expired"
+      ],
+      [
+        1234,
+        "A03",
+        "deadline",
+        "expired"
+      ],
+      [
+        1298,
+        "A03",
+        "search",
+        "not_seen",
+        "A01"
+      ]
+    ]
+  },
+  "review_slots": [
+    [
+      1155,
+      "A02",
+      "continue"
+    ],
+    [
+      1162,
+      "A01",
+      "continue"
+    ],
+    [
+      1169,
+      "A03",
+      "seek"
+    ],
+    [
+      1290,
+      "A01",
+      "postpone"
+    ],
+    [
+      1297,
+      "A03",
+      "seek"
+    ],
+    [
+      1304,
+      "A02",
+      null
+    ]
+  ],
+  "comparison": {
+    "interval": [
+      1219,
+      1860
+    ],
+    "first_difference": {
+      "request": 1219,
+      "adoption": 1219,
+      "world": 1219,
+      "activity_or_location": 1219
+    },
+    "history_B": {
+      "decisions": [
+        [
+          1219,
+          "A02",
+          17,
+          "solitude"
+        ],
+        [
+          1290,
+          "A01",
+          6,
+          "postpone"
+        ],
+        [
+          1297,
+          "A03",
+          3,
+          "continue"
+        ],
+        [
+          1304,
+          "A02",
+          3,
+          "continue"
+        ]
+      ],
+      "segments": [
+        [
+          1219,
+          1231,
+          [
+            "A02",
+            "A03"
+          ],
+          "LIVING_ROOM"
+        ],
+        [
+          1269,
+          1280,
+          [
+            "A02",
+            "A03"
+          ],
+          "GARDEN"
+        ]
+      ],
+      "settled_minutes": 23,
+      "instant_only": [],
+      "proposals": 0,
+      "conversations": 0
+    },
+    "new_B": {
+      "segments": [
+        [
+          1281,
+          1285,
+          [
+            "A02",
+            "A03"
+          ],
+          "LIVING_ROOM"
+        ],
+        [
+          1298,
+          1300,
+          [
+            "A02",
+            "A03"
+          ],
+          "GARDEN"
+        ]
+      ],
+      "settled_minutes": 6,
+      "instant_only": [
+        [
+          1219,
+          "LIVING_ROOM"
+        ]
+      ],
+      "departure_boundary": [
+        1300,
+        "GARDEN"
+      ]
+    },
+    "settled_minutes_delta": -17,
+    "main_sleep": [
+      [
+        "A01",
+        1382,
+        1858
+      ],
+      [
+        "A02",
+        1367,
+        1846
+      ],
+      [
+        "A03",
+        1361,
+        1829
+      ]
+    ]
+  },
+  "billing": {
+    "unit": "microyuan",
+    "source": "replay_intermediate",
+    "attempt_limit": 24,
+    "limit": 120000,
+    "sent": 9,
+    "adopted": 9,
+    "unadopted": [],
+    "input_tokens": 9400,
+    "output_tokens": 45,
+    "total_tokens": 9445,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "missing_split_count": 0,
+    "peak_cost": 15148,
+    "time_estimate": 7575,
+    "supplier_confirmed": null,
+    "unknown_hold": 0,
+    "unreleased_hold": 0,
+    "first_hold": 34552,
+    "max_batch_hold": 45128,
+    "flow": 167384,
+    "max_occupied": 50518,
+    "project_before": 265973,
+    "project_after_estimate": 281121,
+    "available_estimate": 718879
+  }
+}
