@@ -1,0 +1,732 @@
+{
+  "stage": "P3.4B-2C-3B-R.v1",
+  "branch": "B",
+  "world_complete": true,
+  "journal_consistent": true,
+  "replay_matched": true,
+  "temporal_visibility_verified": true,
+  "accounting_reconciled": true,
+  "original_seal_status": "missing",
+  "original_seal_verified": false,
+  "recovery_status": "recovered_unsealed",
+  "official_replay_passed": false,
+  "rows": 61,
+  "counts": {
+    "commit": 36,
+    "hold": 6,
+    "sent": 9,
+    "receipt": 9,
+    "stop": 1
+  },
+  "ledger": {
+    "stop": "complete",
+    "last": 1860,
+    "sent": 9,
+    "adopted": 9,
+    "denied": null,
+    "not_adopted": [],
+    "staged": 0,
+    "settled": 15148,
+    "tokens": [
+      9400,
+      45
+    ],
+    "time_estimate": 7575,
+    "unknown": 0,
+    "unreleased": 0,
+    "fallback": 0,
+    "first": 34552,
+    "largest": 45128,
+    "flow": 167384,
+    "peak": 50518,
+    "supplier_verified": false,
+    "project_before": 265973,
+    "project_after": 281121,
+    "remaining": 718879,
+    "usage": {
+      "prompt_tokens": 9400,
+      "completion_tokens": 45,
+      "total_tokens": 9445,
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 7352
+    },
+    "per_request": [
+      [
+        1219,
+        "A02",
+        14,
+        572,
+        286
+      ],
+      [
+        1219,
+        "A03",
+        2,
+        561,
+        281
+      ],
+      [
+        1290,
+        "A01",
+        3,
+        511,
+        256
+      ],
+      [
+        1297,
+        "A03",
+        6,
+        2108,
+        1054
+      ],
+      [
+        1298,
+        "A03",
+        1,
+        1638,
+        819
+      ],
+      [
+        1299,
+        "A02",
+        1,
+        2690,
+        1345
+      ],
+      [
+        1299,
+        "A03",
+        7,
+        2728,
+        1364
+      ],
+      [
+        1300,
+        "A02",
+        11,
+        2122,
+        1061
+      ],
+      [
+        1300,
+        "A03",
+        5,
+        2218,
+        1109
+      ]
+    ]
+  },
+  "order_basis": "由固定代码和已验证日志确定性重建",
+  "limitations": "Post-hoc observations only. No proof of original sealing, prior immutability or supplier debit.",
+  "new_outbound": 0,
+  "new_cost_microyuan": 0,
+  "requests": [
+    {
+      "batch": 1,
+      "actor": "A02",
+      "minute": 1219,
+      "choice": "postpone",
+      "target": null,
+      "earlier": 0,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 1,
+      "actor": "A03",
+      "minute": 1219,
+      "choice": "talk",
+      "target": "A02",
+      "earlier": 1,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 1
+    },
+    {
+      "batch": 2,
+      "actor": "A01",
+      "minute": 1290,
+      "choice": "postpone",
+      "target": null,
+      "earlier": 0,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 3,
+      "actor": "A03",
+      "minute": 1297,
+      "choice": "seek",
+      "target": "A01",
+      "earlier": 2,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 4,
+      "actor": "A03",
+      "minute": 1298,
+      "choice": "talk",
+      "target": "A02",
+      "earlier": 1,
+      "same_pass": 1,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 5,
+      "actor": "A02",
+      "minute": 1299,
+      "choice": "accept",
+      "target": "A03",
+      "earlier": 3,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 5,
+      "actor": "A03",
+      "minute": 1299,
+      "choice": "continue",
+      "target": null,
+      "earlier": 3,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 6,
+      "actor": "A02",
+      "minute": 1300,
+      "choice": "wait",
+      "target": null,
+      "earlier": 2,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    },
+    {
+      "batch": 6,
+      "actor": "A03",
+      "minute": 1300,
+      "choice": "bye",
+      "target": "A02",
+      "earlier": 2,
+      "same_pass": 0,
+      "same_rejected": 0,
+      "future": 0,
+      "missing": 0,
+      "ambiguous": 0,
+      "unresolved": 0,
+      "prefix": 0
+    }
+  ],
+  "same_minute": [
+    {
+      "minute": 1298,
+      "actor": "A03",
+      "seek": 1297,
+      "target": "A01",
+      "peers": [
+        "A02"
+      ],
+      "room": "GARDEN",
+      "outcome": "not_seen",
+      "kind": "search",
+      "knowledge": "observation",
+      "audit": [
+        527,
+        528,
+        529
+      ],
+      "order": {
+        "boundary": 439,
+        "arrival": 440,
+        "observation": 441,
+        "pending": 444,
+        "recent": 445,
+        "formed": 448,
+        "freeze": 449,
+        "first_answer": 450,
+        "bound": 452,
+        "arbitration": 453,
+        "later_pending": [
+          457,
+          460
+        ],
+        "commit": 461
+      }
+    }
+  ],
+  "business": {
+    "instant": [
+      [
+        1219,
+        [
+          "A02",
+          "A03"
+        ],
+        "LIVING_ROOM"
+      ],
+      [
+        1300,
+        [
+          "A02",
+          "A03"
+        ],
+        "GARDEN"
+      ]
+    ],
+    "decisions": [
+      [
+        1219,
+        "A02",
+        14,
+        "postpone",
+        [],
+        []
+      ],
+      [
+        1219,
+        "A03",
+        2,
+        "talk",
+        [],
+        []
+      ],
+      [
+        1290,
+        "A01",
+        3,
+        "postpone",
+        [],
+        []
+      ],
+      [
+        1297,
+        "A03",
+        6,
+        "seek",
+        [
+          "deadline",
+          "invitation"
+        ],
+        [
+          "A02"
+        ]
+      ],
+      [
+        1298,
+        "A03",
+        1,
+        "talk",
+        [
+          "search",
+          "deadline"
+        ],
+        []
+      ],
+      [
+        1299,
+        "A02",
+        1,
+        "accept",
+        [
+          "invitation",
+          "deadline",
+          "invitation"
+        ],
+        []
+      ],
+      [
+        1299,
+        "A03",
+        7,
+        "continue",
+        [
+          "invitation",
+          "search",
+          "deadline"
+        ],
+        []
+      ],
+      [
+        1300,
+        "A02",
+        11,
+        "wait",
+        [
+          "deadline",
+          "response"
+        ],
+        []
+      ],
+      [
+        1300,
+        "A03",
+        5,
+        "bye",
+        [
+          "search",
+          "response"
+        ],
+        []
+      ]
+    ],
+    "chains": [
+      {
+        "together_after": false,
+        "main": true,
+        "proposal": [
+          1219,
+          "A03",
+          "A02"
+        ],
+        "delivered": true,
+        "menus": [],
+        "status": [
+          [
+            1219,
+            "pending"
+          ],
+          [
+            1234,
+            "expired"
+          ]
+        ],
+        "responses": [],
+        "conversation": [],
+        "speech": [],
+        "heard": {
+          "A03": 0,
+          "A02": 0
+        },
+        "strict": false,
+        "pending": false,
+        "bound_menu": [],
+        "menu_accept_rate": "N/A",
+        "explicit_responses": []
+      },
+      {
+        "together_after": true,
+        "main": false,
+        "proposal": [
+          1298,
+          "A03",
+          "A02"
+        ],
+        "delivered": true,
+        "menus": [
+          1299
+        ],
+        "status": [
+          [
+            1298,
+            "pending"
+          ],
+          [
+            1299,
+            "accepted"
+          ]
+        ],
+        "responses": [
+          [
+            1299,
+            "A02",
+            "accept"
+          ],
+          [
+            1300,
+            "A03",
+            "bye"
+          ]
+        ],
+        "conversation": [
+          [
+            1299,
+            "opened",
+            [
+              "A03",
+              "A02"
+            ]
+          ],
+          [
+            1300,
+            "schedule",
+            [
+              "A03",
+              "A02"
+            ]
+          ]
+        ],
+        "speech": [],
+        "heard": {
+          "A03": 0,
+          "A02": 0
+        },
+        "strict": false,
+        "pending": false,
+        "bound_menu": [
+          [
+            1299,
+            "decline"
+          ],
+          [
+            1299,
+            "silent"
+          ],
+          [
+            1299,
+            "accept"
+          ]
+        ],
+        "menu_accept_rate": "1/1",
+        "explicit_responses": [
+          [
+            1299,
+            "A02",
+            "accept"
+          ]
+        ]
+      }
+    ],
+    "legacy": {
+      "submitted": 2,
+      "delivered": 2,
+      "accept": 1,
+      "decline": 0,
+      "silent": 0,
+      "withdrawn": 0,
+      "expired": 1,
+      "blocked": 0,
+      "opened": 1,
+      "speech": 0,
+      "both": 0,
+      "response_rate": "1/2",
+      "refusal_rate": "0/2"
+    },
+    "incomplete": false,
+    "strict": false,
+    "before": {
+      "A02": {
+        "last": null,
+        "both": 0,
+        "evidence": []
+      },
+      "A03": {
+        "last": null,
+        "both": 0,
+        "evidence": []
+      }
+    },
+    "after": {
+      "A02": {
+        "last": [
+          1299,
+          "accepted",
+          "sent"
+        ],
+        "both": 0,
+        "evidence": [
+          [
+            1219,
+            "invitation",
+            "received"
+          ],
+          [
+            1298,
+            "invitation",
+            "received"
+          ],
+          [
+            1299,
+            "accepted",
+            "sent"
+          ]
+        ]
+      },
+      "A03": {
+        "last": [
+          1299,
+          "accepted",
+          "received"
+        ],
+        "both": 0,
+        "evidence": [
+          [
+            1219,
+            "invitation",
+            "sent"
+          ],
+          [
+            1298,
+            "invitation",
+            "sent"
+          ],
+          [
+            1299,
+            "accepted",
+            "received"
+          ]
+        ]
+      }
+    },
+    "comparison": {
+      "end": 1860,
+      "history": [
+        [
+          1219,
+          1231,
+          [
+            "A02",
+            "A03"
+          ],
+          "LIVING_ROOM"
+        ],
+        [
+          1269,
+          1280,
+          [
+            "A02",
+            "A03"
+          ],
+          "GARDEN"
+        ]
+      ],
+      "branch": [
+        [
+          1281,
+          1285,
+          [
+            "A02",
+            "A03"
+          ],
+          "LIVING_ROOM"
+        ],
+        [
+          1298,
+          1300,
+          [
+            "A02",
+            "A03"
+          ],
+          "GARDEN"
+        ]
+      ],
+      "first": [
+        1219,
+        1219,
+        1219,
+        1219
+      ]
+    },
+    "checks": [
+      [
+        1155,
+        "A02",
+        "continue"
+      ],
+      [
+        1162,
+        "A01",
+        "continue"
+      ],
+      [
+        1169,
+        "A03",
+        "seek"
+      ],
+      [
+        1290,
+        "A01",
+        "postpone"
+      ],
+      [
+        1297,
+        "A03",
+        "seek"
+      ],
+      [
+        1304,
+        "A02",
+        null
+      ]
+    ],
+    "added": {
+      "0": 1
+    },
+    "instant_only": true,
+    "actual_heard": {
+      "A01": 0,
+      "A02": 0,
+      "A03": 0
+    },
+    "effective_speech": {
+      "A01": 0,
+      "A02": 0,
+      "A03": 0
+    },
+    "departures": [
+      [
+        1300,
+        [
+          "A02",
+          "A03"
+        ],
+        "GARDEN"
+      ]
+    ],
+    "isolated": [
+      [
+        1219,
+        [
+          "A02",
+          "A03"
+        ],
+        "LIVING_ROOM"
+      ]
+    ],
+    "minutes": {
+      "branch": 6,
+      "history": 23
+    }
+  },
+  "utterances": 0,
+  "heard": 0
+}
