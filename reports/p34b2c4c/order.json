@@ -1,0 +1,191 @@
+{
+  "mode": "offline",
+  "slots": [
+    {
+      "slot": 1,
+      "batch": 1,
+      "round": 1,
+      "actor": "A02",
+      "version": "V0",
+      "body": "A02V0",
+      "reserve": 18440
+    },
+    {
+      "slot": 2,
+      "batch": 1,
+      "round": 1,
+      "actor": "A03",
+      "version": "V0",
+      "body": "A03V0",
+      "reserve": 18412
+    },
+    {
+      "slot": 3,
+      "batch": 2,
+      "round": 1,
+      "actor": "A03",
+      "version": "V1",
+      "body": "A03V1",
+      "reserve": 22420
+    },
+    {
+      "slot": 4,
+      "batch": 2,
+      "round": 1,
+      "actor": "A02",
+      "version": "V1",
+      "body": "A02V1",
+      "reserve": 22076
+    },
+    {
+      "slot": 5,
+      "batch": 3,
+      "round": 2,
+      "actor": "A02",
+      "version": "V1",
+      "body": "A02V1",
+      "reserve": 22076
+    },
+    {
+      "slot": 6,
+      "batch": 3,
+      "round": 2,
+      "actor": "A03",
+      "version": "V1",
+      "body": "A03V1",
+      "reserve": 22420
+    },
+    {
+      "slot": 7,
+      "batch": 4,
+      "round": 2,
+      "actor": "A03",
+      "version": "V0",
+      "body": "A03V0",
+      "reserve": 18412
+    },
+    {
+      "slot": 8,
+      "batch": 4,
+      "round": 2,
+      "actor": "A02",
+      "version": "V0",
+      "body": "A02V0",
+      "reserve": 18440
+    },
+    {
+      "slot": 9,
+      "batch": 5,
+      "round": 3,
+      "actor": "A02",
+      "version": "V0",
+      "body": "A02V0",
+      "reserve": 18440
+    },
+    {
+      "slot": 10,
+      "batch": 5,
+      "round": 3,
+      "actor": "A03",
+      "version": "V0",
+      "body": "A03V0",
+      "reserve": 18412
+    },
+    {
+      "slot": 11,
+      "batch": 6,
+      "round": 3,
+      "actor": "A03",
+      "version": "V1",
+      "body": "A03V1",
+      "reserve": 22420
+    },
+    {
+      "slot": 12,
+      "batch": 6,
+      "round": 3,
+      "actor": "A02",
+      "version": "V1",
+      "body": "A02V1",
+      "reserve": 22076
+    }
+  ],
+  "budget": {
+    "project": 281121,
+    "beijing": 281121,
+    "project_limit": 1000000,
+    "daily_limit": 1000000,
+    "balance": 718879,
+    "planned": 244044,
+    "combined": 525165,
+    "remaining": 474835
+  },
+  "terms": {
+    "model": "deepseek-flash",
+    "service": "DeepSeek-V4.1-Flash-1214",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "contract": "pick-v1",
+    "connect": 4,
+    "total": 60,
+    "retries": 0,
+    "output": 256,
+    "pricing": {
+      "bound_mode": "conservative_estimate_v1",
+      "verified_upper_bound": null,
+      "hard_bound_verified": false,
+      "input_estimate": "2 * UTF8_bytes(final_body) + 1024",
+      "reserve_microyuan": "2 * input_estimate + 256 * 8",
+      "settlement": "usage at peak for budget; report time-of-day estimate separately; missing split = all miss",
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "hundredths_per_token": {
+        "peak": [
+          4,
+          200,
+          800
+        ],
+        "idle": [
+          2,
+          100,
+          400
+        ]
+      },
+      "reservation": "one plan, six pairs, twelve nonrenewable slots"
+    },
+    "thinking": false,
+    "stream": false,
+    "sampling": "default",
+    "redirects": false,
+    "proxy": false
+  },
+  "quotes": {
+    "A02V0": [
+      3586,
+      8196,
+      18440
+    ],
+    "A02V1": [
+      4495,
+      10014,
+      22076
+    ],
+    "A03V0": [
+      3579,
+      8182,
+      18412
+    ],
+    "A03V1": [
+      4581,
+      10186,
+      22420
+    ]
+  },
+  "fields": [
+    "wire_bytes",
+    "input_estimate",
+    "estimated_cost"
+  ],
+  "authorized": false,
+  "real_requests": 0,
+  "paid": 0,
+  "new_holds": 0
+}
