@@ -1,0 +1,315 @@
+{
+  "stage": "P3.4B-2C-4B",
+  "candidate": "offline-effects-v1",
+  "status": "verified_boundary",
+  "cost_microyuan": 0,
+  "outbound": 0,
+  "recovery_status": "recovered_unsealed",
+  "original_seal_status": "missing",
+  "original_seal_verified": false,
+  "official_replay_passed": false,
+  "historical_peak": 281121,
+  "historical_balance": 718879,
+  "actual_reserved": 0,
+  "observed": [
+    11,
+    5
+  ],
+  "fixed": 87,
+  "counts": {
+    "schedule": 72,
+    "exit": 9,
+    "heard": 6,
+    "pass": 1
+  },
+  "matched": 88,
+  "next_batches": 6,
+  "effects": {
+    "A02": [
+      [
+        1,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，尝试向所列地点移动，移动失败则自动等1分钟。"
+      ],
+      [
+        2,
+        "exit",
+        "若会话仍在则无声退出，不自动离房。阅读可继续。多人时其余成员可续谈，同室仍可能旁听。"
+      ],
+      [
+        3,
+        "abandon",
+        "本批发言前结束会话。中断阅读。放弃原项，转下一有效计划，系统安排原地等待60分钟至1360。"
+      ],
+      [
+        4,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，尝试向所列地点移动，移动失败则自动等1分钟。"
+      ],
+      [
+        5,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，原地尝试休息。"
+      ],
+      [
+        6,
+        "stay",
+        "若会话仍在则保留资格，不等于主动收听。阅读可继续。会话可能结束，也可能听不到发言。"
+      ],
+      [
+        7,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，尝试向所列地点移动，移动失败则自动等1分钟。"
+      ],
+      [
+        8,
+        "replace",
+        "本批发言前结束会话。中断阅读。用所列计划替换原项，原地尝试独处。"
+      ],
+      [
+        9,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，尝试向所列地点移动，移动失败则自动等1分钟。"
+      ],
+      [
+        10,
+        "postpone",
+        "本批发言前结束会话。暂停阅读。推后原项，插入所列计划，尝试向所列地点移动，移动失败则自动等1分钟。"
+      ],
+      [
+        11,
+        "wait",
+        "本批发言前结束会话。暂停阅读。主动等待，原地等待15分钟至1315。"
+      ]
+    ],
+    "A03": [
+      [
+        1,
+        "share",
+        "轮到且会话和目标仍有效才尝试分享该项本人事实，可能未发出。未必被听见或收到回复，会话也可能到达轮数上限。"
+      ],
+      [
+        2,
+        "say",
+        "轮到且会话和目标仍有效才尝试问候，可能未发出。未必被听见或收到回复，会话也可能到达轮数上限。"
+      ],
+      [
+        3,
+        "share",
+        "轮到且会话和目标仍有效才尝试分享该项本人事实，可能未发出。未必被听见或收到回复，会话也可能到达轮数上限。"
+      ],
+      [
+        4,
+        "say",
+        "轮到且会话和目标仍有效才尝试提问，可能未发出。未必被听见或收到回复，会话也可能到达轮数上限。"
+      ],
+      [
+        5,
+        "bye",
+        "轮到且会话和目标仍有效才尝试告别，可能未发出。发出后标记自然结束，其他条件可先结束会话，未必被听见。"
+      ],
+      [
+        6,
+        "say",
+        "轮到且会话和目标仍有效才尝试回应，可能未发出。未必被听见或收到回复，会话也可能到达轮数上限。"
+      ],
+      [
+        7,
+        "exit",
+        "若会话仍在则无声退出，不自动离房。多人时其余成员可续谈，同室仍可能旁听。"
+      ],
+      [
+        8,
+        "pass",
+        "会话仍在且轮到时让过本轮，不主动退出。会话继续才轮换。"
+      ]
+    ]
+  },
+  "pricing": {
+    "bound_mode": "conservative_estimate_v1",
+    "verified_upper_bound": null,
+    "hard_bound_verified": false
+  },
+  "quotes": {
+    "A02": {
+      "V0": {
+        "wire_bytes": {
+          "value": 3586,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "input_estimate": {
+          "value": 8196,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "estimated_cost": {
+          "value": 18440,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "projection_chars": 2404,
+        "limit": 32000,
+        "excess_chars": 0
+      },
+      "single": {
+        "wire_bytes": {
+          "value": 5111,
+          "delta": 1525,
+          "percent": 42.5265
+        },
+        "input_estimate": {
+          "value": 11246,
+          "delta": 3050,
+          "percent": 37.2133
+        },
+        "estimated_cost": {
+          "value": 24540,
+          "delta": 6100,
+          "percent": 33.0803
+        },
+        "projection_chars": 2969,
+        "limit": 32000,
+        "excess_chars": 0
+      },
+      "V1": {
+        "wire_bytes": {
+          "value": 4495,
+          "delta": 909,
+          "percent": 25.3486
+        },
+        "input_estimate": {
+          "value": 10014,
+          "delta": 1818,
+          "percent": 22.1816
+        },
+        "estimated_cost": {
+          "value": 22076,
+          "delta": 3636,
+          "percent": 19.718
+        },
+        "projection_chars": 2753,
+        "limit": 32000,
+        "excess_chars": 0
+      }
+    },
+    "A03": {
+      "V0": {
+        "wire_bytes": {
+          "value": 3579,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "input_estimate": {
+          "value": 8182,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "estimated_cost": {
+          "value": 18412,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "projection_chars": 2375,
+        "limit": 32000,
+        "excess_chars": 0
+      },
+      "single": {
+        "wire_bytes": {
+          "value": 4746,
+          "delta": 1167,
+          "percent": 32.6069
+        },
+        "input_estimate": {
+          "value": 10516,
+          "delta": 2334,
+          "percent": 28.526
+        },
+        "estimated_cost": {
+          "value": 23080,
+          "delta": 4668,
+          "percent": 25.353
+        },
+        "projection_chars": 2798,
+        "limit": 32000,
+        "excess_chars": 0
+      },
+      "V1": {
+        "wire_bytes": {
+          "value": 4581,
+          "delta": 1002,
+          "percent": 27.9966
+        },
+        "input_estimate": {
+          "value": 10186,
+          "delta": 2004,
+          "percent": 24.4928
+        },
+        "estimated_cost": {
+          "value": 22420,
+          "delta": 4008,
+          "percent": 21.7684
+        },
+        "projection_chars": 2741,
+        "limit": 32000,
+        "excess_chars": 0
+      }
+    },
+    "batch": {
+      "V0": {
+        "wire_bytes": {
+          "value": 7165,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "input_estimate": {
+          "value": 16378,
+          "delta": 0,
+          "percent": 0.0
+        },
+        "estimated_cost": {
+          "value": 36852,
+          "delta": 0,
+          "percent": 0.0
+        }
+      },
+      "single": {
+        "wire_bytes": {
+          "value": 9857,
+          "delta": 2692,
+          "percent": 37.5715
+        },
+        "input_estimate": {
+          "value": 21762,
+          "delta": 5384,
+          "percent": 32.8734
+        },
+        "estimated_cost": {
+          "value": 47620,
+          "delta": 10768,
+          "percent": 29.2196
+        }
+      },
+      "V1": {
+        "wire_bytes": {
+          "value": 9076,
+          "delta": 1911,
+          "percent": 26.6713
+        },
+        "input_estimate": {
+          "value": 20200,
+          "delta": 3822,
+          "percent": 23.3362
+        },
+        "estimated_cost": {
+          "value": 44496,
+          "delta": 7644,
+          "percent": 20.7424
+        }
+      }
+    }
+  },
+  "fits": true,
+  "actual_candidate_usage": null,
+  "behavior": "untested"
+}
