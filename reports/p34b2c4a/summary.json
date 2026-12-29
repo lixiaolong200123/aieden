@@ -1,0 +1,349 @@
+{
+  "stage": "P3.4B-2C-4A",
+  "status": "verified_boundary",
+  "original_seal_status": "missing",
+  "original_seal_verified": false,
+  "recovery_status": "recovered_unsealed",
+  "official_replay_passed": false,
+  "cost_microyuan": 0,
+  "outbound": 0,
+  "observed": {
+    "order": [
+      [
+        1300,
+        "stop",
+        "A03",
+        false
+      ],
+      [
+        1300,
+        "progress",
+        "A03"
+      ],
+      [
+        1300,
+        "boundary"
+      ],
+      [
+        1300,
+        "options",
+        "A02"
+      ],
+      [
+        1300,
+        "options",
+        "A03"
+      ],
+      [
+        1300,
+        "freeze"
+      ],
+      [
+        1300,
+        "choices"
+      ],
+      [
+        1300,
+        "adopt"
+      ],
+      [
+        1300,
+        "bind"
+      ],
+      [
+        1300,
+        "window_resolved"
+      ],
+      [
+        1300,
+        "end",
+        "schedule"
+      ],
+      [
+        1300,
+        "pre_done"
+      ],
+      [
+        1300,
+        "parent_done"
+      ],
+      [
+        1300,
+        "decide",
+        "A02"
+      ],
+      [
+        1300,
+        "stop",
+        "A02",
+        true
+      ],
+      [
+        1300,
+        "progress",
+        "A02"
+      ],
+      [
+        1300,
+        "local",
+        "A02"
+      ],
+      [
+        1300,
+        "decide",
+        "A03"
+      ],
+      [
+        1300,
+        "local",
+        "A03"
+      ],
+      [
+        1300,
+        "resources"
+      ],
+      [
+        1300,
+        "after"
+      ],
+      [
+        1300,
+        "after_done"
+      ],
+      [
+        1300,
+        "start",
+        "A02",
+        "wait"
+      ],
+      [
+        1301,
+        "boundary"
+      ],
+      [
+        1301,
+        "window_resolved"
+      ],
+      [
+        1301,
+        "pre_done"
+      ],
+      [
+        1301,
+        "parent_done"
+      ],
+      [
+        1301,
+        "local",
+        "A03"
+      ],
+      [
+        1301,
+        "resources"
+      ],
+      [
+        1301,
+        "after"
+      ],
+      [
+        1301,
+        "after_done"
+      ],
+      [
+        1301,
+        "start",
+        "A03",
+        "alone"
+      ]
+    ],
+    "end": [
+      1300,
+      "pre",
+      "schedule"
+    ],
+    "flag": null,
+    "rotation": null,
+    "utterance": null,
+    "heard": [],
+    "speech": [],
+    "stages": {
+      "1300_boundary": true,
+      "1300_window_resolved": true,
+      "1300_pre_done": false,
+      "1300_parent_done": false,
+      "1300_after_done": false,
+      "1301_boundary": false,
+      "1301_window_resolved": false,
+      "1301_pre_done": false,
+      "1301_parent_done": false,
+      "1301_after_done": false
+    },
+    "before": [
+      [
+        "GARDEN",
+        null,
+        "read",
+        1320,
+        "read",
+        null,
+        null,
+        1365
+      ],
+      [
+        "GARDEN",
+        null,
+        null,
+        null,
+        "alone",
+        16,
+        null,
+        1360
+      ]
+    ],
+    "actions": [
+      "wait",
+      "bye"
+    ],
+    "at_end": [
+      0,
+      null,
+      [
+        "A03",
+        "A02"
+      ]
+    ],
+    "moves": {
+      "A03": "LIVING_ROOM"
+    },
+    "claims": [],
+    "starts": {
+      "A02": [
+        "wait",
+        15,
+        null,
+        false
+      ]
+    },
+    "participants_before_after": [],
+    "outcomes": {
+      "A03": "OK"
+    },
+    "plan_changed": [
+      true,
+      false
+    ],
+    "holds": {
+      "A02": [],
+      "A03": []
+    },
+    "life": [
+      [
+        "GARDEN",
+        null,
+        "wait",
+        1315,
+        "read",
+        20,
+        null,
+        1365
+      ],
+      [
+        null,
+        "LIVING_ROOM",
+        null,
+        null,
+        "alone",
+        16,
+        null,
+        1360
+      ]
+    ],
+    "alive": false,
+    "due": 1301,
+    "effective": 0,
+    "execution": {
+      "A02": "not_reached",
+      "A03": "not_reached"
+    },
+    "farewell": false,
+    "block": "pre",
+    "adopted": [
+      [
+        "A02",
+        11,
+        "wait"
+      ],
+      [
+        "A03",
+        5,
+        "bye"
+      ]
+    ],
+    "next_request": null,
+    "variables": 0,
+    "next_alive": false,
+    "next_life": [
+      [
+        "GARDEN",
+        null,
+        "wait",
+        1315,
+        "read",
+        20,
+        null,
+        1365
+      ],
+      [
+        "LIVING_ROOM",
+        null,
+        "alone",
+        1317,
+        "alone",
+        16,
+        null,
+        1360
+      ]
+    ],
+    "picks": [
+      11,
+      5
+    ],
+    "source": "observed"
+  },
+  "standard": {
+    "total": 88,
+    "effective": 6,
+    "farewells": 1,
+    "by_first_event": {
+      "heard": 6,
+      "parent": 9,
+      "pass": 1,
+      "pre": 72
+    },
+    "endings": {
+      "boundary/natural": 1,
+      "open": 6,
+      "parent/exit": 9,
+      "pre/schedule": 72
+    },
+    "next_batch": 6
+  },
+  "isolated": {
+    "total": 9,
+    "effective": 7,
+    "farewells": 2,
+    "by_first_event": {
+      "after": 1,
+      "heard": 7,
+      "parent": 1
+    },
+    "endings": {
+      "after/schedule": 7,
+      "boundary/natural": 1,
+      "parent/exit": 1
+    },
+    "next_batch": 0
+  },
+  "project_microyuan": 281121,
+  "remaining_microyuan": 718879
+}
