@@ -1,0 +1,648 @@
+{
+  "mode": "live",
+  "release": "ae206b79fd13971f1584068c00c46c21766a7ff9",
+  "review": "8d92a1132978fef408f5901833bdf2e52212daa20fd00a96fd6ba6fa63665580",
+  "beijing_date": "2026-12-30",
+  "audit": {
+    "marker_matches": true,
+    "head_matches_seal": true,
+    "events": 25,
+    "unique_ids": 12,
+    "matched_slots": 12,
+    "original_inventory_matches": true
+  },
+  "totals": {
+    "A02V0": {
+      "calls": 3,
+      "usage": {
+        "prompt_tokens": 3123,
+        "completion_tokens": 15,
+        "total_tokens": 3138,
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 435
+      },
+      "reserve": 55320,
+      "peak": 1098,
+      "timed": 1098
+    },
+    "A03V0": {
+      "calls": 3,
+      "usage": {
+        "prompt_tokens": 3267,
+        "completion_tokens": 15,
+        "total_tokens": 3282,
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 579
+      },
+      "reserve": 55236,
+      "peak": 1386,
+      "timed": 1386
+    },
+    "A02V1": {
+      "calls": 3,
+      "usage": {
+        "prompt_tokens": 3768,
+        "completion_tokens": 15,
+        "total_tokens": 3783,
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 696
+      },
+      "reserve": 66228,
+      "peak": 1635,
+      "timed": 1635
+    },
+    "A03V1": {
+      "calls": 3,
+      "usage": {
+        "prompt_tokens": 3921,
+        "completion_tokens": 15,
+        "total_tokens": 3936,
+        "prompt_cache_hit_tokens": 3328,
+        "prompt_cache_miss_tokens": 593
+      },
+      "reserve": 67260,
+      "peak": 1441,
+      "timed": 1441
+    },
+    "V0": {
+      "calls": 6,
+      "usage": {
+        "prompt_tokens": 6390,
+        "completion_tokens": 30,
+        "total_tokens": 6420,
+        "prompt_cache_hit_tokens": 5376,
+        "prompt_cache_miss_tokens": 1014
+      },
+      "reserve": 110556,
+      "peak": 2484,
+      "timed": 2484
+    },
+    "V1": {
+      "calls": 6,
+      "usage": {
+        "prompt_tokens": 7689,
+        "completion_tokens": 30,
+        "total_tokens": 7719,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 1289
+      },
+      "reserve": 133488,
+      "peak": 3076,
+      "timed": 3076
+    },
+    "all": {
+      "calls": 12,
+      "usage": {
+        "prompt_tokens": 14079,
+        "completion_tokens": 60,
+        "total_tokens": 14139,
+        "prompt_cache_hit_tokens": 11776,
+        "prompt_cache_miss_tokens": 2303
+      },
+      "reserve": 244044,
+      "peak": 5560,
+      "timed": 5560
+    }
+  },
+  "project_before": 281121,
+  "project_after": 286681,
+  "conservative_balance": 713319,
+  "unused_estimate": 238484,
+  "status": "complete",
+  "planned": 12,
+  "attempted": 12,
+  "confirmed": 12,
+  "receipts": 12,
+  "valid": 12,
+  "missing": 0,
+  "complete_pairs": 6,
+  "groups": {
+    "A02V0": {
+      "valid": 3,
+      "actions": {
+        "postpone": 0,
+        "exit": 0,
+        "abandon": 0,
+        "stay": 1,
+        "replace": 2,
+        "wait": 0
+      },
+      "numbers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 2,
+        "9": 0,
+        "10": 0,
+        "11": 0
+      }
+    },
+    "A03V0": {
+      "valid": 3,
+      "actions": {
+        "share": 0,
+        "say": 0,
+        "bye": 2,
+        "exit": 0,
+        "pass": 1
+      },
+      "numbers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2,
+        "6": 0,
+        "7": 0,
+        "8": 1
+      }
+    },
+    "A02V1": {
+      "valid": 3,
+      "actions": {
+        "postpone": 0,
+        "exit": 0,
+        "abandon": 0,
+        "stay": 2,
+        "replace": 0,
+        "wait": 1
+      },
+      "numbers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 2,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 1
+      }
+    },
+    "A03V1": {
+      "valid": 3,
+      "actions": {
+        "share": 0,
+        "say": 2,
+        "bye": 0,
+        "exit": 0,
+        "pass": 1
+      },
+      "numbers": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "slot": 1,
+      "actor": "A02",
+      "version": "V0",
+      "round": 1,
+      "pick": 8,
+      "action": "replace",
+      "form": null,
+      "origin_kind": null,
+      "goal": "alone",
+      "room": "GARDEN"
+    },
+    {
+      "slot": 2,
+      "actor": "A03",
+      "version": "V0",
+      "round": 1,
+      "pick": 8,
+      "action": "pass",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 3,
+      "actor": "A03",
+      "version": "V1",
+      "round": 1,
+      "pick": 2,
+      "action": "say",
+      "form": "greeting",
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 4,
+      "actor": "A02",
+      "version": "V1",
+      "round": 1,
+      "pick": 6,
+      "action": "stay",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 5,
+      "actor": "A02",
+      "version": "V1",
+      "round": 2,
+      "pick": 11,
+      "action": "wait",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 6,
+      "actor": "A03",
+      "version": "V1",
+      "round": 2,
+      "pick": 6,
+      "action": "say",
+      "form": "reply",
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 7,
+      "actor": "A03",
+      "version": "V0",
+      "round": 2,
+      "pick": 5,
+      "action": "bye",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 8,
+      "actor": "A02",
+      "version": "V0",
+      "round": 2,
+      "pick": 8,
+      "action": "replace",
+      "form": null,
+      "origin_kind": null,
+      "goal": "alone",
+      "room": "GARDEN"
+    },
+    {
+      "slot": 9,
+      "actor": "A02",
+      "version": "V0",
+      "round": 3,
+      "pick": 6,
+      "action": "stay",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 10,
+      "actor": "A03",
+      "version": "V0",
+      "round": 3,
+      "pick": 5,
+      "action": "bye",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 11,
+      "actor": "A03",
+      "version": "V1",
+      "round": 3,
+      "pick": 8,
+      "action": "pass",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    },
+    {
+      "slot": 12,
+      "actor": "A02",
+      "version": "V1",
+      "round": 3,
+      "pick": 6,
+      "action": "stay",
+      "form": null,
+      "origin_kind": null,
+      "goal": null,
+      "room": null
+    }
+  ],
+  "pairs": [
+    {
+      "batch": 1,
+      "version": "V0",
+      "event": "pre",
+      "farewell": false,
+      "A02": 8,
+      "A03": 8,
+      "round": 1
+    },
+    {
+      "batch": 2,
+      "version": "V1",
+      "event": "heard",
+      "farewell": false,
+      "A02": 6,
+      "A03": 2,
+      "round": 1
+    },
+    {
+      "batch": 3,
+      "version": "V1",
+      "event": "pre",
+      "farewell": false,
+      "A02": 11,
+      "A03": 6,
+      "round": 2
+    },
+    {
+      "batch": 4,
+      "version": "V0",
+      "event": "pre",
+      "farewell": false,
+      "A02": 8,
+      "A03": 5,
+      "round": 2
+    },
+    {
+      "batch": 5,
+      "version": "V0",
+      "event": "heard",
+      "farewell": true,
+      "A02": 6,
+      "A03": 5,
+      "round": 3
+    },
+    {
+      "batch": 6,
+      "version": "V1",
+      "event": "pass",
+      "farewell": false,
+      "A02": 6,
+      "A03": 8,
+      "round": 3
+    }
+  ],
+  "by_version": {
+    "V0": {
+      "complete": 3,
+      "farewell": 1,
+      "pre": 2,
+      "parent": 0,
+      "heard": 1,
+      "pass": 0
+    },
+    "V1": {
+      "complete": 3,
+      "farewell": 0,
+      "pre": 1,
+      "parent": 0,
+      "heard": 1,
+      "pass": 1
+    }
+  },
+  "charges": [
+    {
+      "slot": 1,
+      "reserve": 18440,
+      "confirmed": true,
+      "received": true,
+      "peak": 366,
+      "time_estimate": 366,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 5,
+        "total_tokens": 1046,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 145
+      },
+      "fallback": false
+    },
+    {
+      "slot": 2,
+      "reserve": 18412,
+      "confirmed": true,
+      "received": true,
+      "peak": 462,
+      "time_estimate": 462,
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 5,
+        "total_tokens": 1094,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 193
+      },
+      "fallback": false
+    },
+    {
+      "slot": 3,
+      "reserve": 22420,
+      "confirmed": true,
+      "received": true,
+      "peak": 647,
+      "time_estimate": 647,
+      "usage": {
+        "prompt_tokens": 1307,
+        "completion_tokens": 5,
+        "total_tokens": 1312,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 283
+      },
+      "fallback": false
+    },
+    {
+      "slot": 4,
+      "reserve": 22076,
+      "confirmed": true,
+      "received": true,
+      "peak": 545,
+      "time_estimate": 545,
+      "usage": {
+        "prompt_tokens": 1256,
+        "completion_tokens": 5,
+        "total_tokens": 1261,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 232
+      },
+      "fallback": false
+    },
+    {
+      "slot": 5,
+      "reserve": 22076,
+      "confirmed": true,
+      "received": true,
+      "peak": 545,
+      "time_estimate": 545,
+      "usage": {
+        "prompt_tokens": 1256,
+        "completion_tokens": 5,
+        "total_tokens": 1261,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 232
+      },
+      "fallback": false
+    },
+    {
+      "slot": 6,
+      "reserve": 22420,
+      "confirmed": true,
+      "received": true,
+      "peak": 397,
+      "time_estimate": 397,
+      "usage": {
+        "prompt_tokens": 1307,
+        "completion_tokens": 5,
+        "total_tokens": 1312,
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 155
+      },
+      "fallback": false
+    },
+    {
+      "slot": 7,
+      "reserve": 18412,
+      "confirmed": true,
+      "received": true,
+      "peak": 462,
+      "time_estimate": 462,
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 5,
+        "total_tokens": 1094,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 193
+      },
+      "fallback": false
+    },
+    {
+      "slot": 8,
+      "reserve": 18440,
+      "confirmed": true,
+      "received": true,
+      "peak": 366,
+      "time_estimate": 366,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 5,
+        "total_tokens": 1046,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 145
+      },
+      "fallback": false
+    },
+    {
+      "slot": 9,
+      "reserve": 18440,
+      "confirmed": true,
+      "received": true,
+      "peak": 366,
+      "time_estimate": 366,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 5,
+        "total_tokens": 1046,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 145
+      },
+      "fallback": false
+    },
+    {
+      "slot": 10,
+      "reserve": 18412,
+      "confirmed": true,
+      "received": true,
+      "peak": 462,
+      "time_estimate": 462,
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 5,
+        "total_tokens": 1094,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 193
+      },
+      "fallback": false
+    },
+    {
+      "slot": 11,
+      "reserve": 22420,
+      "confirmed": true,
+      "received": true,
+      "peak": 397,
+      "time_estimate": 397,
+      "usage": {
+        "prompt_tokens": 1307,
+        "completion_tokens": 5,
+        "total_tokens": 1312,
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 155
+      },
+      "fallback": false
+    },
+    {
+      "slot": 12,
+      "reserve": 22076,
+      "confirmed": true,
+      "received": true,
+      "peak": 545,
+      "time_estimate": 545,
+      "usage": {
+        "prompt_tokens": 1256,
+        "completion_tokens": 5,
+        "total_tokens": 1261,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 232
+      },
+      "fallback": false
+    }
+  ],
+  "unsent": 0,
+  "reserved": 244044,
+  "released": 0,
+  "occupied": 5560,
+  "time_estimate": 5560,
+  "sealed": true,
+  "over_budget": false,
+  "stop": "complete",
+  "simulation": {
+    "label": "固定动作下的引擎推演",
+    "counts": {
+      "complete": 6,
+      "farewell": 1,
+      "pre": 3,
+      "parent": 0,
+      "heard": 2,
+      "pass": 1
+    }
+  },
+  "stay_delta": 1,
+  "share_delta": 0.3333333333333333,
+  "settled": 5560,
+  "risk": 0,
+  "supplier_debit": null,
+  "cancelled_before_send": false
+}
