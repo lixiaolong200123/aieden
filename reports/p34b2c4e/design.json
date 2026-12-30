@@ -1,0 +1,140 @@
+{
+  "base": "60829370c55a7d08afad38f1fe84e733cfc7f8b4",
+  "budget": {
+    "daily_limit": 1000000,
+    "full_limit_balance": 472377,
+    "hard_bound_verified": false,
+    "max_dispatches": 10,
+    "policy": "conservative_estimate_v1",
+    "prior_4dr_hold_reused": false,
+    "prior_4e_total": 287623,
+    "prior_before_4dr": 286681,
+    "project_limit": 1000000,
+    "settled_4dr": 942,
+    "stage_limit": 240000,
+    "start_balance": 712377,
+    "verified_upper_bound": null
+  },
+  "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+  "dependencies": "3a76c21ab42a31b42c9aa87796bb1b85d3946b3c",
+  "entry": "disabled",
+  "evidence_binding": "7b80f98a4273be2aaaf9911d711ea17f6aa31f687082809575a64fa5394e6cd8",
+  "evidence_boundary": {
+    "4dr_seal_scope": "4D-R_single_branch_only",
+    "local_storage_trust": true,
+    "official_replay_passed": false,
+    "original_seal_status": "missing",
+    "original_seal_verified": false,
+    "past_scope": "recovered_unsealed",
+    "third_party_signature": false
+  },
+  "first_1304": {
+    "actor": "A02",
+    "effects_added": false,
+    "menu_count": 7,
+    "minute": 1304,
+    "mode": "non_chat_original",
+    "native_matches_minute_by_minute": true,
+    "people_targets": [
+      "A01"
+    ],
+    "quote": {
+      "estimated_cost": 19280,
+      "input_estimate": 8616,
+      "model": "deepseek-flash",
+      "output_limit": 256,
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "sha256": "a88beff557a7914359480f4b4f7e5b88f5625ce711045216d7259871731ab993",
+      "verified_upper_bound": null,
+      "wire_bytes": 3796
+    },
+    "reasons": [
+      "schedule_review"
+    ],
+    "signature": "199430858a50cd8b1072ad6a8719a0fc48f5c5447d851618511d91af49487e4b"
+  },
+  "host_inventory_digest": "598de03ff4d7e63e073efc8a9f718ca889219cbe8a798ec5b008fbea76b1d127",
+  "manifest_4dr": "bc46da4ff3f3a55b1c816d2709e1e3c9a826103bdad4702fa9533b32d564eb96",
+  "package_digest": "ccac0e63f2278117fa3524f4924e192f308f36b71d6602f59b083c1f6c9771e7",
+  "point_1299": "37126e0471cc263df4231aae6d11cfced0ca93a2546665d437bad5535f644bf2",
+  "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+  "privacy": {
+    "cross_session_private_relay_blocked": true,
+    "current": {
+      "direct_whisper_to_private_rejected": true,
+      "direct_whisper_to_public_rejected": true,
+      "indirect_whisper_multihop_rejected": true,
+      "mixed_memory_public_retained_private_excluded": true,
+      "private_memory_retained": true,
+      "public_direct_relay_allowed": true,
+      "public_multihop_relay_allowed": true
+    },
+    "paid": false,
+    "private_relay_to_public": false,
+    "unreviewed_private_scope_blocked": true
+  },
+  "release_4dr": "83d9d9b577b079b0a5e6d856786c8915a983d896",
+  "research_unit": {
+    "actors": [
+      "A01",
+      "A02",
+      "A03"
+    ],
+    "dynamic_v1_effects": "supported_public_chats_only",
+    "main_pair": [
+      "A02",
+      "A03"
+    ],
+    "max_chat_turns": 4,
+    "memory_mode": "M",
+    "policy": "TARGET",
+    "request_window": "[1302,1860)",
+    "reunion": false,
+    "seed": 1,
+    "settlement_only_at_1860": true,
+    "window_end": 1860,
+    "window_start": 1302,
+    "windows_mode": "fixed"
+  },
+  "review_4dr": "33f00d9291ca12a6351a2d1a4886263a9bfacf60b6fb810a0f0f1245025f299e",
+  "rules": "9ba860c250cc22a5a4f25f101107117170237ab59aaf3aa4eb8cbb8dae1265a1",
+  "source": "36af235411ff8c49470bfe329da9b593b17aadbeac88af7d12f20b5ed10cf01a",
+  "stage": "P3.4B-2C-4E",
+  "terms": {
+    "connect": 4,
+    "contract": "pick-v1",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "output": 256,
+    "pricing": {
+      "bound_mode": "conservative_estimate_v1",
+      "hard_bound_verified": false,
+      "hundredths_per_token": {
+        "idle": [
+          2,
+          100,
+          400
+        ],
+        "peak": [
+          4,
+          200,
+          800
+        ]
+      },
+      "input_estimate": "2 * UTF8_bytes(final_body) + 1024",
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "reservation": "4E dynamic batch, single trajectory [1302,1860), at most 10 dispatches and 240000 microyuan stage cap",
+      "reserve_microyuan": "2 * input_estimate + 256 * 8",
+      "settlement": "usage at peak for budget; report time-of-day estimate separately; missing split = all miss",
+      "verified_upper_bound": null
+    },
+    "proxy": false,
+    "redirects": false,
+    "retries": 0,
+    "sampling": "default",
+    "service": "DeepSeek-V4.1-Flash-1214",
+    "stream": false,
+    "thinking": false,
+    "total": 60
+  }
+}

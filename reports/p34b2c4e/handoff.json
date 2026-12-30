@@ -1,0 +1,344 @@
+{
+  "first_1304_boundary": {
+    "actor": "A02",
+    "effects_added": false,
+    "episodes_summary": [
+      {
+        "is_p2_farewell": false,
+        "kind": "deadline",
+        "knowledge": "experience",
+        "minute": 1234,
+        "role": "receiver"
+      },
+      {
+        "is_p2_farewell": true,
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute": 1300,
+        "role": "listener"
+      },
+      {
+        "is_p2_farewell": false,
+        "kind": "response",
+        "knowledge": "experience",
+        "minute": 1299,
+        "role": "receiver"
+      }
+    ],
+    "menu": [
+      {
+        "choice": "postpone",
+        "goal": "alone",
+        "pick": 1,
+        "room": "KITCHEN_DINING",
+        "target": null
+      },
+      {
+        "choice": "postpone",
+        "goal": "alone",
+        "pick": 2,
+        "room": "LIVING_ROOM",
+        "target": null
+      },
+      {
+        "choice": "continue",
+        "goal": "read",
+        "pick": 3,
+        "room": "GARDEN",
+        "target": null
+      },
+      {
+        "choice": "seek",
+        "goal": null,
+        "pick": 4,
+        "room": "LIVING_ROOM",
+        "target": "A01"
+      },
+      {
+        "choice": "postpone",
+        "goal": "alone",
+        "pick": 5,
+        "room": "BALCONY",
+        "target": null
+      },
+      {
+        "choice": "postpone",
+        "goal": "alone",
+        "pick": 6,
+        "room": "GARDEN",
+        "target": null
+      },
+      {
+        "choice": "postpone",
+        "goal": "alone",
+        "pick": 7,
+        "room": "STUDY",
+        "target": null
+      }
+    ],
+    "minute": 1304,
+    "minute_1302": {
+      "mutual_a02_a03": false,
+      "positions": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "read",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      }
+    },
+    "minute_1303": {
+      "mutual_a02_a03": false,
+      "positions": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "read",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      }
+    },
+    "mode": "non_chat_original",
+    "native_matches_minute_by_minute": true,
+    "p2_farewell_provenance_verified": true,
+    "people_targets": [
+      "A01"
+    ],
+    "quote": {
+      "estimated_cost": 19280,
+      "input_estimate": 8616,
+      "model": "deepseek-flash",
+      "output_limit": 256,
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "sha256": "a88beff557a7914359480f4b4f7e5b88f5625ce711045216d7259871731ab993",
+      "verified_upper_bound": null,
+      "wire_bytes": 3796
+    },
+    "reasons": [
+      "schedule_review"
+    ],
+    "semantic_signature": "fe0cffc1e509d7f7bf6305ddb66903304b00f30415094819583ebf591a4b88fd",
+    "signature": "199430858a50cd8b1072ad6a8719a0fc48f5c5447d851618511d91af49487e4b",
+    "world_version_minute_by_minute": 440,
+    "world_version_native": 439
+  },
+  "handoff_1301_anchors": {
+    "answers_cleared": true,
+    "audit_cutoff": 574,
+    "book_digest": "a5990aa775a4c90c17eced38553932455fabdc4024467c82b0bce1147b6e8295",
+    "farewell_memories_metadata": {
+      "A02": {
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute": 1300,
+        "ordinal": 562,
+        "role": "listener",
+        "source_utterance": 559
+      },
+      "A03": {
+        "kind": "speech",
+        "knowledge": "experience",
+        "minute": 1300,
+        "ordinal": 560,
+        "role": "speaker",
+        "source_utterance": 559
+      }
+    },
+    "ledger_signature": "48224480d9b42532c7ef49e7fcae79018a3a6f5317074d710465c0c54f36d8c1",
+    "mutual_a02_a03": false,
+    "positions_1301": {
+      "A01": {
+        "current_activity": "rest",
+        "destination_id": null,
+        "location_id": "BEDROOM_A01"
+      },
+      "A02": {
+        "current_activity": "read",
+        "destination_id": null,
+        "location_id": "GARDEN"
+      },
+      "A03": {
+        "current_activity": "move",
+        "destination_id": "LIVING_ROOM",
+        "location_id": null
+      }
+    },
+    "rng_digest": "9f434c782089388cb3c911d11dcd07a339aeb30b48223db615d7915b847cc808",
+    "window_state": {
+      "A01": {
+        "1080": "face",
+        "660": "face",
+        "840": "face"
+      },
+      "A02": {
+        "1080": "face",
+        "660": "face",
+        "840": "face"
+      },
+      "A03": {
+        "1080": "face",
+        "660": "face",
+        "840": "face"
+      }
+    }
+  },
+  "history_verification": {
+    "budget_before_4e": {
+      "estimated_balance": 712377,
+      "prior_4dr_hold_reused": false,
+      "prior_4e_total": 287623,
+      "prior_before_4dr": 286681,
+      "settled_4dr": 942
+    },
+    "code_4dr": {
+      "commit": "83d9d9b577b079b0a5e6d856786c8915a983d896",
+      "dependencies": "d3571445187fc36de3fcdf4dce0482cbade01799",
+      "old_cli_release_ok": true,
+      "production_digests": {
+        "eden-server/src/eden/memory.py": "c3a718e5c5d3377ffc8e91602d3e80af498737c959f67caae05a89b4baec0b40",
+        "eden-server/src/eden/social.py": "45ba39e3ac2efc6ae05388bc7068b90ce8aeff64160a2ef21787447fdb797aa8"
+      },
+      "review": "33f00d9291ca12a6351a2d1a4886263a9bfacf60b6fb810a0f0f1245025f299e",
+      "rules": "75113219e82f12ff208f4af223758ba7206ac74925f3c01949273ae5c03f7e07",
+      "source": "9d54852fcc2384812fbf776245558c4a1d43448af65d8e8adc7b695db125f0db"
+    },
+    "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+    "evidence_binding": "7b80f98a4273be2aaaf9911d711ea17f6aa31f687082809575a64fa5394e6cd8",
+    "evidence_boundary": {
+      "4dr_seal_scope": "4D-R_single_branch_only",
+      "local_storage_trust": true,
+      "official_replay_passed": false,
+      "original_seal_status": "missing",
+      "original_seal_verified": false,
+      "past_scope": "recovered_unsealed",
+      "third_party_signature": false
+    },
+    "host_4c": {
+      "complete_pairs": 6,
+      "risk": 0,
+      "sealed": true,
+      "settled": 5560,
+      "status": "complete",
+      "valid": 12
+    },
+    "host_4dr": {
+      "commits": 2,
+      "date_beijing": "2026-12-30",
+      "distinct_id_hashes": 2,
+      "distinct_receipt_digests": 2,
+      "event_count": 9,
+      "event_kinds": [
+        "batch",
+        "dispatch",
+        "receipt",
+        "dispatch",
+        "receipt",
+        "adopt",
+        "commit",
+        "commit",
+        "stop"
+      ],
+      "fallback": 0,
+      "manifest_digest": "bc46da4ff3f3a55b1c816d2709e1e3c9a826103bdad4702fa9533b32d564eb96",
+      "ordinary": false,
+      "peak_microyuan": 942,
+      "picks": {
+        "A02": 6,
+        "A03": 5
+      },
+      "proof_head": "642844b8c57536ffb1c43f0463d0901ea7f9e230eddb52ad0bd70f437db79fbf",
+      "release": "83d9d9b577b079b0a5e6d856786c8915a983d896",
+      "review_digest": "33f00d9291ca12a6351a2d1a4886263a9bfacf60b6fb810a0f0f1245025f299e",
+      "slots": [
+        {
+          "actor": "A02",
+          "fallback": false,
+          "peak_microyuan": 545,
+          "pick": 6,
+          "reserve_microyuan": 22076,
+          "slot": 1,
+          "time_estimate_microyuan": 545,
+          "wire_bytes": 4495
+        },
+        {
+          "actor": "A03",
+          "fallback": false,
+          "peak_microyuan": 397,
+          "pick": 5,
+          "reserve_microyuan": 22420,
+          "slot": 2,
+          "time_estimate_microyuan": 397,
+          "wire_bytes": 4581
+        }
+      ],
+      "stop_reason": "complete",
+      "stop_result_digest": "66a4e75a38e7379fe65ca337f664b9261cac993caaa1b89fe1c67ef549dc6784",
+      "strict": false,
+      "time_estimate_microyuan": 942,
+      "unknown_risk_microyuan": 0,
+      "valid_picks": 2
+    },
+    "host_inventory_digest": "598de03ff4d7e63e073efc8a9f718ca889219cbe8a798ec5b008fbea76b1d127",
+    "independent_verifier": "passed",
+    "lineage": {
+      "base_4d": "77079c548b3968f5efbc652e7a6b4a37a88b6d9f",
+      "committed_4e_paths": [],
+      "head": "60829370c55a7d08afad38f1fe84e733cfc7f8b4",
+      "old_4dr_cli_on_head": "blocked_by_head_version_lock",
+      "protected_drift": false,
+      "release_4dr": "83d9d9b577b079b0a5e6d856786c8915a983d896",
+      "report_4c": "86118aa1dfe6a6b2fa56cf46f1cca9beb6e554a5",
+      "report_4dr": "60829370c55a7d08afad38f1fe84e733cfc7f8b4",
+      "report_4dr_diff": [
+        "docs/P3_4B2C4D_R_LIVE_REPORT.md",
+        "reports/p34b2c4d-r/live_summary.json"
+      ]
+    },
+    "old_4dr_cli_at_release": "passed",
+    "old_4dr_cli_on_head": "blocked_by_head_version_lock",
+    "status": "verified"
+  },
+  "key_reads": 0,
+  "point_1299": "37126e0471cc263df4231aae6d11cfced0ca93a2546665d437bad5535f644bf2",
+  "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+  "real_outbound": 0,
+  "real_reserve_microyuan": 0,
+  "review_digest": "d27e41ea1b8aff69b0f4ddbd9478208179f10ca37d78ac64c2e679ef9a78aa63",
+  "stage": "P3.4B-2C-4E",
+  "two_process_handoff": {
+    "exact_match": true,
+    "first_1304_digest": "199430858a50cd8b1072ad6a8719a0fc48f5c5447d851618511d91af49487e4b",
+    "first_1304_quote": {
+      "estimated_cost": 19280,
+      "input_estimate": 8616,
+      "model": "deepseek-flash",
+      "output_limit": 256,
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "sha256": "a88beff557a7914359480f4b4f7e5b88f5625ce711045216d7259871731ab993",
+      "verified_upper_bound": null,
+      "wire_bytes": 3796
+    },
+    "native_matches_minute_by_minute": true,
+    "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+    "processes": 2
+  }
+}
