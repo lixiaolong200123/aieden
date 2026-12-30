@@ -1,0 +1,416 @@
+{
+  "accounting": {
+    "abandoned_valid": 0,
+    "attempts": 2,
+    "batches": 1,
+    "commits": 2,
+    "completion_tokens": 10,
+    "daily_after_peak_microyuan": 287623,
+    "daily_remaining_microyuan": 712377,
+    "fallback": 0,
+    "fee_overrun": false,
+    "held_total_microyuan": 44496,
+    "largest_batch_microyuan": 44496,
+    "max_occupied_microyuan": 44496,
+    "peak_estimate_microyuan": 942,
+    "prior_project_peak_microyuan": 286681,
+    "project_after_peak_microyuan": 287623,
+    "project_remaining_microyuan": 712377,
+    "prompt_cache_hit_tokens": 2176,
+    "prompt_cache_miss_tokens": 387,
+    "prompt_tokens": 2563,
+    "stage_frozen": false,
+    "stage_limit_microyuan": 200000,
+    "stage_residual_microyuan": 199058,
+    "supplier_debit": null,
+    "time_estimate_microyuan": 942,
+    "total_tokens": 2573,
+    "unknown_calls": 0,
+    "unknown_risk_microyuan": 0,
+    "unsent_released_microyuan": 0,
+    "valid": 2,
+    "wire_calls": 2,
+    "world_adoptions": 2
+  },
+  "audit": {
+    "distinct_receipt_digests": 2,
+    "distinct_receipt_ids": 2,
+    "event_count": 9,
+    "event_kinds": [
+      "batch",
+      "dispatch",
+      "receipt",
+      "dispatch",
+      "receipt",
+      "adopt",
+      "commit",
+      "commit",
+      "stop"
+    ],
+    "head_matches_proof": true,
+    "historical_inventory_unchanged": true,
+    "marker_matches": true,
+    "no_resume": true,
+    "official_replay_passed": false,
+    "one_shot_consumed": true,
+    "original_seal_status": "missing",
+    "original_seal_verified": false,
+    "past_scope": "recovered_unsealed",
+    "private_inventory_unchanged": true,
+    "proof_head": "642844b8c57536ffb1c43f0463d0901ea7f9e230eddb52ad0bd70f437db79fbf",
+    "sealed": true,
+    "stop_result_digest": "66a4e75a38e7379fe65ca337f664b9261cac993caaa1b89fe1c67ef549dc6784",
+    "timeline_matches_offline_farewell": true
+  },
+  "base": "77079c548b3968f5efbc652e7a6b4a37a88b6d9f",
+  "date_beijing": "2026-12-30",
+  "endpoints": {
+    "after_pass": [
+      0,
+      0
+    ],
+    "confirmed_end": true,
+    "directions": [
+      "A03"
+    ],
+    "greeting_followup": [
+      0,
+      0
+    ],
+    "observation_incomplete": false,
+    "ordinary": false,
+    "questions": [
+      0,
+      1
+    ],
+    "strict": false,
+    "valid_stop": true
+  },
+  "evidence_digest": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c",
+  "manifest_digest": "bc46da4ff3f3a55b1c816d2709e1e3c9a826103bdad4702fa9533b32d564eb96",
+  "point_1299": "37126e0471cc263df4231aae6d11cfced0ca93a2546665d437bad5535f644bf2",
+  "privacy": {
+    "bystanders_total": 0,
+    "private_relay_to_public": false,
+    "relay_links_present": false,
+    "relay_utterances": 0
+  },
+  "real": true,
+  "records": [
+    {
+      "actor": "A02",
+      "beijing_date": "2026-12-30",
+      "completion_tokens": 5,
+      "duration_ms": 1426.6,
+      "fallback": false,
+      "input_estimate": 10014,
+      "menu_count": 11,
+      "minute": 1300,
+      "peak_microyuan": 545,
+      "pick": 6,
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 232,
+      "prompt_tokens": 1256,
+      "reserve_microyuan": 22076,
+      "role": "listener",
+      "slot": 1,
+      "time_estimate_microyuan": 545,
+      "total_tokens": 1261,
+      "wire_bytes": 4495
+    },
+    {
+      "actor": "A03",
+      "beijing_date": "2026-12-30",
+      "completion_tokens": 5,
+      "duration_ms": 1449.4,
+      "fallback": false,
+      "input_estimate": 10186,
+      "menu_count": 8,
+      "minute": 1300,
+      "peak_microyuan": 397,
+      "pick": 5,
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 155,
+      "prompt_tokens": 1307,
+      "reserve_microyuan": 22420,
+      "role": "speaker",
+      "slot": 2,
+      "time_estimate_microyuan": 397,
+      "total_tokens": 1312,
+      "wire_bytes": 4581
+    }
+  ],
+  "release": "83d9d9b577b079b0a5e6d856786c8915a983d896",
+  "review": "33f00d9291ca12a6351a2d1a4886263a9bfacf60b6fb810a0f0f1245025f299e",
+  "stage": "P3.4B-2C-4D-R",
+  "status": "complete",
+  "timeline": [
+    {
+      "adopted": [
+        "A02",
+        "A03"
+      ],
+      "attempt": true,
+      "audible": true,
+      "batch_applied": true,
+      "before": "A03",
+      "blocked": null,
+      "bystanders": [],
+      "choices": {
+        "A02": 6,
+        "A03": 5
+      },
+      "closing": null,
+      "end": [],
+      "engine_speech": 1,
+      "executed": {
+        "A02": "stay",
+        "A03": "speech"
+      },
+      "finish": "natural",
+      "form": "bye",
+      "interaction": {
+        "A02": [
+          0,
+          1,
+          0
+        ],
+        "A03": [
+          1,
+          0,
+          0
+        ]
+      },
+      "last": {
+        "A02": [
+          {
+            "age_min": 1,
+            "direction": "received",
+            "kind": "speech"
+          },
+          0
+        ],
+        "A03": [
+          {
+            "age_min": 1,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          0
+        ]
+      },
+      "links": {
+        "A02": [],
+        "A03": []
+      },
+      "memory": [
+        {
+          "kind": "speech",
+          "knowledge": "experience",
+          "owner": "A03",
+          "retrievable": true,
+          "role": "speaker",
+          "written": true
+        },
+        {
+          "kind": "heard",
+          "knowledge": "direct",
+          "owner": "A02",
+          "retrievable": true,
+          "role": "listener",
+          "written": true
+        }
+      ],
+      "menus": {
+        "A02": {
+          "1": [
+            "postpone",
+            null
+          ],
+          "10": [
+            "postpone",
+            null
+          ],
+          "11": [
+            "wait",
+            null
+          ],
+          "2": [
+            "exit",
+            null
+          ],
+          "3": [
+            "abandon",
+            null
+          ],
+          "4": [
+            "postpone",
+            null
+          ],
+          "5": [
+            "postpone",
+            null
+          ],
+          "6": [
+            "stay",
+            null
+          ],
+          "7": [
+            "postpone",
+            null
+          ],
+          "8": [
+            "replace",
+            null
+          ],
+          "9": [
+            "postpone",
+            null
+          ]
+        },
+        "A03": {
+          "1": [
+            "share",
+            null
+          ],
+          "2": [
+            "say",
+            "greeting"
+          ],
+          "3": [
+            "share",
+            null
+          ],
+          "4": [
+            "say",
+            "question"
+          ],
+          "5": [
+            "bye",
+            null
+          ],
+          "6": [
+            "say",
+            "reply"
+          ],
+          "7": [
+            "exit",
+            null
+          ],
+          "8": [
+            "pass",
+            null
+          ]
+        }
+      },
+      "minute": 1300,
+      "next_role_if_open": null,
+      "passed": false,
+      "pre_after": [
+        "natural"
+      ],
+      "projection": {
+        "A02": [
+          2,
+          2,
+          false,
+          []
+        ],
+        "A03": [
+          2,
+          2,
+          false,
+          []
+        ]
+      },
+      "roles": {
+        "A02": "listener",
+        "A03": "speaker"
+      },
+      "rotation": true,
+      "selected": {
+        "A02": "stay",
+        "A03": "bye"
+      },
+      "sent": "A03",
+      "speaker": "A02",
+      "template": null,
+      "turns": 1,
+      "wire_quotes": {
+        "A02": [
+          4495,
+          22076
+        ],
+        "A03": [
+          4581,
+          22420
+        ]
+      }
+    },
+    {
+      "adopted": [],
+      "attempt": false,
+      "audible": false,
+      "batch_applied": false,
+      "before": "A02",
+      "blocked": "natural",
+      "bystanders": [],
+      "choices": {},
+      "closing": [
+        "natural",
+        "natural",
+        "boundary"
+      ],
+      "end": [
+        "natural"
+      ],
+      "engine_speech": 0,
+      "executed": {},
+      "finish": null,
+      "interaction": {
+        "A02": [
+          0,
+          1,
+          0
+        ],
+        "A03": [
+          1,
+          0,
+          0
+        ]
+      },
+      "last": {
+        "A02": [
+          {
+            "age_min": 2,
+            "direction": "received",
+            "kind": "speech"
+          },
+          0
+        ],
+        "A03": [
+          {
+            "age_min": 2,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          0
+        ]
+      },
+      "links": {},
+      "memory": [],
+      "menus": {},
+      "minute": 1301,
+      "next_role_if_open": null,
+      "passed": false,
+      "pre_after": [],
+      "projection": {},
+      "roles": {},
+      "rotation": false,
+      "selected": {},
+      "speaker": null,
+      "turns": null,
+      "wire_quotes": {}
+    }
+  ]
+}
