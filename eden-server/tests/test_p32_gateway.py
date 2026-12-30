@@ -275,9 +275,9 @@ def test_stale_fixture(cfg):
 
 def test_fixture_privacy(cfg):
     from eden.protocol import snapshot, update
-    from test_social_privacy import marked
+    from test_social_privacy import marked, public_relay
 
-    def run(marker):
+    def run_whisper(marker):
         cfg.llm.provider = "mock"
         e = marked(cfg, marker, [])
         e.execute("advance", target=428)
@@ -311,14 +311,42 @@ def test_fixture_privacy(cfg):
         )
         assert seen and marker not in str(seen) + output
         e.execute("step")
+        assert marker not in str(seen) and reference(B, A) not in seen[-1]
+        return seen, output
+
+    def run_public(marker):
+        cfg.llm.provider = "mock"
+        e = marked(cfg, marker, [], policy=public_relay)
+        e.execute("advance", target=428)
+        original = e.gateway.ledger.rows(
+            "SELECT request,response,logical FROM attempts WHERE run=?",
+            (e.state.run_id,),
+        )
+        answers = {x["request"]: json.loads(x["response"]) for x in original}
+        from eden.projection import digest
+
+        third = {digest(["decide", C, t, 1]) for t in range(421, 429)}
+        wanted = {x["request"] for x in original if x["logical"] in third}
+        seen = []
+
+        def adapter(payload):
+            if payload in wanted:
+                seen.append(payload)
+            return Fixture(answers[payload], (100, 100))
+
+        e = fixture_engine(cfg)
+        e.gateway.fixture = adapter
+        e.execute("social", actors=[A, B, C])
+        e.execute("remind", actor=C, minute=424)
+        e.execute("advance", target=428)
         assert marker in seen[-1] and reference(B, A) not in seen[-1]
         assert any(
             x.get("knowledge") == "reported"
             for x in json.loads(seen[-1])["data"]["episodes"]
         )
-        return seen[:-1], output
 
-    assert run("甲私语") == run("乙私语")
+    assert run_whisper("甲私语") == run_whisper("乙私语")
+    run_public("丙公语")
 
 
 def test_crash(cfg):

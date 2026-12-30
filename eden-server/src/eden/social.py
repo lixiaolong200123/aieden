@@ -1,12 +1,419 @@
 """Private social decisions at a life boundary. Only bound options reach resolution."""
 
+import json
 from collections import defaultdict
+from dataclasses import dataclass
 from random import Random
 
 from . import life
+from .core import Conflict
 from .decisions import ActionOption, reference
 from .memory import local
 from .models import Conversation, Fact, Item, Meeting, Memory, Permit, Proposal
+
+
+@dataclass(frozen=True)
+class RelayCheck:
+    allowed: bool
+    reason: str
+    corrupt: bool = False
+    hops: int = 0
+    root_utterance: int | None = None
+    chain: tuple[int, ...] = ()
+
+
+def verify_relay_source(
+    d,
+    actor,
+    ordinal,
+    view=None,
+    *,
+    max_minute=None,
+    strict_past=False,
+    expected_origin=None,
+):
+    """Read-only provenance verifier for a candidate relay heard episode."""
+    memory = getattr(d, "memory", None)
+    if (
+        memory is None
+        or not hasattr(memory, "entry")
+        or getattr(memory, "store", None) is None
+        or getattr(memory, "state", None) is None
+    ):
+        if isinstance(view, dict) and view.get("channel") == "whisper":
+            return RelayCheck(False, "private_channel", corrupt=False)
+        return RelayCheck(False, "unverifiable_store", corrupt=False)
+
+    audit = getattr(d, "audit", ())
+    state = memory.state
+    current_time = state.current_time
+    limit_minute = current_time if max_minute is None else min(max_minute, current_time)
+    upper_seq = state.audit_sequence
+
+    cur_owner = actor
+    cur_seq = ordinal
+    cur_view = view
+    upper_minute = limit_minute
+    visited_episodes = set()
+    visited_utterances = set()
+    chain = []
+    hop = 0
+
+    while True:
+        if type(cur_seq) is not int or cur_seq <= 0:
+            return RelayCheck(
+                False,
+                "invalid_episode_ordinal",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if cur_seq in visited_episodes:
+            return RelayCheck(
+                False, "cycle_detected", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if cur_seq > upper_seq:
+            return RelayCheck(
+                False,
+                "non_monotonic_ordinal",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        visited_episodes.add(cur_seq)
+
+        try:
+            ep_row = memory.entry(cur_seq, audit)
+        except ValueError as exc:
+            return RelayCheck(
+                False, str(exc), corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if ep_row is None:
+            return RelayCheck(
+                False, "missing_episode", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if ep_row["owner_id"] != cur_owner:
+            return RelayCheck(
+                False,
+                "episode_owner_mismatch",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if ep_row["kind"] != "episode":
+            return RelayCheck(
+                False, "not_episode", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        try:
+            ep_body = json.loads(ep_row["body"])
+        except (ValueError, TypeError):
+            return RelayCheck(
+                False, "malformed_episode", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if (
+            not isinstance(ep_body, dict)
+            or not isinstance(ep_body.get("key"), str)
+            or not ep_body["key"]
+            or not isinstance(ep_body.get("view"), dict)
+        ):
+            return RelayCheck(
+                False, "malformed_episode", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+
+        v = ep_body["view"]
+        ep_key = ep_body["key"]
+        utt_seq = ep_body.get("source")
+        if cur_view is not None and v != cur_view:
+            return RelayCheck(
+                False, "view_mismatch", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("kind") != "heard":
+            return RelayCheck(
+                False, "not_heard", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("episode") != local(cur_owner, ep_key):
+            return RelayCheck(
+                False,
+                "episode_ref_mismatch",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if type(v.get("minute")) is not int or v["minute"] != ep_row["minute"]:
+            return RelayCheck(
+                False, "minute_mismatch", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if hop == 0 and strict_past and v["minute"] >= limit_minute:
+            return RelayCheck(
+                False, "not_past_minute", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v["minute"] > upper_minute:
+            return RelayCheck(
+                False, "future_episode", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("role") not in ("listener", "bystander"):
+            return RelayCheck(
+                False, "invalid_role", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("peer_role") != "speaker":
+            return RelayCheck(
+                False, "invalid_peer_role", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("knowledge") not in ("direct", "reported"):
+            return RelayCheck(
+                False, "invalid_knowledge", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v.get("channel") not in ("public", "whisper"):
+            return RelayCheck(
+                False, "unknown_channel", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if not isinstance(v.get("content"), str) or not v["content"]:
+            return RelayCheck(
+                False, "missing_content", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if not isinstance(v.get("peer"), str) or not v["peer"]:
+            return RelayCheck(
+                False, "missing_peer", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if (
+            hop == 0
+            and expected_origin is not None
+            and reference(cur_owner, (v["episode"], v["minute"], v["peer"]))
+            != expected_origin
+        ):
+            return RelayCheck(
+                False, "origin_mismatch", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+
+        if type(utt_seq) is not int or utt_seq <= 0:
+            return RelayCheck(
+                False,
+                "invalid_utterance_ordinal",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if utt_seq in visited_utterances:
+            return RelayCheck(
+                False, "cycle_detected", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if utt_seq >= cur_seq:
+            return RelayCheck(
+                False,
+                "non_monotonic_ordinal",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        visited_utterances.add(utt_seq)
+
+        try:
+            utt_row = memory.entry(utt_seq, audit)
+        except ValueError as exc:
+            return RelayCheck(
+                False, str(exc), corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if utt_row is None:
+            return RelayCheck(
+                False, "missing_utterance", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if utt_row["kind"] != "utterance":
+            return RelayCheck(
+                False,
+                "source_not_utterance",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        try:
+            u = json.loads(utt_row["body"])
+        except (ValueError, TypeError):
+            return RelayCheck(
+                False, "malformed_utterance", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if not isinstance(u, dict):
+            return RelayCheck(
+                False, "malformed_utterance", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+
+        speaker = utt_row["owner_id"]
+        if u.get("key") != ep_key:
+            return RelayCheck(
+                False,
+                "conversation_key_mismatch",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if utt_row["minute"] != v["minute"]:
+            return RelayCheck(
+                False,
+                "utterance_minute_mismatch",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if speaker == cur_owner:
+            return RelayCheck(
+                False, "self_heard", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v["peer"] != reference(cur_owner, speaker):
+            return RelayCheck(
+                False,
+                "speaker_peer_mismatch",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        receivers = u.get("receivers")
+        if (
+            not isinstance(receivers, list)
+            or not all(isinstance(x, str) and x for x in receivers)
+            or len(receivers) != len(set(receivers))
+            or cur_owner not in receivers
+            or speaker in receivers
+        ):
+            return RelayCheck(
+                False, "not_a_receiver", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        target = u.get("target")
+        if not isinstance(target, str) or not target or target == speaker:
+            return RelayCheck(
+                False, "invalid_target", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if cur_owner == target and v["role"] != "listener":
+            return RelayCheck(
+                False,
+                "target_role_conflict",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if u.get("content") != v["content"]:
+            return RelayCheck(
+                False, "content_mismatch", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if (
+            v.get("statement") is not None
+            and v["statement"] != f"{v['peer']} 说 {v['content']}"
+        ):
+            return RelayCheck(
+                False, "statement_mismatch", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+
+        private = u.get("private")
+        if type(private) is not bool:
+            return RelayCheck(
+                False,
+                "invalid_private_flag",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if v["channel"] != ("whisper" if private else "public"):
+            return RelayCheck(
+                False,
+                "channel_private_conflict",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        form = u.get("form")
+        if form not in ("say", "bye", "share", "relay"):
+            return RelayCheck(
+                False, "invalid_form", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if v["knowledge"] != ("reported" if form == "relay" else "direct"):
+            return RelayCheck(
+                False,
+                "knowledge_form_conflict",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+
+        chain.extend((cur_seq, utt_seq))
+        hop += 1
+        if private:
+            if v["role"] != "listener" or receivers != [target]:
+                return RelayCheck(
+                    False,
+                    "private_receiver_conflict",
+                    corrupt=True,
+                    hops=hop,
+                    chain=tuple(chain),
+                )
+            return RelayCheck(
+                False,
+                "private_channel" if hop == 1 else "private_ancestor",
+                corrupt=False,
+                hops=hop,
+                chain=tuple(chain),
+            )
+
+        if form in ("say", "bye", "share"):
+            u_src = u.get("source")
+            if form == "share":
+                if (
+                    not isinstance(u_src, dict)
+                    or set(u_src) != {"minute", "kind", "detail"}
+                    or type(u_src["minute"]) is not int
+                    or u_src["minute"] > utt_row["minute"]
+                    or u_src["kind"]
+                    not in ("ACTIVITY_ENDED", "RESIDENT_MOVE_COMPLETED")
+                    or u_src["detail"] != u["content"]
+                ):
+                    return RelayCheck(
+                        False,
+                        "invalid_share_source",
+                        corrupt=True,
+                        hops=hop,
+                        chain=tuple(chain),
+                    )
+            elif u_src is not None:
+                return RelayCheck(
+                    False,
+                    "unexpected_utterance_source",
+                    corrupt=True,
+                    hops=hop,
+                    chain=tuple(chain),
+                )
+            return RelayCheck(
+                True,
+                "ok",
+                corrupt=False,
+                hops=hop,
+                root_utterance=utt_seq,
+                chain=tuple(chain),
+            )
+
+        next_seq = u.get("source")
+        if type(next_seq) is not int or next_seq <= 0:
+            return RelayCheck(
+                False,
+                "invalid_relay_source",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        if next_seq in visited_episodes:
+            return RelayCheck(
+                False, "cycle_detected", corrupt=True, hops=hop, chain=tuple(chain)
+            )
+        if next_seq >= utt_seq:
+            return RelayCheck(
+                False,
+                "non_monotonic_ordinal",
+                corrupt=True,
+                hops=hop,
+                chain=tuple(chain),
+            )
+        cur_owner = speaker
+        cur_seq = next_seq
+        cur_view = None
+        upper_seq = utt_seq - 1
+        upper_minute = utt_row["minute"]
+
 
 # Static affordances. Real availability is checked only by the batch allocator.
 JOINT = {
@@ -35,6 +442,7 @@ class Batch:
         self.results = {}
         self.sources = {}
         self.requests = {}
+        self.relay_diagnostics = defaultdict(list)
         for agenda in self.z.agenda.values():
             for key in list(agenda):
                 if agenda[key]["until"] <= self.t:
@@ -981,7 +1389,9 @@ class Batch:
         b = h.members[(h.members.index(a) + 1) % len(h.members)]
         if a == h.speaker:
             self.s.routines[a].reasons.append("turn")
-        elif getattr(self.d, "listener_choices", False) or (h.last and h.last != a and a in h.alerts):
+        elif getattr(self.d, "listener_choices", False) or (
+            h.last and h.last != a and a in h.alerts
+        ):
             self.s.routines[a].reasons.append("heard_turn")
         self.offer(a, "exit", b, request=h.key)
         if a != h.speaker:
@@ -991,8 +1401,14 @@ class Batch:
         for value in ("greeting", "question", "reply"):
             self.offer(a, "say", b, request=h.key, content=value)
         self.offer(a, "bye", b, request=h.key, content="goodbye")
+        diagnostics = getattr(self, "relay_diagnostics", None)
         for ordinal, view in self.d.memory.recent(a, self.t):
             if view["kind"] == "heard":
+                check = verify_relay_source(self.d, a, ordinal, view)
+                if not check.allowed:
+                    if diagnostics is not None:
+                        diagnostics[a].append((ordinal, check.reason, check.corrupt))
+                    continue
                 self.offer(
                     a,
                     "relay",
@@ -1017,6 +1433,23 @@ class Batch:
                 )
 
     def speak(self, h, a, o):
+        if o.choice == "relay":
+            if (
+                o.option_id not in self.sources
+                or o.option_id not in self.bindings
+                or self.requests.get(o.option_id) != h.key
+                or reference(a, self.bindings[o.option_id]) != o.peer
+                or not o.origin
+            ):
+                raise Conflict("invalid relay binding")
+            check = verify_relay_source(
+                self.d,
+                a,
+                self.sources[o.option_id],
+                expected_origin=o.origin,
+            )
+            if not check.allowed:
+                raise Conflict(f"relay source rejected: {check.reason}")
         receivers = [
             b
             for b in (

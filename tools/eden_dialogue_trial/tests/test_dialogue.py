@@ -123,7 +123,7 @@ def sample():
     [
         ("minute", 2),
         ("minute", 3),
-        ("channel", "whisper"),
+        ("channel", "unknown"),
         ("role", "speaker"),
         ("knowledge", "experience"),
     ],
@@ -131,6 +131,18 @@ def sample():
 def test_visibility(field, value):
     with pytest.raises((Conflict, ValueError, KeyError, FileNotFoundError)):
         menu.relay_sources("A02", [(11, sample() | {field: value})], 2)
+
+
+def test_relay_sources_excludes_whisper_in_mixed_memory():
+    v = sample()
+    mixed = [
+        (10, v | {"channel": "whisper"}),
+        (11, v | {"channel": "public", "episode": "pub"}),
+    ]
+    allowed = menu.relay_sources("A02", mixed, 2)
+    assert len(allowed) == 1
+    ((seq, view),) = allowed.values()
+    assert seq == 11 and view["channel"] == "public"
 
 
 def test_distinct():
@@ -296,7 +308,8 @@ def test_crash_before_world(start, tmp_path):
 
 
 def test_integrity():
-    assert control.git("rev-parse", control.base + "^^") == b.plan.BASE
+    assert control.git("rev-parse", control.base + "^") == control.prior_base
+    assert control.git("rev-parse", control.prior_base + "^^") == b.plan.BASE
     assert not control.active(control.prior.directory(), {}, None)
 
 
@@ -305,10 +318,21 @@ def test_secretless():
 
 
 def test_private_to_public_blocked_before_owner_console():
-    from tools.eden_dialogue_trial import privacy
+    from tools.eden_dialogue_trial import baseline, privacy
 
-    assert privacy.whisper_in_public()
-    with patch.object(control.prior, "key") as entry, pytest.raises(Conflict):
+    # Baseline 77079c5 still reproduces the original defect in an isolated checkout.
+    base_res = baseline.baseline_privacy(control.root)
+    assert base_res["baseline_private_relay_to_public"] is True
+    assert base_res["baseline_dispatch"] is False
+    # Fixed current engine clears the privacy gate.
+    assert not privacy.whisper_in_public()
+    privacy.clear()
+    # Fault injection: if a leak ever reappears, clear() still blocks before key entry.
+    with (
+        patch.object(privacy, "whisper_in_public", return_value=True),
+        patch.object(control.prior, "key") as entry,
+        pytest.raises(Conflict),
+    ):
         privacy.clear()
     entry.assert_not_called()
 
@@ -448,7 +472,12 @@ def test_invalid_label(action):
 
 
 def test_witness_does_not_bypass_privacy():
-    assert main(["--privacy"]) == {"private_relay_to_public": True, "dispatch": False}
+    res = main(["--privacy"])
+    assert res["baseline_commit"] == control.base
+    assert res["baseline_private_relay_to_public"] is True
+    assert res["private_relay_to_public"] is False
+    assert all(res["current"].values())
+    assert res["dispatch"] is False and res["outbound"] == 0
 
 
 def test_one_claim_never_uses_predecessor(tmp_path):
@@ -552,14 +581,15 @@ def test_shared_peer_memory(cases):
 def test_private_gate_holds():
     from tools.eden_dialogue_trial import privacy
 
+    assert not privacy.whisper_in_public()
     with (
         patch.object(control, "review", return_value={}),
+        patch.object(privacy, "whisper_in_public", return_value=True),
         patch.object(control, "release") as head,
         pytest.raises(Conflict),
     ):
         control.manifest()
     head.assert_not_called()
-    assert privacy.whisper_in_public()
 
 
 def test_directory_avoids_eden_prefix():

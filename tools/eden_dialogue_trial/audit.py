@@ -1,10 +1,13 @@
 """Compute outcomes exclusively from committed private records in the disposable store."""
 
+from types import SimpleNamespace
+
 from eden.decisions import reference
 from eden.deepseek import strict
 from eden.memory import MemoryStore, local
 from eden.pilot import require
 from eden.projection import digest
+from eden.social import verify_relay_source
 
 from .branch import actors
 
@@ -250,8 +253,18 @@ class Audit:
                     for seq, owner, v, _ in self.memory
                     if seq == u["source"] and owner == a
                 ]
+                check = verify_relay_source(
+                    SimpleNamespace(s=s, audit=(), memory=store),
+                    a,
+                    u["source"],
+                    prior,
+                    max_minute=t,
+                    strict_past=True,
+                )
                 require(
-                    prior["kind"] == "heard"
+                    check.allowed
+                    and not check.corrupt
+                    and prior["kind"] == "heard"
                     and prior["minute"] < t
                     and prior["content"] == u["content"]
                     and prior["channel"] == "public"

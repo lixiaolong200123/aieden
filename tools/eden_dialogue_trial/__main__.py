@@ -14,15 +14,25 @@ from .rehearse import practice
 
 def compare():
     d = c.review()
-    require(c.disk.fresh(c.directory()) and json.loads(c.pin.read_bytes()) == d)
+    review_digest = digest(d)
+    require(
+        c.disk.fresh(c.directory())
+        and json.loads(c.pin.read_bytes()) == d
+        and review_digest != c.OLD_REVIEW
+    )
+    leaked = bool(d["privacy"]["private_relay_to_public"])
     return {
         "status": "verified",
+        "stage": "P3.4B-2C-4D-R",
         "release": c.release(),
-        "review": digest(d),
+        "base": c.base,
+        "review": review_digest,
+        "private_relay_to_public": leaked,
+        "technical_checks_passed": not leaked,
+        "authorized": False,
         "eligible": False,
-        "blocker": "private_relay_to_public"
-        if c.privacy.whisper_in_public()
-        else "owner_authorization",
+        "dispatch": False,
+        "blocker": "private_relay_to_public" if leaked else "owner_authorization",
         "outbound": 0,
     }
 
@@ -37,10 +47,7 @@ def main(args):
         if args == ["--verify"]:
             return c.verify()
         if args == ["--privacy"]:
-            return {
-                "private_relay_to_public": c.privacy.whisper_in_public(),
-                "dispatch": False,
-            }
+            return c.privacy.report(include_baseline=True)
         if args == ["--preflight"]:
             c.preflight()
             return compare()
@@ -68,24 +75,35 @@ def main(args):
                 require(len(marks) == 2 and marks[0] == marks[1])
                 return {
                     "status": "verified",
+                    "stage": "P3.4B-2C-4D-R",
                     "minute": 1300,
                     "actors": list(c.b.actors),
+                    "point_1299": c.b.HANDOFF["point_1299"],
                     "outbound": 0,
                 }
 
-            return c.b.history(check)
+            return c.b.history(check, handoff=c.b.HANDOFF)
         if args == ["--rehearse"]:
+            c.preflight()
             return {
                 "mode": "synthetic",
+                "stage": "P3.4B-2C-4D-R",
                 "outbound": 0,
                 "paid": 0,
-                "cases": c.b.history(practice),
+                "cases": c.b.history(practice, handoff=c.b.HANDOFF),
             }
         if args == ["--replay"]:
+            c.preflight()
             report = c.b.history(
-                lambda *args: practice(*args, names=["ordinary", "relay"])
+                lambda *args: practice(*args, names=["ordinary", "relay"]),
+                handoff=c.b.HANDOFF,
             )
-            return {"status": "matched", "outbound": 0, "digest": digest(report)}
+            return {
+                "status": "matched",
+                "stage": "P3.4B-2C-4D-R",
+                "outbound": 0,
+                "digest": digest(report),
+            }
         raise ValueError
 
 
@@ -95,8 +113,12 @@ if __name__ == "__main__":
     try:
         print(json.dumps(main(sys.argv[1:]), ensure_ascii=False, indent=2))
     except (FileNotFoundError, c.b.h.audit.j.Incomplete):
-        print('{"status":"incomplete","eligible":false}')
+        print(
+            '{"status":"incomplete","eligible":false,"authorized":false,"dispatch":false}'
+        )
         sys.exit(2)
     except Exception:  # noqa: BLE001 - never echo owner input or transcript
-        print('{"status":"failed","eligible":false}')
+        print(
+            '{"status":"failed","eligible":false,"authorized":false,"dispatch":false}'
+        )
         sys.exit(1)

@@ -97,6 +97,48 @@ class MemoryStore:
                 run, limit = rows[0]["run_id"], min(limit, rows[0]["cutoff"])
         return self.lineage
 
+    def entry(self, ordinal, audit=()):
+        """Read-only lookup of one private_log row visible on this branch."""
+        if type(ordinal) is not int or ordinal <= 0:
+            return None
+        matches = [
+            row for row in audit if row[0] == self.state.run_id and row[1] == ordinal
+        ]
+        if matches:
+            if len(matches) != 1 or ordinal <= self.cutoff:
+                raise ValueError("corrupt_pending_ordinal")
+            run_id, seq, owner_id, minute, kind, source_sequence, body = matches[0]
+            return {
+                "run_id": run_id,
+                "ordinal": seq,
+                "owner_id": owner_id,
+                "minute": minute,
+                "kind": kind,
+                "source_sequence": source_sequence,
+                "body": body,
+                "pending": True,
+            }
+        if ordinal > self.cutoff:
+            return None
+        lineage = self.ancestors()
+        for idx, (run, cutoff) in enumerate(lineage):
+            if ordinal > cutoff:
+                break
+            rows = self.store.query(
+                """SELECT run_id,ordinal,owner_id,minute,kind,source_sequence,body
+                FROM private_log WHERE run_id=? AND ordinal=?""",
+                (run, ordinal),
+            )
+            if rows:
+                if len(rows) != 1 or (
+                    idx + 1 < len(lineage) and ordinal <= lineage[idx + 1][1]
+                ):
+                    raise ValueError("corrupt_committed_ordinal")
+                row = dict(rows[0])
+                row["pending"] = False
+                return row
+        return None
+
     def recent(
         self, a, minute, field=None, values=(), limit=8, *, exclude=(), **filters
     ):

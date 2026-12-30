@@ -1,0 +1,109 @@
+{
+  "aggregates": {
+    "complete": 9,
+    "episode": 36,
+    "max_cumulative_held_microyuan": 188084,
+    "max_simultaneous_occupied_microyuan": 49848,
+    "max_single_batch_microyuan": 48792,
+    "next_decision": 36,
+    "observation_incomplete": 4,
+    "relay_available": 18,
+    "retrievable": 50,
+    "retrieved": 36,
+    "written": 50
+  },
+  "baseline_commit": "77079c548b3968f5efbc652e7a6b4a37a88b6d9f",
+  "fault_cases": 16,
+  "fault_differences": {
+    "bool": [
+      "time_estimate"
+    ],
+    "cut": [
+      "time_estimate"
+    ],
+    "duplicate": [
+      "time_estimate"
+    ],
+    "fallback": [
+      "time_estimate"
+    ],
+    "invalid": [
+      "time_estimate"
+    ],
+    "keys": [
+      "time_estimate"
+    ],
+    "overrun": [
+      "time_estimate"
+    ],
+    "timeout2": [
+      "time_estimate"
+    ],
+    "timeout4": [
+      "time_estimate"
+    ]
+  },
+  "fault_exact_match": false,
+  "fault_exact_match_excluding_wallclock_time_estimate": true,
+  "faults_sha256_new": "44b06cdb4c1a3fe05d337c7202c07f5d983a0d5339f58add0e625b288fa57ef4",
+  "faults_sha256_old": "40677d4c38342373a56d021b4aedb214096686a3024cce310eb3ae22783ac530",
+  "non_business_differences": [
+    "stage",
+    "base",
+    "source",
+    "rules",
+    "privacy",
+    "handoff",
+    "production_files",
+    "production_digests",
+    "rejected_prior_review"
+  ],
+  "rehearsal_cases": 13,
+  "rehearsal_differences": {
+    "early_exit": [
+      "time_estimate"
+    ],
+    "exit": [
+      "time_estimate"
+    ],
+    "farewell": [
+      "time_estimate"
+    ],
+    "farewell_reverse": [
+      "time_estimate"
+    ],
+    "late_farewell": [
+      "time_estimate"
+    ],
+    "one": [
+      "time_estimate"
+    ],
+    "ordinary": [
+      "time_estimate"
+    ],
+    "pass": [
+      "time_estimate"
+    ],
+    "relay": [
+      "time_estimate"
+    ],
+    "reply": [
+      "time_estimate"
+    ],
+    "schedule": [
+      "time_estimate"
+    ],
+    "share": [
+      "time_estimate"
+    ],
+    "silent": [
+      "time_estimate"
+    ]
+  },
+  "rehearsal_exact_match": false,
+  "rehearsal_exact_match_excluding_wallclock_time_estimate": true,
+  "rehearsal_sha256_new": "b72a102987d6d594437a2c15134684436d49d8f29da4dd608c2227b0488996ff",
+  "rehearsal_sha256_old": "8debc72264262ab7c6f82ca074da50ca2e964a7e699063a52b7408399db40eb3",
+  "stage": "P3.4B-2C-4D-R",
+  "time_estimate_explanation": "All 13 trajectories and 16 faults match bit-for-bit on every menu, choice, body, action, heard, memory, link, endpoint, wire quote, peak_estimate, largest_batch, max_occupied, and held_total. Only wall-clock time_estimate differs because 4D ran at Beijing 12:56 (idle tariff window, 12:00-14:00) while 4D-R ran at Beijing 16:22 (peak tariff window, 14:00-18:00)."
+}

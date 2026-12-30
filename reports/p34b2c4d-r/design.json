@@ -1,0 +1,126 @@
+{
+  "base": "77079c548b3968f5efbc652e7a6b4a37a88b6d9f",
+  "caps": [
+    1300,
+    1303,
+    4,
+    8,
+    1304
+  ],
+  "counts": [
+    11,
+    8
+  ],
+  "daily_limit": 1000000,
+  "dependencies": "d3571445187fc36de3fcdf4dce0482cbade01799",
+  "entry": "disabled",
+  "evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c",
+  "first": {
+    "A02": [
+      4495,
+      10014,
+      22076
+    ],
+    "A03": [
+      4581,
+      10186,
+      22420
+    ]
+  },
+  "full_limit_balance": 513319,
+  "handoff": {
+    "baseline_commit": "77079c548b3968f5efbc652e7a6b4a37a88b6d9f",
+    "baseline_review": "69e6f114e0588c2c77865eabbfeadb3801ae338b839eea8d10e1a83573917935",
+    "baseline_source": "e22bcc3b5226f062c1e039eca7c776abae74d97318c062c677ee2d54c2b8cb07",
+    "inventory_3br": "3588a3bfa8a92dfea0fe9a4fcde7442031a9ab160cac9bc654271639c0c4158b",
+    "new_engine_matches_1299": true,
+    "new_engine_matches_opening": true,
+    "point_1299": "37126e0471cc263df4231aae6d11cfced0ca93a2546665d437bad5535f644bf2"
+  },
+  "hard_bound_verified": false,
+  "history": 286681,
+  "limit": 200000,
+  "official_replay_passed": false,
+  "original_seal_status": "missing",
+  "original_seal_verified": false,
+  "past_scope": "recovered_unsealed",
+  "policy": "conservative_estimate_v1",
+  "prior_base": "86118aa1dfe6a6b2fa56cf46f1cca9beb6e554a5",
+  "prior_hold_reused": false,
+  "prior_review": "8d92a1132978fef408f5901833bdf2e52212daa20fd00a96fd6ba6fa63665580",
+  "prior_rules": "c6fe0e494cbb7c4ec8a509e3c50e4163ccc8b4a48bb56f514e304defb769c9d4",
+  "privacy": {
+    "baseline_private_relay_to_public": true,
+    "current": {
+      "direct_whisper_to_private_rejected": true,
+      "direct_whisper_to_public_rejected": true,
+      "indirect_whisper_multihop_rejected": true,
+      "mixed_memory_public_retained_private_excluded": true,
+      "private_memory_retained": true,
+      "public_direct_relay_allowed": true,
+      "public_multihop_relay_allowed": true
+    },
+    "paid": false,
+    "private_relay_to_public": false
+  },
+  "production_digests": {
+    "eden-server/src/eden/memory.py": "c3a718e5c5d3377ffc8e91602d3e80af498737c959f67caae05a89b4baec0b40",
+    "eden-server/src/eden/social.py": "45ba39e3ac2efc6ae05388bc7068b90ce8aeff64160a2ef21787447fdb797aa8"
+  },
+  "production_files": [
+    "eden-server/src/eden/memory.py",
+    "eden-server/src/eden/social.py"
+  ],
+  "project_limit": 1000000,
+  "projected_consumption": 0,
+  "public_first": "258873a7a79014509258a141996a1f8fcbd15553833ab796ade29f2371f5d8e6",
+  "rejected_prior_review": "69e6f114e0588c2c77865eabbfeadb3801ae338b839eea8d10e1a83573917935",
+  "relay_policy": "public_provenance_chain_only_no_whisper_relay",
+  "round_zero": "P2 / 1300 / 0",
+  "rules": "75113219e82f12ff208f4af223758ba7206ac74925f3c01949273ae5c03f7e07",
+  "source": "9d54852fcc2384812fbf776245558c4a1d43448af65d8e8adc7b695db125f0db",
+  "stage": "P3.4B-2C-4D-R",
+  "start_balance": 713319,
+  "terms": {
+    "connect": 4,
+    "contract": "pick-v1",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "output": 256,
+    "pricing": {
+      "bound_mode": "conservative_estimate_v1",
+      "hard_bound_verified": false,
+      "hundredths_per_token": {
+        "idle": [
+          2,
+          100,
+          400
+        ],
+        "peak": [
+          4,
+          200,
+          800
+        ]
+      },
+      "input_estimate": "2 * UTF8_bytes(final_body) + 1024",
+      "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+      "reservation": "4D batch, at most four batches and eight dispatches",
+      "reserve_microyuan": "2 * input_estimate + 256 * 8",
+      "settlement": "usage at peak for budget; report time-of-day estimate separately; missing split = all miss",
+      "verified_upper_bound": null
+    },
+    "proxy": false,
+    "redirects": false,
+    "retries": 0,
+    "sampling": "default",
+    "service": "DeepSeek-V4.1-Flash-1214",
+    "stream": false,
+    "thinking": false,
+    "total": 60
+  },
+  "verified_upper_bound": null,
+  "wire": {
+    "A02": "2234c3a99cd2f677686798ca8c42decd45766581f282625cc4bdbba280110503",
+    "A03": "c391226826ccead9b5a082af4dfcc5ff38d7bb70ab40f3ba842330c1fe7b128c"
+  }
+}

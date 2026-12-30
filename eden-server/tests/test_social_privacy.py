@@ -26,14 +26,35 @@ def whisper(c):
     if a == C and t == 426:
         return "accept"
     if a == B and t == 427:
+        assert all(o.choice != "relay" for o in c.options)
+        return "say"
+    if a == C and t == 428:
+        return "bye"
+
+
+def public_relay(c):
+    a, t = c.actor_id, c.minute
+    if a == A and t == 421:
+        return option(c, "talk", B)
+    if a == B and t == 422:
+        return "accept"
+    if a == A and t == 423:
+        return "say"
+    if a == B and t == 424:
+        return "bye"
+    if a == B and t == 425:
+        return option(c, "talk", C)
+    if a == C and t == 426:
+        return "accept"
+    if a == B and t == 427:
         return "relay"
     if a == C and t == 428:
         return "bye"
 
 
-def marked(cfg, marker, seen):
+def marked(cfg, marker, seen, policy=whisper, duration=60):
     cfg.residents[1].identity.name = cfg.residents[2].identity.name
-    e = setup(cfg, whisper, (A, B, C), (421, 425))
+    e = setup(cfg, policy, (A, B, C), (421, 425), duration=duration)
     decide = e.decider.decide
 
     def provider(c):
@@ -53,10 +74,10 @@ def marked(cfg, marker, seen):
 
 
 def test_differential(cfg):
-    def run():
+    def run_whisper():
         seen = []
         marker = uuid4().hex
-        e = marked(cfg, marker, seen)
+        e = marked(cfg, marker, seen, policy=whisper)
         e.execute("advance", target=427)
         s = e.state
         assert marker not in str(seen)
@@ -71,15 +92,61 @@ def test_differential(cfg):
             (B, [A]),
             (B, [A, C]),
         ]
+        assert speech[2][2]["form"] == "say"
+        e.execute("step")
+        assert marker not in str(seen)
+        assert any(
+            x["kind"] == "heard"
+            and x["channel"] == "whisper"
+            and x["content"] == marker
+            for x in e.recall(B, reference(B, A))
+        )
+        return seen, str(public).replace(s.run_id, "run").replace(s.world_id, "world")
+
+    def run_public():
+        seen = []
+        marker = uuid4().hex
+        e = marked(cfg, marker, seen, policy=public_relay, duration=4)
+        orig_plan = e.planner.plan_day
+
+        def two_reads(m):
+            p = orig_plan(m)
+            p.items.insert(
+                1,
+                p.items[0].model_copy(
+                    update={"earliest": 425, "duration": 60, "latest": 600}
+                ),
+            )
+            return p
+
+        e.planner.plan_day = two_reads
+        e.execute("create")
+        e.execute("social", actors=[A, B, C])
+        e.execute("remind", actor=C, minute=424)
+        seen.clear()
+        e.execute("advance", target=427)
+        s = e.state
+        public = [
+            snapshot(s).model_dump_json(),
+            *[update(s, r).model_dump_json() for r in e.store.history(s.run_id)],
+        ]
+        assert marker not in str(public)
+        speech = rows(e, "utterance")
+        assert [(a, x["receivers"]) for _, a, x in speech] == [
+            (A, [B, C]),
+            (B, [A, C]),
+            (B, [A, C]),
+        ]
         assert speech[2][2]["form"] == "relay"
         e.execute("step")
         assert marker in seen[-1] and reference(C, B) + " 说 " + marker in seen[-1]
         assert reference(B, A) not in seen[-1] and "ordinal" not in seen[-1]
-        return seen[:-1], str(public).replace(s.run_id, "run").replace(
-            s.world_id, "world"
-        )
+        return [x.replace(marker, "MARKER") for x in seen[:-1]], str(public).replace(
+            s.run_id, "run"
+        ).replace(s.world_id, "world")
 
-    assert run() == run()
+    assert run_whisper() == run_whisper()
+    assert run_public() == run_public()
 
 
 def test_public_join(cfg):

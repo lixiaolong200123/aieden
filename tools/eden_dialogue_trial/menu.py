@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import replace
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from eden.decisions import reference
@@ -9,18 +10,40 @@ from eden.deepseek import strict
 from eden.memory import MemoryStore, compact
 from eden.pilot import require
 from eden.projection import digest
+from eden.social import verify_relay_source
 
 from tools.eden_action_effects import projection as p
 from tools.eden_effects_trial.plan import PRICES, estimate, h
 
 FIRST_HASHES = {}
+_PRIVATE_REASONS = {"private_channel", "private_ancestor"}
 
 
-def relay_sources(actor, recent, minute):
+def relay_sources(actor, recent, minute, *, draft=None):
+    """Derive allowed public relay sources; skip legitimate private records, fail closed on corruption."""
     result = {}
     for ordinal, v in recent:
         if v["kind"] != "heard":
             continue
+        if draft is not None:
+            check = verify_relay_source(
+                draft, actor, ordinal, v, max_minute=minute, strict_past=True
+            )
+            if check.corrupt:
+                require(False)
+            if not check.allowed:
+                require(check.reason in _PRIVATE_REASONS)
+                continue
+        else:
+            require(
+                type(v.get("minute")) is int
+                and v["minute"] < minute
+                and v.get("channel") in ("public", "whisper")
+                and v.get("role") in ("listener", "bystander")
+                and v.get("knowledge") in ("direct", "reported")
+            )
+            if v["channel"] == "whisper":
+                continue
         require(
             v["minute"] < minute
             and v["channel"] == "public"
@@ -73,8 +96,15 @@ def freeze(day, s, a, c, r, batch, first):
     d = strict(r.body["messages"][1]["content"])
     options = rows(d["options"])
     chat = s.social.chats[batch_key(s)]
+    # Fail closed if the engine detected any ledger/provenance corruption for this actor.
+    require(
+        not any(
+            corrupt
+            for _, _, corrupt in getattr(batch, "relay_diagnostics", {}).get(a, ())
+        )
+    )
     sources = (
-        relay_sources(a, batch.d.memory.recent(a, c.minute), c.minute)
+        relay_sources(a, batch.d.memory.recent(a, c.minute), c.minute, draft=batch.d)
         if a == chat.speaker
         else {}
     )
@@ -114,14 +144,24 @@ def freeze(day, s, a, c, r, batch, first):
             bound[n] = [v["minute"], v["knowledge"], ordinal]
     require(not sources)
     if bound:
-        recent = {
-            seq: v
-            for seq, v in MemoryStore(day.e.store, day.e._state).recent(a, c.minute - 1)
-        }
+        committed = MemoryStore(day.e.store, day.e._state)
+        committed_draft = SimpleNamespace(s=day.e._state, audit=(), memory=committed)
+        recent = {seq: v for seq, v in committed.recent(a, c.minute - 1)}
         for n, (minute, knowledge, seq) in bound.items():
             v = recent[seq]
+            check = verify_relay_source(
+                committed_draft,
+                a,
+                seq,
+                v,
+                max_minute=c.minute - 1,
+                strict_past=False,
+                expected_origin=options[n][1]["origin"],
+            )
             require(
-                v["kind"] == "heard"
+                check.allowed
+                and not check.corrupt
+                and v["kind"] == "heard"
                 and v["minute"] == minute
                 and v["knowledge"] == knowledge
                 and v["channel"] == "public"

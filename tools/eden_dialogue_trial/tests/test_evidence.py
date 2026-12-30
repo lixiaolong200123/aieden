@@ -126,10 +126,25 @@ def test_endpoint_excludes_attempts(choice):
 
 
 def test_private_view_is_never_accepted_as_public():
+    from unittest.mock import patch
+
     from tools.eden_dialogue_trial import privacy
 
-    assert privacy.whisper_in_public()
-    with pytest.raises(Conflict):
+    assert not privacy.whisper_in_public()
+    privacy.clear()
+    with (
+        patch.object(privacy, "whisper_in_public", return_value=True),
+        pytest.raises(Conflict),
+    ):
+        privacy.clear()
+    with (
+        patch.object(
+            privacy,
+            "probe",
+            return_value={"direct_whisper_to_public_rejected": False},
+        ),
+        pytest.raises(Conflict),
+    ):
         privacy.clear()
 
 
@@ -161,7 +176,7 @@ def test_synthetic_after_override(fin):
 def test_cross_channel(invalid):
     from tools.eden_dialogue_trial.privacy import whisper_in_public
 
-    assert whisper_in_public()
+    assert not whisper_in_public()
     if invalid == "unknown":
         with pytest.raises(Conflict):
             menu.rows({"invite": [[1, {}]]})

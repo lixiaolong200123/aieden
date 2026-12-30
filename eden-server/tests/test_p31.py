@@ -260,11 +260,11 @@ def test_small_budget(cfg):
 def test_reworded_relay(cfg):
     from uuid import uuid4
 
-    from test_social_privacy import marked
+    from test_social_privacy import marked, public_relay
 
     heard = []
     marker = uuid4().hex
-    e = marked(cfg, marker, heard)
+    e = marked(cfg, marker, heard, policy=public_relay)
     decide = e.decider.decide
 
     def policy(c):
@@ -275,7 +275,6 @@ def test_reworded_relay(cfg):
 
     e.decider.decide = policy
     e.execute("advance", target=428)
-    assert marker not in str(heard)
     statement = next(
         x for x in json.loads(heard[-1])["episodes"] if x["kind"] == "heard"
     )

@@ -1,3 +1,5 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from eden.decisions import bind
@@ -6,14 +8,16 @@ from eden.p34b1 import parallel
 from eden.p34b2b.budget import estimate
 from eden.pilot import require
 from eden.projection import digest
+from eden.social import verify_relay_source
 
 from tools.eden_effects_trial import plan
 
-from . import menu
+from . import baseline, menu
 
 h = plan.h
 world = h.world
 actors = h.ACTORS
+HANDOFF = {}
 
 
 class Boundary(Exception):
@@ -42,20 +46,34 @@ def prefix_only(folder):
     raise j.Incomplete("prefix")
 
 
-def history(work):
+def history(work, *, handoff=None):
+    """Verify historical 3B-R/4A/4B/4C on baseline 77079c5, then rebuild 1299 in current engine."""
     audit = h.audit
-
-    def fork(day, log, answers, repeat=False):
+    if (
+        audit.recovery.control.fresh()
+        or not audit.PROOF.is_file()
+        or not audit.recovery.control.directory().is_dir()
+    ):
+        raise audit.j.Incomplete("local proof unavailable")
+    if handoff is None:
+        try:
+            handoff = baseline.baseline_handoff(plan.ROOT)
+        except FileNotFoundError as exc:
+            raise audit.j.Incomplete("baseline historical input unavailable") from exc
+    with audit.j.locked() as (folder, inv_3br):
+        require(inv_3br == handoff["inventory_3br"])
+        log = prefix_only(folder)
+    with TemporaryDirectory() as tmp, world.runtime():
+        answers = {}
+        day = h.replay.prefix(Path(tmp) / "world", log, answers)
         require(
             not answers
             and log.cursor == len(log.rows)
             and day.e._state.current_time == 1299
+            and world.point(day) == handoff["point_1299"]
         )
         with h.replay.snapshot(day) as reset:
             return work(day, reset, answers)
-
-    with patch.object(audit, "inputs", prefix_only), patch.object(audit, "grid", fork):
-        return audit.history()
 
 
 def run(day, reset, answers, exchange, commit):
@@ -171,15 +189,42 @@ def run(day, reset, answers, exchange, commit):
                     type(choices[a]) is int and choices[a] in packet[a][1] for a in ids
                 )
             )
-            for a, (v, options, _) in packet.items():
+            for a, (v, options, bound_sources) in packet.items():
+                pick_idx = v.original(v.execution, choices[a])["pick"] - 1
+                opt = c[a].options[pick_idx]
+                require(opt.choice == options[choices[a]][0])
+                if opt.choice == "relay":
+                    require(
+                        choices[a] in bound_sources
+                        and batches[a].sources.get(opt.option_id)
+                        == bound_sources[choices[a]][2]
+                        and batches[a].requests.get(opt.option_id) == chat.key
+                    )
+                    check = verify_relay_source(
+                        batches[a].d,
+                        a,
+                        batches[a].sources[opt.option_id],
+                        max_minute=t,
+                        strict_past=True,
+                        expected_origin=opt.origin,
+                    )
+                    require(check.allowed and not check.corrupt)
                 r[a] = v
                 answers[a] = v.original(v.execution, choices[a])
             result = invoke(g, s, c, k, r, *args)
-            for a, (v, options, _) in packet.items():
+            for a, (v, options, bound_sources) in packet.items():
+                chosen = bind(c[a], result[a][0])
                 require(
-                    bind(c[a], result[a][0]).option_id
+                    chosen is not None
+                    and chosen.option_id
                     == v.view.ids[v.original(v.execution, choices[a])["pick"] - 1]
                 )
+                if chosen.choice == "relay":
+                    require(
+                        choices[a] in bound_sources
+                        and batches[a].sources.get(chosen.option_id)
+                        == bound_sources[choices[a]][2]
+                    )
             require(not answers)
             return result
 
