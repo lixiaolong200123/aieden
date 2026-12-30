@@ -1,0 +1,1087 @@
+{
+  "faults": {
+    "bool": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 713055,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 713055,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 199736,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "invalid_receipt",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 22420,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "bool_usage": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "unknown_usage",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "broken": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "unknown_usage",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "cache": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "unknown_usage",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "cut": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 713055,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 713055,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 199736,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "invalid_receipt",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 22420,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "duplicate": {
+      "abandoned_valid": 1,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 2,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 690635,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 690635,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 6,
+        "matched_commits": 0
+      },
+      "residual": 177316,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "duplicate",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 22420,
+      "unknown_calls": 0,
+      "unsent_released": 0,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 1,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "fallback": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 8,
+      "batches": 4,
+      "commits": 4,
+      "confirmed_end": false,
+      "daily_remaining": 711207,
+      "directions": [
+        "A03",
+        "A02",
+        "A03",
+        "A02"
+      ],
+      "fallback": 8,
+      "fee_overrun": false,
+      "greeting_followup": [
+        1,
+        1
+      ],
+      "held_total": 187988,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ],
+        [
+          1301,
+          [
+            6514,
+            3374
+          ],
+          47744
+        ],
+        [
+          1302,
+          [
+            4818,
+            5318
+          ],
+          48736
+        ],
+        [
+          1303,
+          [
+            6497,
+            3208
+          ],
+          47012
+        ]
+      ],
+      "largest_batch": 48736,
+      "max_occupied": 49792,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 2112,
+      "project_remaining": 711207,
+      "questions": [
+        1,
+        4
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 29,
+        "matched_commits": 4
+      },
+      "residual": 197888,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "observation_incomplete",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 1056,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 0,
+      "usage": [
+        800,
+        0,
+        64
+      ],
+      "valid": 8,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 8
+    },
+    "http": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "http",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "invalid": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 713055,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 713055,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 199736,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "invalid_receipt",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 22420,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "keys": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 713055,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 713055,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 199736,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "invalid_receipt",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 22420,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "model": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "model",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "overrun": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 533255,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 202484,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 180064,
+      "project_remaining": 533255,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 19936,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "overrun",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 90032,
+      "unknown": 0,
+      "unknown_calls": 0,
+      "unsent_released": 22420,
+      "usage": [
+        90000,
+        0,
+        8
+      ],
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "split": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "unknown_usage",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "timeout1": {
+      "abandoned_valid": 0,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 1,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 691243,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 0,
+      "project_remaining": 691243,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 4,
+        "matched_commits": 0
+      },
+      "residual": 177924,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "timeout",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": null,
+      "unknown": 22076,
+      "unknown_calls": 1,
+      "unsent_released": 22420,
+      "usage": null,
+      "valid": 0,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "timeout2": {
+      "abandoned_valid": 1,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 2,
+      "batches": 1,
+      "commits": 0,
+      "confirmed_end": false,
+      "daily_remaining": 690635,
+      "directions": [],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 44496,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ]
+      ],
+      "largest_batch": 44496,
+      "max_occupied": 44496,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 264,
+      "project_remaining": 690635,
+      "questions": [
+        0,
+        0
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 6,
+        "matched_commits": 0
+      },
+      "residual": 177316,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "timeout",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 132,
+      "unknown": 22420,
+      "unknown_calls": 1,
+      "unsent_released": 0,
+      "usage": [
+        100,
+        0,
+        8
+      ],
+      "valid": 1,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 0
+    },
+    "timeout4": {
+      "abandoned_valid": 1,
+      "after_pass": [
+        0,
+        0
+      ],
+      "attempts": 4,
+      "batches": 2,
+      "commits": 1,
+      "confirmed_end": false,
+      "daily_remaining": 694935,
+      "directions": [
+        "A03"
+      ],
+      "fallback": 0,
+      "fee_overrun": false,
+      "greeting_followup": [
+        0,
+        0
+      ],
+      "held_total": 92240,
+      "holds": [
+        [
+          1300,
+          [
+            4495,
+            4581
+          ],
+          44496
+        ],
+        [
+          1301,
+          [
+            6514,
+            3374
+          ],
+          47744
+        ]
+      ],
+      "largest_batch": 47744,
+      "max_occupied": 48272,
+      "no_resume": true,
+      "observation_incomplete": true,
+      "ordinary": null,
+      "peak_estimate": 792,
+      "project_remaining": 694935,
+      "questions": [
+        0,
+        1
+      ],
+      "real": false,
+      "replay": {
+        "checked": true,
+        "events": 13,
+        "matched_commits": 1
+      },
+      "residual": 181616,
+      "sealed": true,
+      "stage_frozen": true,
+      "status": "timeout",
+      "strict": null,
+      "supplier_debit": null,
+      "test_only": true,
+      "time_estimate": 396,
+      "unknown": 17592,
+      "unknown_calls": 1,
+      "unsent_released": 0,
+      "usage": [
+        300,
+        0,
+        24
+      ],
+      "valid": 3,
+      "valid_stop": false,
+      "wire_calls": 0,
+      "world_adoptions": 2
+    }
+  }
+}
