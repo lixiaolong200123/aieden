@@ -1,0 +1,357 @@
+{
+  "baseline_co_presence": {
+    "A01/A02": {
+      "carry_in_room_at_1980": "STUDY",
+      "incremental_settled_minutes": 30,
+      "new_encounters_count": 0,
+      "sustained_intervals": [
+        {
+          "carry_in": true,
+          "counts_as_new_encounter": false,
+          "end": 2010,
+          "minutes": 30,
+          "right_censored": false,
+          "room": "STUDY",
+          "start": 1980
+        }
+      ]
+    },
+    "A01/A03": {
+      "carry_in_room_at_1980": "STUDY",
+      "incremental_settled_minutes": 77,
+      "new_encounters_count": 1,
+      "sustained_intervals": [
+        {
+          "carry_in": true,
+          "counts_as_new_encounter": false,
+          "end": 2018,
+          "minutes": 38,
+          "right_censored": false,
+          "room": "STUDY",
+          "start": 1980
+        },
+        {
+          "carry_in": false,
+          "counts_as_new_encounter": true,
+          "end": 2071,
+          "minutes": 39,
+          "right_censored": false,
+          "room": "BALCONY",
+          "start": 2032
+        }
+      ]
+    },
+    "A02/A03": {
+      "carry_in_room_at_1980": "STUDY",
+      "incremental_settled_minutes": 30,
+      "new_encounters_count": 0,
+      "sustained_intervals": [
+        {
+          "carry_in": true,
+          "counts_as_new_encounter": false,
+          "end": 2010,
+          "minutes": 30,
+          "right_censored": false,
+          "room": "STUDY",
+          "start": 1980
+        }
+      ]
+    }
+  },
+  "baseline_directions": {
+    "A02->A03": {
+      "chosen_active_post_1100": 0,
+      "first_active_post_1100": null,
+      "local_batches_total": 0,
+      "model_batches_post_1100": 0,
+      "model_batches_total": 0,
+      "post_window_2101_2219": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      },
+      "pre_window_1981_2099": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      },
+      "window_open_2100": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      }
+    },
+    "A03->A02": {
+      "chosen_active_post_1100": 0,
+      "first_active_post_1100": null,
+      "local_batches_total": 0,
+      "model_batches_post_1100": 0,
+      "model_batches_total": 0,
+      "post_window_2101_2219": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      },
+      "pre_window_1981_2099": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      },
+      "window_open_2100": {
+        "active_batches": 0,
+        "direct_options": 0,
+        "first_minute": null,
+        "remote_options": 0
+      }
+    }
+  },
+  "baseline_first_any_three_post_1100": null,
+  "baseline_first_target_pair_post_1100": null,
+  "baseline_memory_audit_1300_farewell": {
+    "A02": {
+      "first_model_batch": {
+        "reason": "no_natural_model_batch_for_actor",
+        "status": "N/A"
+      },
+      "first_post_1100_model_batch": {
+        "reason": "no_post_1100_model_batch_for_actor",
+        "status": "N/A"
+      },
+      "first_target_opportunity": {
+        "reason": "no_post_1100_target_opportunity_for_actor",
+        "status": "N/A"
+      },
+      "storage_at_1980": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 301,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 681,
+          "direction": "received",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute_checked": 1980,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 562,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 5,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "listener",
+        "source_utterance_ordinal": 559
+      },
+      "storage_at_2100": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 331,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 801,
+          "direction": "received",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute_checked": 2100,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 562,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 5,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "listener",
+        "source_utterance_ordinal": 559
+      },
+      "storage_at_end": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 331,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 805,
+          "direction": "received",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute_checked": 2104,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 562,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 5,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "listener",
+        "source_utterance_ordinal": 559
+      },
+      "subsequent_model_decisions": []
+    },
+    "A03": {
+      "first_model_batch": {
+        "reason": "no_natural_model_batch_for_actor",
+        "status": "N/A"
+      },
+      "first_post_1100_model_batch": {
+        "reason": "no_post_1100_model_batch_for_actor",
+        "status": "N/A"
+      },
+      "first_target_opportunity": {
+        "reason": "no_post_1100_target_opportunity_for_actor",
+        "status": "N/A"
+      },
+      "storage_at_1980": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 301,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 681,
+          "direction": "sent",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "speech",
+        "knowledge": "experience",
+        "minute_checked": 1980,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 560,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 7,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "speaker",
+        "source_utterance_ordinal": 559
+      },
+      "storage_at_2100": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 331,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 801,
+          "direction": "sent",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "speech",
+        "knowledge": "experience",
+        "minute_checked": 2100,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 560,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 7,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "speaker",
+        "source_utterance_ordinal": 559
+      },
+      "storage_at_end": {
+        "book_bilateral_chats": 0,
+        "book_co_present_min": 331,
+        "book_encounters": 12,
+        "book_last_interaction": {
+          "age_min": 805,
+          "direction": "sent",
+          "kind": "speech"
+        },
+        "farewell_minute": 1300,
+        "in_recent_8": true,
+        "kind": "speech",
+        "knowledge": "experience",
+        "minute_checked": 2104,
+        "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+        "ordinal": 560,
+        "provenance_verified": true,
+        "raw_episode_present": true,
+        "recent_8_count": 7,
+        "recent_8_rank": 1,
+        "retrieval_tested": false,
+        "role": "speaker",
+        "source_utterance_ordinal": 559
+      },
+      "subsequent_model_decisions": []
+    }
+  },
+  "baseline_opportunities_post_1100": [],
+  "baseline_opportunities_pre_1100": [],
+  "baseline_primary_endpoint": {
+    "post_window_2100_2219": {
+      "A02->A03": null,
+      "A03->A02": null,
+      "any_pair": null,
+      "any_three": null,
+      "complete": false,
+      "entered": true
+    },
+    "post_window_2101_2219": {
+      "A02->A03": null,
+      "A03->A02": null,
+      "any_pair": null,
+      "any_three": null,
+      "complete": false,
+      "entered": true
+    },
+    "pre_window_1981_2099": {
+      "A02->A03": false,
+      "A03->A02": false,
+      "any_pair": false,
+      "any_three": false,
+      "complete": true,
+      "entered": true
+    },
+    "tri_value_semantics": "true=observed, false=complete_interval_not_observed, null=unentered_or_truncated_not_observed",
+    "who_first_pair_post_1100": null,
+    "window_open_2100": {
+      "A02->A03": false,
+      "A03->A02": false,
+      "any_pair": false,
+      "any_three": false,
+      "complete": true,
+      "entered": true
+    }
+  },
+  "baseline_re_encounter_a02_a03": {
+    "carry_in_room_at_1980": "STUDY",
+    "incremental_settled_minutes": 30,
+    "instant_count": 0,
+    "instant_encounters": [],
+    "new_encounters_count": 0,
+    "sustained_intervals": [
+      {
+        "carry_in": true,
+        "counts_as_new_encounter": false,
+        "end": 2010,
+        "minutes": 30,
+        "right_censored": false,
+        "room": "STUDY",
+        "start": 1980
+      }
+    ]
+  },
+  "baseline_social_executions": {
+    "new_chats_opened": [],
+    "ordinary_bilateral": "N/A",
+    "proposals_accepted": [],
+    "proposals_sent": [],
+    "speeches": [],
+    "strict_bilateral": "N/A"
+  },
+  "sensitivity_opportunities_and_memory": [],
+  "stage": "P3.4B-2C-5B"
+}

@@ -49,7 +49,9 @@ def test_action_taxonomy_matches_engine_symbols():
     ] == ["whisper"]
 
 
-def test_network_and_key_sentinels_fail_closed():
+def test_network_and_key_sentinels_fail_closed(monkeypatch):
+    monkeypatch.setenv("ALL_PROXY", "socks5://127.0.0.1:1080")
+    monkeypatch.setenv("HTTPS_PROXY", "socks5://127.0.0.1:1080")
     with (
         pytest.raises(Conflict),
         offline(),
@@ -58,8 +60,11 @@ def test_network_and_key_sentinels_fail_closed():
     ):
         with pytest.raises(Conflict):
             socket.create_connection(("api.deepseek.com", 443), timeout=1)
-        with pytest.raises(RuntimeError):
-            httpx.Client().get("https://api.deepseek.com/chat/completions")
+        with (
+            httpx.Client(trust_env=False) as client,
+            pytest.raises(RuntimeError, match="offline"),
+        ):
+            client.get("https://api.deepseek.com/chat/completions")
         with pytest.raises(PermissionError):
             c4c.key()
     assert calls == ["c4c.key"]

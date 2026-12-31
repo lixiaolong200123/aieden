@@ -1,0 +1,4948 @@
+{
+  "conditional_trajectories": {
+    "baseline": {
+      "id": "baseline",
+      "point_end": "22479019e4845e7174f6f14e6474189a4bd7252d265afb3d43299f3e708cee0f",
+      "summary": {
+        "batch_ledger": [],
+        "bottleneck_diagnosis": {
+          "earliest_blocking_layer": "scope_truncated",
+          "evidence_basis": "observation_incomplete_or_truncated",
+          "post_1100_evaluation_count": 6,
+          "status": "truncated_before_observation_complete"
+        },
+        "candidate_menus_unexecuted": [
+          {
+            "actors": [
+              "A01",
+              "A02"
+            ],
+            "actors_detail": {
+              "A01": {
+                "menu_count": 19,
+                "option_kinds": [
+                  "abandon",
+                  "continue",
+                  "invite",
+                  "knock",
+                  "postpone",
+                  "quiet",
+                  "replace",
+                  "solitude",
+                  "talk",
+                  "wait",
+                  "whisper"
+                ],
+                "pre_rejection_active_options_by_peer": {
+                  "A02": {
+                    "active_option_count": 4,
+                    "direct_invitation_options": [
+                      {
+                        "activity": "talk",
+                        "choice": "talk",
+                        "pick": 5,
+                        "room": "LIVING_ROOM"
+                      },
+                      {
+                        "activity": "read",
+                        "choice": "invite",
+                        "pick": 11,
+                        "room": "STUDY"
+                      },
+                      {
+                        "activity": "eat",
+                        "choice": "invite",
+                        "pick": 13,
+                        "room": "KITCHEN_DINING"
+                      },
+                      {
+                        "activity": "walk",
+                        "choice": "invite",
+                        "pick": 16,
+                        "room": "GARDEN"
+                      }
+                    ],
+                    "has_active_opportunity": true,
+                    "has_direct_invitation": true,
+                    "has_remote_seek": false,
+                    "join_options": [],
+                    "passive_response_options": [],
+                    "remote_seek_options": []
+                  },
+                  "A03": {
+                    "active_option_count": 1,
+                    "direct_invitation_options": [],
+                    "has_active_opportunity": true,
+                    "has_direct_invitation": false,
+                    "has_remote_seek": true,
+                    "join_options": [],
+                    "passive_response_options": [],
+                    "remote_seek_options": [
+                      {
+                        "activity": "knock",
+                        "choice": "knock",
+                        "pick": 15,
+                        "room": "BEDROOM_A03"
+                      }
+                    ]
+                  }
+                },
+                "pre_rejection_farewell_memory": null,
+                "raw_quote": {
+                  "estimated_cost": 22968,
+                  "input_estimate": 10460,
+                  "model": "deepseek-flash",
+                  "output_limit": 256,
+                  "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+                  "sha256": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+                  "verified_upper_bound": null,
+                  "wire_bytes": 4718
+                },
+                "reasons": [
+                  "new_peer"
+                ],
+                "rejected": true,
+                "rejected_reason": "whisper_option_out_of_scope",
+                "room": "LIVING_ROOM",
+                "visible_peers": [
+                  "A02"
+                ]
+              },
+              "A02": {
+                "menu_count": 20,
+                "option_kinds": [
+                  "abandon",
+                  "continue",
+                  "invite",
+                  "knock",
+                  "postpone",
+                  "quiet",
+                  "replace",
+                  "seek",
+                  "solitude",
+                  "talk",
+                  "wait",
+                  "whisper"
+                ],
+                "pre_rejection_active_options_by_peer": {
+                  "A01": {
+                    "active_option_count": 4,
+                    "direct_invitation_options": [
+                      {
+                        "activity": "eat",
+                        "choice": "invite",
+                        "pick": 5,
+                        "room": "KITCHEN_DINING"
+                      },
+                      {
+                        "activity": "read",
+                        "choice": "invite",
+                        "pick": 6,
+                        "room": "STUDY"
+                      },
+                      {
+                        "activity": "talk",
+                        "choice": "talk",
+                        "pick": 10,
+                        "room": "LIVING_ROOM"
+                      },
+                      {
+                        "activity": "walk",
+                        "choice": "invite",
+                        "pick": 15,
+                        "room": "GARDEN"
+                      }
+                    ],
+                    "has_active_opportunity": true,
+                    "has_direct_invitation": true,
+                    "has_remote_seek": false,
+                    "join_options": [],
+                    "passive_response_options": [],
+                    "remote_seek_options": []
+                  },
+                  "A03": {
+                    "active_option_count": 2,
+                    "direct_invitation_options": [],
+                    "has_active_opportunity": true,
+                    "has_direct_invitation": false,
+                    "has_remote_seek": true,
+                    "join_options": [],
+                    "passive_response_options": [],
+                    "remote_seek_options": [
+                      {
+                        "activity": null,
+                        "choice": "seek",
+                        "pick": 3,
+                        "room": "STUDY"
+                      },
+                      {
+                        "activity": "knock",
+                        "choice": "knock",
+                        "pick": 8,
+                        "room": "BEDROOM_A03"
+                      }
+                    ]
+                  }
+                },
+                "pre_rejection_farewell_memory": {
+                  "actor": "A02",
+                  "farewell_kind": "heard",
+                  "farewell_knowledge": "direct",
+                  "farewell_minute": 1300,
+                  "farewell_role": "listener",
+                  "in_final_earlier": false,
+                  "in_final_episodes": true,
+                  "in_m_people_last_interaction": false,
+                  "in_recent": true,
+                  "in_relay_sources": false,
+                  "minute": 2105,
+                  "other_in_people": false,
+                  "people_field_present": false,
+                  "raw_episode_present": true,
+                  "request_age_min_at_t": 805,
+                  "retrieved": true,
+                  "trimmed_out": false,
+                  "truncated": false
+                },
+                "raw_quote": {
+                  "estimated_cost": 26096,
+                  "input_estimate": 12024,
+                  "model": "deepseek-flash",
+                  "output_limit": 256,
+                  "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+                  "sha256": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532",
+                  "verified_upper_bound": null,
+                  "wire_bytes": 5500
+                },
+                "reasons": [
+                  "new_peer"
+                ],
+                "rejected": true,
+                "rejected_reason": "whisper_option_out_of_scope",
+                "room": "LIVING_ROOM",
+                "visible_peers": [
+                  "A01"
+                ]
+              }
+            },
+            "detail": "whisper_option_out_of_scope",
+            "executed": false,
+            "legal_final_menu": false,
+            "minute": 2105,
+            "stop_reason": "scope_truncated",
+            "sub_interval": "post_window_2101_2219"
+          }
+        ],
+        "co_presence": {
+          "A01/A02": {
+            "carry_in_room_at_1980": "STUDY",
+            "incremental_settled_minutes": 30,
+            "new_encounters_count": 0,
+            "sustained_intervals": [
+              {
+                "carry_in": true,
+                "counts_as_new_encounter": false,
+                "end": 2010,
+                "minutes": 30,
+                "right_censored": false,
+                "room": "STUDY",
+                "start": 1980
+              }
+            ]
+          },
+          "A01/A03": {
+            "carry_in_room_at_1980": "STUDY",
+            "incremental_settled_minutes": 77,
+            "new_encounters_count": 1,
+            "sustained_intervals": [
+              {
+                "carry_in": true,
+                "counts_as_new_encounter": false,
+                "end": 2018,
+                "minutes": 38,
+                "right_censored": false,
+                "room": "STUDY",
+                "start": 1980
+              },
+              {
+                "carry_in": false,
+                "counts_as_new_encounter": true,
+                "end": 2071,
+                "minutes": 39,
+                "right_censored": false,
+                "room": "BALCONY",
+                "start": 2032
+              }
+            ]
+          },
+          "A02/A03": {
+            "carry_in_room_at_1980": "STUDY",
+            "incremental_settled_minutes": 30,
+            "new_encounters_count": 0,
+            "sustained_intervals": [
+              {
+                "carry_in": true,
+                "counts_as_new_encounter": false,
+                "end": 2010,
+                "minutes": 30,
+                "right_censored": false,
+                "room": "STUDY",
+                "start": 1980
+              }
+            ]
+          }
+        },
+        "complete_window": false,
+        "depends_on_prior_choices": false,
+        "directions": {
+          "A02->A03": {
+            "chosen_active_post_1100": 0,
+            "first_active_post_1100": null,
+            "local_batches_total": 0,
+            "model_batches_post_1100": 0,
+            "model_batches_total": 0,
+            "post_window_2101_2219": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            },
+            "pre_window_1981_2099": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            },
+            "window_open_2100": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            }
+          },
+          "A03->A02": {
+            "chosen_active_post_1100": 0,
+            "first_active_post_1100": null,
+            "local_batches_total": 0,
+            "model_batches_post_1100": 0,
+            "model_batches_total": 0,
+            "post_window_2101_2219": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            },
+            "pre_window_1981_2099": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            },
+            "window_open_2100": {
+              "active_batches": 0,
+              "direct_options": 0,
+              "first_minute": null,
+              "remote_options": 0
+            }
+          }
+        },
+        "first_any_three_opportunity_any": null,
+        "first_any_three_opportunity_post_1100": null,
+        "first_model_batch_in_window": null,
+        "first_post_1100_model_batch": null,
+        "first_target_pair_opportunity_post_1100": null,
+        "funnel_counts": {
+          "local_decisions_count": 0,
+          "model_batches": 0,
+          "model_decisions_count": 0,
+          "model_request_slots_used": 0,
+          "unexecuted_candidate_menus_count": 1
+        },
+        "future_cost_for_first_target_opportunity": {
+          "depends_on_prior_choices": false,
+          "first_target_batch_index_k": null,
+          "is_guaranteed_minimum": false,
+          "status": "undetermined",
+          "to_obtain_choice_and_commit": {
+            "batches": null,
+            "cumulative_conservative_reserve_microyuan": null,
+            "includes_all_batch_actors": null,
+            "max_single_batch_reserve_microyuan": null,
+            "per_batch_reserves_microyuan": [],
+            "requests": null
+          },
+          "to_see_target_menu": {
+            "batches": null,
+            "cumulative_conservative_reserve_microyuan": null,
+            "requests": null
+          },
+          "trajectory_id": "baseline"
+        },
+        "last_committed_minute": 2104,
+        "local_decisions": [],
+        "memory_audit_1300_farewell": {
+          "A02": {
+            "first_model_batch": {
+              "reason": "no_natural_model_batch_for_actor",
+              "status": "N/A"
+            },
+            "first_post_1100_model_batch": {
+              "reason": "no_post_1100_model_batch_for_actor",
+              "status": "N/A"
+            },
+            "first_target_opportunity": {
+              "reason": "no_post_1100_target_opportunity_for_actor",
+              "status": "N/A"
+            },
+            "storage_at_1980": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 301,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 681,
+                "direction": "received",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "heard",
+              "knowledge": "direct",
+              "minute_checked": 1980,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 562,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 5,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "listener",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_2100": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 331,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 801,
+                "direction": "received",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "heard",
+              "knowledge": "direct",
+              "minute_checked": 2100,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 562,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 5,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "listener",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_end": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 331,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 805,
+                "direction": "received",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "heard",
+              "knowledge": "direct",
+              "minute_checked": 2104,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 562,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 5,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "listener",
+              "source_utterance_ordinal": 559
+            },
+            "subsequent_model_decisions": []
+          },
+          "A03": {
+            "first_model_batch": {
+              "reason": "no_natural_model_batch_for_actor",
+              "status": "N/A"
+            },
+            "first_post_1100_model_batch": {
+              "reason": "no_post_1100_model_batch_for_actor",
+              "status": "N/A"
+            },
+            "first_target_opportunity": {
+              "reason": "no_post_1100_target_opportunity_for_actor",
+              "status": "N/A"
+            },
+            "storage_at_1980": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 301,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 681,
+                "direction": "sent",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "speech",
+              "knowledge": "experience",
+              "minute_checked": 1980,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 560,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 7,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "speaker",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_2100": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 331,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 801,
+                "direction": "sent",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "speech",
+              "knowledge": "experience",
+              "minute_checked": 2100,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 560,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 7,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "speaker",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_end": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 331,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 805,
+                "direction": "sent",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "speech",
+              "knowledge": "experience",
+              "minute_checked": 2104,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 560,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 7,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "speaker",
+              "source_utterance_ordinal": 559
+            },
+            "subsequent_model_decisions": []
+          }
+        },
+        "model_decisions": [],
+        "observation_incomplete": true,
+        "offline_cost_estimate": {
+          "actual_cache_hit": null,
+          "actual_settled_microyuan": null,
+          "actual_tokens": null,
+          "batches": 0,
+          "cumulative_conservative_reserve_microyuan": 0,
+          "hard_bound_verified": false,
+          "holds": [],
+          "model_slots_used": 0,
+          "peak_batch_reserve_microyuan": 0,
+          "verified_upper_bound": null
+        },
+        "opportunities_post_1100": [],
+        "opportunities_pre_1100": [],
+        "primary_endpoint": {
+          "post_window_2100_2219": {
+            "A02->A03": null,
+            "A03->A02": null,
+            "any_pair": null,
+            "any_three": null,
+            "complete": false,
+            "entered": true
+          },
+          "post_window_2101_2219": {
+            "A02->A03": null,
+            "A03->A02": null,
+            "any_pair": null,
+            "any_three": null,
+            "complete": false,
+            "entered": true
+          },
+          "pre_window_1981_2099": {
+            "A02->A03": false,
+            "A03->A02": false,
+            "any_pair": false,
+            "any_three": false,
+            "complete": true,
+            "entered": true
+          },
+          "tri_value_semantics": "true=observed, false=complete_interval_not_observed, null=unentered_or_truncated_not_observed",
+          "who_first_pair_post_1100": null,
+          "window_open_2100": {
+            "A02->A03": false,
+            "A03->A02": false,
+            "any_pair": false,
+            "any_three": false,
+            "complete": true,
+            "entered": true
+          }
+        },
+        "privacy_audit": {
+          "a01_p2_private_leak": false,
+          "invisible_location_leaked": false,
+          "unauthorized_relay": false
+        },
+        "re_encounter_a02_a03": {
+          "carry_in_room_at_1980": "STUDY",
+          "incremental_settled_minutes": 30,
+          "instant_count": 0,
+          "instant_encounters": [],
+          "new_encounters_count": 0,
+          "sustained_intervals": [
+            {
+              "carry_in": true,
+              "counts_as_new_encounter": false,
+              "end": 2010,
+              "minutes": 30,
+              "right_censored": false,
+              "room": "STUDY",
+              "start": 1980
+            }
+          ]
+        },
+        "social_executions": {
+          "new_chats_opened": [],
+          "ordinary_bilateral": "N/A",
+          "proposals_accepted": [],
+          "proposals_sent": [],
+          "speeches": [],
+          "strict_bilateral": "N/A"
+        },
+        "source_label": "deterministic_from_verified_1980_no_model_batch",
+        "status": "scope_truncated",
+        "timeline": [
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2010,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2011,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2018,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "move",
+                "destination_id": "BALCONY",
+                "location_id": null
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2019,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2031,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "move",
+                "destination_id": "BALCONY",
+                "location_id": null
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2032,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2065,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "BEDROOM_A02",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2066,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2071,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2072,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BALCONY"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2085,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2086,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "move",
+                "destination_id": "BEDROOM_A03",
+                "location_id": null
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2087,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A03"
+              }
+            },
+            "selected": {},
+            "sub_interval": "pre_window_1981_2099",
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 2104,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A03"
+              }
+            },
+            "selected": {},
+            "sub_interval": "post_window_2101_2219",
+            "targets": {},
+            "wire_quotes": {}
+          }
+        ],
+        "trajectory_id": "baseline",
+        "trigger": {
+          "detail": "whisper_option_out_of_scope",
+          "minute": 2105,
+          "reason": "scope_truncated"
+        },
+        "window": [
+          1980,
+          2220
+        ],
+        "window_2100_analysis": {
+          "delay_after_2100_minutes": 4,
+          "first_natural_evaluation_at_or_after_2100": 2104,
+          "key_minute_checkpoints": {
+            "2099": {
+              "had_scheduled_event": false,
+              "minute": 2099,
+              "mutual_a01_a02": false,
+              "mutual_a01_a03": false,
+              "mutual_a02_a03": false,
+              "next_pending_event_minute": 2104,
+              "open_social_slots_if_evaluated": [],
+              "positions": {
+                "A01": {
+                  "available_at": 2106,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "LIVING_ROOM"
+                },
+                "A02": {
+                  "available_at": 2104,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A02"
+                },
+                "A03": {
+                  "available_at": 2137,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A03"
+                }
+              },
+              "window_state": {
+                "A01": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A02": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A03": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                }
+              }
+            },
+            "2100": {
+              "had_scheduled_event": false,
+              "minute": 2100,
+              "mutual_a01_a02": false,
+              "mutual_a01_a03": false,
+              "mutual_a02_a03": false,
+              "next_pending_event_minute": 2104,
+              "open_social_slots_if_evaluated": [
+                2100
+              ],
+              "positions": {
+                "A01": {
+                  "available_at": 2106,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "LIVING_ROOM"
+                },
+                "A02": {
+                  "available_at": 2104,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A02"
+                },
+                "A03": {
+                  "available_at": 2137,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A03"
+                }
+              },
+              "window_state": {
+                "A01": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A02": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A03": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                }
+              }
+            },
+            "2101": {
+              "had_scheduled_event": false,
+              "minute": 2101,
+              "mutual_a01_a02": false,
+              "mutual_a01_a03": false,
+              "mutual_a02_a03": false,
+              "next_pending_event_minute": 2104,
+              "open_social_slots_if_evaluated": [
+                2100
+              ],
+              "positions": {
+                "A01": {
+                  "available_at": 2106,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "LIVING_ROOM"
+                },
+                "A02": {
+                  "available_at": 2104,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A02"
+                },
+                "A03": {
+                  "available_at": 2137,
+                  "current_activity": "alone",
+                  "destination_id": null,
+                  "location_id": "BEDROOM_A03"
+                }
+              },
+              "window_state": {
+                "A01": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A02": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                },
+                "A03": {
+                  "1080": "face",
+                  "660": "face",
+                  "840": "face"
+                }
+              }
+            }
+          },
+          "minute_2100_checkpoint": {
+            "had_scheduled_event": false,
+            "minute": 2100,
+            "mutual_a01_a02": false,
+            "mutual_a01_a03": false,
+            "mutual_a02_a03": false,
+            "next_pending_event_minute": 2104,
+            "open_social_slots_if_evaluated": [
+              2100
+            ],
+            "positions": {
+              "A01": {
+                "available_at": 2106,
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A02": {
+                "available_at": 2104,
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A02"
+              },
+              "A03": {
+                "available_at": 2137,
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A03"
+              }
+            },
+            "window_state": {
+              "A01": {
+                "1080": "face",
+                "660": "face",
+                "840": "face"
+              },
+              "A02": {
+                "1080": "face",
+                "660": "face",
+                "840": "face"
+              },
+              "A03": {
+                "1080": "face",
+                "660": "face",
+                "840": "face"
+              }
+            }
+          },
+          "minute_2100_had_scheduled_event": false,
+          "post_1100_evaluations": [
+            {
+              "active_window_id": 2100,
+              "activity": "alone",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2104,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": 2100,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2104,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": 2100,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2104,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A03",
+              "route": "none",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": 2100,
+              "activity": "alone",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [
+                "invite:A02",
+                "knock:A03",
+                "talk:A02",
+                "whisper:A02"
+              ],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2105,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A02"
+              ],
+              "observed_layer": "request_rejected",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [
+                "A02"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [
+                "invite:A02",
+                "knock:A03",
+                "talk:A02",
+                "whisper:A02"
+              ],
+              "rejected_reason": "whisper_option_out_of_scope",
+              "room": "LIVING_ROOM",
+              "route": "social",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": true,
+              "window_filter_reason": "offer"
+            },
+            {
+              "active_window_id": 2100,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [
+                "invite:A01",
+                "knock:A03",
+                "seek:A03",
+                "talk:A01",
+                "whisper:A01"
+              ],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2105,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A01"
+              ],
+              "observed_layer": "request_rejected",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [
+                "invite:A01",
+                "knock:A03",
+                "seek:A03",
+                "talk:A01",
+                "whisper:A01"
+              ],
+              "rejected_reason": "whisper_option_out_of_scope",
+              "room": "LIVING_ROOM",
+              "route": "social",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": true,
+              "window_filter_reason": "offer"
+            },
+            {
+              "active_window_id": 2100,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2105,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [
+                2100
+              ],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "rejected_reason": null,
+              "room": "BEDROOM_A03",
+              "route": "none",
+              "window_after": "open",
+              "window_before": "open",
+              "window_filter_called": false,
+              "window_filter_reason": null
+            }
+          ],
+          "pre_1100_evaluations": [
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2010,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A02",
+                "A03"
+              ],
+              "previously_seen": [
+                "A02",
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2010,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01",
+                "A03"
+              ],
+              "previously_seen": [
+                "A01",
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2010,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01",
+                "A02"
+              ],
+              "previously_seen": [
+                "A01",
+                "A02"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2011,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2011,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2011,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [
+                "A01"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2018,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2018,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2018,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [
+                "A01"
+              ],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2019,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2019,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "work",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2019,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "read",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2031,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2031,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2031,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "STUDY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "read",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2032,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A03"
+              ],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2032,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2032,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A01"
+              ],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "read",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2065,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2065,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2065,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [
+                "A01"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "read",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2066,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2066,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2066,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [
+                "A01"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2071,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [
+                "A03"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2071,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2071,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [
+                "A01"
+              ],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2072,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2072,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2072,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2085,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2085,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2085,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BALCONY",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2086,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A03"
+              ],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A03"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2086,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2086,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [
+                "A01"
+              ],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [
+                "A01"
+              ],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A01",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2087,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "LIVING_ROOM",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "alone",
+              "actor": "A02",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": false,
+              "in_chat": false,
+              "interruptible": true,
+              "joinable": false,
+              "minute": 2087,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A02",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            },
+            {
+              "active_window_id": null,
+              "activity": "idle",
+              "actor": "A03",
+              "busy_before_prepare": false,
+              "filtered_contact_candidates": [],
+              "free_start": true,
+              "in_chat": false,
+              "interruptible": null,
+              "joinable": false,
+              "minute": 2087,
+              "model_menu_built": false,
+              "moving": false,
+              "new_peers": [],
+              "observed_layer": "no_trigger_condition",
+              "open_social_slots": [],
+              "peers": [],
+              "previously_seen": [],
+              "raw_contact_candidates": [],
+              "room": "BEDROOM_A03",
+              "route": "none",
+              "window_after": null,
+              "window_before": null,
+              "window_filter_called": false,
+              "window_filter_reason": null
+            }
+          ]
+        }
+      }
+    },
+    "max_slots_per_trajectory": 12,
+    "policy_name": "first_legal_display_pick",
+    "policy_rule": "Select display option 1 in original menu order (actor-agnostic; position bias noted; never real resident choice).",
+    "sensitivity": {
+      "covered_count": 1,
+      "omitted_count": 0,
+      "omitted_note": "no_model_batch_in_frozen_window_baseline_only",
+      "theoretical_count": 1,
+      "trajectories": []
+    }
+  },
+  "deterministic_prefix": {
+    "first_model_batch": null,
+    "point_end": "22479019e4845e7174f6f14e6474189a4bd7252d265afb3d43299f3e708cee0f",
+    "summary": {
+      "batch_ledger": [],
+      "bottleneck_diagnosis": {
+        "earliest_blocking_layer": "scope_truncated",
+        "evidence_basis": "observation_incomplete_or_truncated",
+        "post_1100_evaluation_count": 6,
+        "status": "truncated_before_observation_complete"
+      },
+      "candidate_menus_unexecuted": [
+        {
+          "actors": [
+            "A01",
+            "A02"
+          ],
+          "actors_detail": {
+            "A01": {
+              "menu_count": 19,
+              "option_kinds": [
+                "abandon",
+                "continue",
+                "invite",
+                "knock",
+                "postpone",
+                "quiet",
+                "replace",
+                "solitude",
+                "talk",
+                "wait",
+                "whisper"
+              ],
+              "pre_rejection_active_options_by_peer": {
+                "A02": {
+                  "active_option_count": 4,
+                  "direct_invitation_options": [
+                    {
+                      "activity": "talk",
+                      "choice": "talk",
+                      "pick": 5,
+                      "room": "LIVING_ROOM"
+                    },
+                    {
+                      "activity": "read",
+                      "choice": "invite",
+                      "pick": 11,
+                      "room": "STUDY"
+                    },
+                    {
+                      "activity": "eat",
+                      "choice": "invite",
+                      "pick": 13,
+                      "room": "KITCHEN_DINING"
+                    },
+                    {
+                      "activity": "walk",
+                      "choice": "invite",
+                      "pick": 16,
+                      "room": "GARDEN"
+                    }
+                  ],
+                  "has_active_opportunity": true,
+                  "has_direct_invitation": true,
+                  "has_remote_seek": false,
+                  "join_options": [],
+                  "passive_response_options": [],
+                  "remote_seek_options": []
+                },
+                "A03": {
+                  "active_option_count": 1,
+                  "direct_invitation_options": [],
+                  "has_active_opportunity": true,
+                  "has_direct_invitation": false,
+                  "has_remote_seek": true,
+                  "join_options": [],
+                  "passive_response_options": [],
+                  "remote_seek_options": [
+                    {
+                      "activity": "knock",
+                      "choice": "knock",
+                      "pick": 15,
+                      "room": "BEDROOM_A03"
+                    }
+                  ]
+                }
+              },
+              "pre_rejection_farewell_memory": null,
+              "raw_quote": {
+                "estimated_cost": 22968,
+                "input_estimate": 10460,
+                "model": "deepseek-flash",
+                "output_limit": 256,
+                "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+                "sha256": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+                "verified_upper_bound": null,
+                "wire_bytes": 4718
+              },
+              "reasons": [
+                "new_peer"
+              ],
+              "rejected": true,
+              "rejected_reason": "whisper_option_out_of_scope",
+              "room": "LIVING_ROOM",
+              "visible_peers": [
+                "A02"
+              ]
+            },
+            "A02": {
+              "menu_count": 20,
+              "option_kinds": [
+                "abandon",
+                "continue",
+                "invite",
+                "knock",
+                "postpone",
+                "quiet",
+                "replace",
+                "seek",
+                "solitude",
+                "talk",
+                "wait",
+                "whisper"
+              ],
+              "pre_rejection_active_options_by_peer": {
+                "A01": {
+                  "active_option_count": 4,
+                  "direct_invitation_options": [
+                    {
+                      "activity": "eat",
+                      "choice": "invite",
+                      "pick": 5,
+                      "room": "KITCHEN_DINING"
+                    },
+                    {
+                      "activity": "read",
+                      "choice": "invite",
+                      "pick": 6,
+                      "room": "STUDY"
+                    },
+                    {
+                      "activity": "talk",
+                      "choice": "talk",
+                      "pick": 10,
+                      "room": "LIVING_ROOM"
+                    },
+                    {
+                      "activity": "walk",
+                      "choice": "invite",
+                      "pick": 15,
+                      "room": "GARDEN"
+                    }
+                  ],
+                  "has_active_opportunity": true,
+                  "has_direct_invitation": true,
+                  "has_remote_seek": false,
+                  "join_options": [],
+                  "passive_response_options": [],
+                  "remote_seek_options": []
+                },
+                "A03": {
+                  "active_option_count": 2,
+                  "direct_invitation_options": [],
+                  "has_active_opportunity": true,
+                  "has_direct_invitation": false,
+                  "has_remote_seek": true,
+                  "join_options": [],
+                  "passive_response_options": [],
+                  "remote_seek_options": [
+                    {
+                      "activity": null,
+                      "choice": "seek",
+                      "pick": 3,
+                      "room": "STUDY"
+                    },
+                    {
+                      "activity": "knock",
+                      "choice": "knock",
+                      "pick": 8,
+                      "room": "BEDROOM_A03"
+                    }
+                  ]
+                }
+              },
+              "pre_rejection_farewell_memory": {
+                "actor": "A02",
+                "farewell_kind": "heard",
+                "farewell_knowledge": "direct",
+                "farewell_minute": 1300,
+                "farewell_role": "listener",
+                "in_final_earlier": false,
+                "in_final_episodes": true,
+                "in_m_people_last_interaction": false,
+                "in_recent": true,
+                "in_relay_sources": false,
+                "minute": 2105,
+                "other_in_people": false,
+                "people_field_present": false,
+                "raw_episode_present": true,
+                "request_age_min_at_t": 805,
+                "retrieved": true,
+                "trimmed_out": false,
+                "truncated": false
+              },
+              "raw_quote": {
+                "estimated_cost": 26096,
+                "input_estimate": 12024,
+                "model": "deepseek-flash",
+                "output_limit": 256,
+                "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+                "sha256": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532",
+                "verified_upper_bound": null,
+                "wire_bytes": 5500
+              },
+              "reasons": [
+                "new_peer"
+              ],
+              "rejected": true,
+              "rejected_reason": "whisper_option_out_of_scope",
+              "room": "LIVING_ROOM",
+              "visible_peers": [
+                "A01"
+              ]
+            }
+          },
+          "detail": "whisper_option_out_of_scope",
+          "executed": false,
+          "legal_final_menu": false,
+          "minute": 2105,
+          "stop_reason": "scope_truncated",
+          "sub_interval": "post_window_2101_2219"
+        }
+      ],
+      "co_presence": {
+        "A01/A02": {
+          "carry_in_room_at_1980": "STUDY",
+          "incremental_settled_minutes": 30,
+          "new_encounters_count": 0,
+          "sustained_intervals": [
+            {
+              "carry_in": true,
+              "counts_as_new_encounter": false,
+              "end": 2010,
+              "minutes": 30,
+              "right_censored": false,
+              "room": "STUDY",
+              "start": 1980
+            }
+          ]
+        },
+        "A01/A03": {
+          "carry_in_room_at_1980": "STUDY",
+          "incremental_settled_minutes": 77,
+          "new_encounters_count": 1,
+          "sustained_intervals": [
+            {
+              "carry_in": true,
+              "counts_as_new_encounter": false,
+              "end": 2018,
+              "minutes": 38,
+              "right_censored": false,
+              "room": "STUDY",
+              "start": 1980
+            },
+            {
+              "carry_in": false,
+              "counts_as_new_encounter": true,
+              "end": 2071,
+              "minutes": 39,
+              "right_censored": false,
+              "room": "BALCONY",
+              "start": 2032
+            }
+          ]
+        },
+        "A02/A03": {
+          "carry_in_room_at_1980": "STUDY",
+          "incremental_settled_minutes": 30,
+          "new_encounters_count": 0,
+          "sustained_intervals": [
+            {
+              "carry_in": true,
+              "counts_as_new_encounter": false,
+              "end": 2010,
+              "minutes": 30,
+              "right_censored": false,
+              "room": "STUDY",
+              "start": 1980
+            }
+          ]
+        }
+      },
+      "complete_window": false,
+      "depends_on_prior_choices": false,
+      "directions": {
+        "A02->A03": {
+          "chosen_active_post_1100": 0,
+          "first_active_post_1100": null,
+          "local_batches_total": 0,
+          "model_batches_post_1100": 0,
+          "model_batches_total": 0,
+          "post_window_2101_2219": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          },
+          "pre_window_1981_2099": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          },
+          "window_open_2100": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          }
+        },
+        "A03->A02": {
+          "chosen_active_post_1100": 0,
+          "first_active_post_1100": null,
+          "local_batches_total": 0,
+          "model_batches_post_1100": 0,
+          "model_batches_total": 0,
+          "post_window_2101_2219": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          },
+          "pre_window_1981_2099": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          },
+          "window_open_2100": {
+            "active_batches": 0,
+            "direct_options": 0,
+            "first_minute": null,
+            "remote_options": 0
+          }
+        }
+      },
+      "first_any_three_opportunity_any": null,
+      "first_any_three_opportunity_post_1100": null,
+      "first_model_batch_in_window": null,
+      "first_post_1100_model_batch": null,
+      "first_target_pair_opportunity_post_1100": null,
+      "funnel_counts": {
+        "local_decisions_count": 0,
+        "model_batches": 0,
+        "model_decisions_count": 0,
+        "model_request_slots_used": 0,
+        "unexecuted_candidate_menus_count": 1
+      },
+      "future_cost_for_first_target_opportunity": {
+        "depends_on_prior_choices": false,
+        "first_target_batch_index_k": null,
+        "is_guaranteed_minimum": false,
+        "status": "undetermined",
+        "to_obtain_choice_and_commit": {
+          "batches": null,
+          "cumulative_conservative_reserve_microyuan": null,
+          "includes_all_batch_actors": null,
+          "max_single_batch_reserve_microyuan": null,
+          "per_batch_reserves_microyuan": [],
+          "requests": null
+        },
+        "to_see_target_menu": {
+          "batches": null,
+          "cumulative_conservative_reserve_microyuan": null,
+          "requests": null
+        },
+        "trajectory_id": "deterministic_prefix"
+      },
+      "last_committed_minute": 2104,
+      "local_decisions": [],
+      "memory_audit_1300_farewell": {
+        "A02": {
+          "first_model_batch": {
+            "reason": "no_natural_model_batch_for_actor",
+            "status": "N/A"
+          },
+          "first_post_1100_model_batch": {
+            "reason": "no_post_1100_model_batch_for_actor",
+            "status": "N/A"
+          },
+          "first_target_opportunity": {
+            "reason": "no_post_1100_target_opportunity_for_actor",
+            "status": "N/A"
+          },
+          "storage_at_1980": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 301,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 681,
+              "direction": "received",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute_checked": 1980,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 562,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 5,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "listener",
+            "source_utterance_ordinal": 559
+          },
+          "storage_at_2100": {
+            "reason": "minute_2100_not_reached",
+            "status": "N/A"
+          },
+          "storage_at_end": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 331,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 805,
+              "direction": "received",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute_checked": 2104,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 562,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 5,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "listener",
+            "source_utterance_ordinal": 559
+          },
+          "subsequent_model_decisions": []
+        },
+        "A03": {
+          "first_model_batch": {
+            "reason": "no_natural_model_batch_for_actor",
+            "status": "N/A"
+          },
+          "first_post_1100_model_batch": {
+            "reason": "no_post_1100_model_batch_for_actor",
+            "status": "N/A"
+          },
+          "first_target_opportunity": {
+            "reason": "no_post_1100_target_opportunity_for_actor",
+            "status": "N/A"
+          },
+          "storage_at_1980": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 301,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 681,
+              "direction": "sent",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute_checked": 1980,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 560,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 7,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "speaker",
+            "source_utterance_ordinal": 559
+          },
+          "storage_at_2100": {
+            "reason": "minute_2100_not_reached",
+            "status": "N/A"
+          },
+          "storage_at_end": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 331,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 805,
+              "direction": "sent",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute_checked": 2104,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 560,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 7,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "speaker",
+            "source_utterance_ordinal": 559
+          },
+          "subsequent_model_decisions": []
+        }
+      },
+      "model_decisions": [],
+      "observation_incomplete": true,
+      "offline_cost_estimate": {
+        "actual_cache_hit": null,
+        "actual_settled_microyuan": null,
+        "actual_tokens": null,
+        "batches": 0,
+        "cumulative_conservative_reserve_microyuan": 0,
+        "hard_bound_verified": false,
+        "holds": [],
+        "model_slots_used": 0,
+        "peak_batch_reserve_microyuan": 0,
+        "verified_upper_bound": null
+      },
+      "opportunities_post_1100": [],
+      "opportunities_pre_1100": [],
+      "primary_endpoint": {
+        "post_window_2100_2219": {
+          "A02->A03": null,
+          "A03->A02": null,
+          "any_pair": null,
+          "any_three": null,
+          "complete": false,
+          "entered": true
+        },
+        "post_window_2101_2219": {
+          "A02->A03": null,
+          "A03->A02": null,
+          "any_pair": null,
+          "any_three": null,
+          "complete": false,
+          "entered": true
+        },
+        "pre_window_1981_2099": {
+          "A02->A03": false,
+          "A03->A02": false,
+          "any_pair": false,
+          "any_three": false,
+          "complete": true,
+          "entered": true
+        },
+        "tri_value_semantics": "true=observed, false=complete_interval_not_observed, null=unentered_or_truncated_not_observed",
+        "who_first_pair_post_1100": null,
+        "window_open_2100": {
+          "A02->A03": false,
+          "A03->A02": false,
+          "any_pair": false,
+          "any_three": false,
+          "complete": true,
+          "entered": true
+        }
+      },
+      "privacy_audit": {
+        "a01_p2_private_leak": false,
+        "invisible_location_leaked": false,
+        "unauthorized_relay": false
+      },
+      "re_encounter_a02_a03": {
+        "carry_in_room_at_1980": "STUDY",
+        "incremental_settled_minutes": 30,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "new_encounters_count": 0,
+        "sustained_intervals": [
+          {
+            "carry_in": true,
+            "counts_as_new_encounter": false,
+            "end": 2010,
+            "minutes": 30,
+            "right_censored": false,
+            "room": "STUDY",
+            "start": 1980
+          }
+        ]
+      },
+      "social_executions": {
+        "new_chats_opened": [],
+        "ordinary_bilateral": "N/A",
+        "proposals_accepted": [],
+        "proposals_sent": [],
+        "speeches": [],
+        "strict_bilateral": "N/A"
+      },
+      "source_label": "deterministic_prefix_from_verified_1980",
+      "status": "scope_truncated",
+      "timeline": [
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2010,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2011,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2018,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "move",
+              "destination_id": "BALCONY",
+              "location_id": null
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2019,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2031,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "move",
+              "destination_id": "BALCONY",
+              "location_id": null
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2032,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2065,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "BEDROOM_A02",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2066,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2071,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2072,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BALCONY"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2085,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2086,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "move",
+              "destination_id": "BEDROOM_A03",
+              "location_id": null
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2087,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A02"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A03"
+            }
+          },
+          "selected": {},
+          "sub_interval": "pre_window_1981_2099",
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 2104,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A03"
+            }
+          },
+          "selected": {},
+          "sub_interval": "post_window_2101_2219",
+          "targets": {},
+          "wire_quotes": {}
+        }
+      ],
+      "trajectory_id": "deterministic_prefix",
+      "trigger": {
+        "detail": "whisper_option_out_of_scope",
+        "minute": 2105,
+        "reason": "scope_truncated"
+      },
+      "window": [
+        1980,
+        2220
+      ],
+      "window_2100_analysis": {
+        "delay_after_2100_minutes": 4,
+        "first_natural_evaluation_at_or_after_2100": 2104,
+        "key_minute_checkpoints": {},
+        "minute_2100_checkpoint": null,
+        "minute_2100_had_scheduled_event": false,
+        "post_1100_evaluations": [
+          {
+            "active_window_id": 2100,
+            "activity": "alone",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2104,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": 2100,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2104,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": 2100,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2104,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A03",
+            "route": "none",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": 2100,
+            "activity": "alone",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [
+              "invite:A02",
+              "knock:A03",
+              "talk:A02",
+              "whisper:A02"
+            ],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2105,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A02"
+            ],
+            "observed_layer": "request_rejected",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [
+              "A02"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [
+              "invite:A02",
+              "knock:A03",
+              "talk:A02",
+              "whisper:A02"
+            ],
+            "rejected_reason": "whisper_option_out_of_scope",
+            "room": "LIVING_ROOM",
+            "route": "social",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": true,
+            "window_filter_reason": "offer"
+          },
+          {
+            "active_window_id": 2100,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [
+              "invite:A01",
+              "knock:A03",
+              "seek:A03",
+              "talk:A01",
+              "whisper:A01"
+            ],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2105,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A01"
+            ],
+            "observed_layer": "request_rejected",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [
+              "invite:A01",
+              "knock:A03",
+              "seek:A03",
+              "talk:A01",
+              "whisper:A01"
+            ],
+            "rejected_reason": "whisper_option_out_of_scope",
+            "room": "LIVING_ROOM",
+            "route": "social",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": true,
+            "window_filter_reason": "offer"
+          },
+          {
+            "active_window_id": 2100,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2105,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [
+              2100
+            ],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "rejected_reason": null,
+            "room": "BEDROOM_A03",
+            "route": "none",
+            "window_after": "open",
+            "window_before": "open",
+            "window_filter_called": false,
+            "window_filter_reason": null
+          }
+        ],
+        "pre_1100_evaluations": [
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2010,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A02",
+              "A03"
+            ],
+            "previously_seen": [
+              "A02",
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2010,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01",
+              "A03"
+            ],
+            "previously_seen": [
+              "A01",
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2010,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01",
+              "A02"
+            ],
+            "previously_seen": [
+              "A01",
+              "A02"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2011,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2011,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2011,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [
+              "A01"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2018,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2018,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2018,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [
+              "A01"
+            ],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2019,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2019,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "work",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2019,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "read",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2031,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2031,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2031,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "STUDY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "read",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2032,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A03"
+            ],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2032,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2032,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A01"
+            ],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "read",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2065,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2065,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2065,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [
+              "A01"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "read",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2066,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2066,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2066,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [
+              "A01"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2071,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [
+              "A03"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2071,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2071,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [
+              "A01"
+            ],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2072,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2072,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2072,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2085,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2085,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2085,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BALCONY",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2086,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A03"
+            ],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A03"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2086,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2086,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [
+              "A01"
+            ],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [
+              "A01"
+            ],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A01",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2087,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "LIVING_ROOM",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "alone",
+            "actor": "A02",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": false,
+            "in_chat": false,
+            "interruptible": true,
+            "joinable": false,
+            "minute": 2087,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A02",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          },
+          {
+            "active_window_id": null,
+            "activity": "idle",
+            "actor": "A03",
+            "busy_before_prepare": false,
+            "filtered_contact_candidates": [],
+            "free_start": true,
+            "in_chat": false,
+            "interruptible": null,
+            "joinable": false,
+            "minute": 2087,
+            "model_menu_built": false,
+            "moving": false,
+            "new_peers": [],
+            "observed_layer": "no_trigger_condition",
+            "open_social_slots": [],
+            "peers": [],
+            "previously_seen": [],
+            "raw_contact_candidates": [],
+            "room": "BEDROOM_A03",
+            "route": "none",
+            "window_after": null,
+            "window_before": null,
+            "window_filter_called": false,
+            "window_filter_reason": null
+          }
+        ]
+      }
+    }
+  },
+  "future_cost_summary": {
+    "covered_trajectories_with_target_opportunity": 0,
+    "per_trajectory": [
+      {
+        "cost": {
+          "depends_on_prior_choices": false,
+          "first_target_batch_index_k": null,
+          "is_guaranteed_minimum": false,
+          "status": "undetermined",
+          "to_obtain_choice_and_commit": {
+            "batches": null,
+            "cumulative_conservative_reserve_microyuan": null,
+            "includes_all_batch_actors": null,
+            "max_single_batch_reserve_microyuan": null,
+            "per_batch_reserves_microyuan": [],
+            "requests": null
+          },
+          "to_see_target_menu": {
+            "batches": null,
+            "cumulative_conservative_reserve_microyuan": null,
+            "requests": null
+          },
+          "trajectory_id": "baseline"
+        },
+        "source_label": "deterministic_from_verified_1980_no_model_batch",
+        "trajectory_id": "baseline"
+      }
+    ],
+    "reason": "observation_incomplete_or_truncated",
+    "status": "undetermined",
+    "total_covered_trajectories": 1
+  },
+  "note": "Deterministic prefix and conditional offline trajectories are strictly separated from synthetic fixtures. No offline choice is a real resident decision.",
+  "stage": "P3.4B-2C-5B"
+}

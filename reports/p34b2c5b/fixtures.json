@@ -1,0 +1,245 @@
+{
+  "cases": {
+    "a01_gets_opportunity_first": {
+      "counts_for_a02_a03_pair": false,
+      "first_any_three_actor": "A01",
+      "name": "a01_gets_opportunity_first",
+      "passed": true,
+      "synthetic_fixture": true,
+      "target": "A02"
+    },
+    "already_co_present_no_new_trigger": {
+      "layer": "no_trigger_condition",
+      "name": "already_co_present_no_new_trigger",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "bilateral_simultaneous_opportunity": {
+      "name": "bilateral_simultaneous_opportunity",
+      "passed": true,
+      "synthetic_fixture": true,
+      "who_first": "simultaneous"
+    },
+    "carry_in_continuous_co_presence": {
+      "interval": {
+        "carry_in": true,
+        "counts_as_new_encounter": false,
+        "end": 2220,
+        "minutes": 240,
+        "right_censored": true,
+        "room": "STUDY",
+        "start": 1980
+      },
+      "name": "carry_in_continuous_co_presence",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "corrupted_history_evidence": {
+      "name": "corrupted_history_evidence",
+      "passed": true,
+      "returns_blocked": true,
+      "synthetic_fixture": true,
+      "temp_copy_only": true
+    },
+    "first_batch_already_has_opportunity": {
+      "cost": {
+        "depends_on_prior_choices": false,
+        "first_target_batch_actors": [
+          "A02",
+          "A03"
+        ],
+        "first_target_batch_index_k": 1,
+        "first_target_batch_minute": 2110,
+        "is_guaranteed_minimum": true,
+        "note": "Deterministic first-batch opportunity (no prior model choice dependency).",
+        "status": "computed_conditional_on_covered_trajectory",
+        "to_obtain_choice_and_commit": {
+          "batches": 1,
+          "cumulative_conservative_reserve_microyuan": 38000,
+          "includes_all_batch_actors": true,
+          "max_single_batch_reserve_microyuan": 38000,
+          "per_batch_reserves_microyuan": [
+            38000
+          ],
+          "requests": 2
+        },
+        "to_see_target_menu": {
+          "batches": 0,
+          "cumulative_conservative_reserve_microyuan": 0,
+          "requests": 0
+        },
+        "trajectory_id": "syn_first_batch"
+      },
+      "name": "first_batch_already_has_opportunity",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "local_options_only": {
+      "layer": "local_decision_only",
+      "model_slots": 0,
+      "name": "local_options_only",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "memory_in_store_not_in_request": {
+      "in_final_episodes": false,
+      "name": "memory_in_store_not_in_request",
+      "passed": true,
+      "raw_episode_present": true,
+      "synthetic_fixture": true,
+      "trimmed_out": true
+    },
+    "minute_2100_no_scheduled_event": {
+      "delay_minutes": 14,
+      "first_eval_after": 2114,
+      "had_2100": false,
+      "name": "minute_2100_no_scheduled_event",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "opportunity_depends_on_prior_choice": {
+      "cost": {
+        "depends_on_prior_choices": true,
+        "first_target_batch_actors": [
+          "A02",
+          "A03"
+        ],
+        "first_target_batch_index_k": 2,
+        "first_target_batch_minute": 2120,
+        "is_guaranteed_minimum": false,
+        "note": "Conditional on covered trajectory prior offline choices; NOT a guaranteed minimum cost.",
+        "status": "computed_conditional_on_covered_trajectory",
+        "to_obtain_choice_and_commit": {
+          "batches": 2,
+          "cumulative_conservative_reserve_microyuan": 57500,
+          "includes_all_batch_actors": true,
+          "max_single_batch_reserve_microyuan": 39500,
+          "per_batch_reserves_microyuan": [
+            18000,
+            39500
+          ],
+          "requests": 3
+        },
+        "to_see_target_menu": {
+          "batches": 1,
+          "cumulative_conservative_reserve_microyuan": 18000,
+          "requests": 1
+        },
+        "trajectory_id": "syn_dep"
+      },
+      "name": "opportunity_depends_on_prior_choice",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "privacy_scope_exceeded": {
+      "current_4dr_7probes": {
+        "direct_whisper_to_private_rejected": true,
+        "direct_whisper_to_public_rejected": true,
+        "indirect_whisper_multihop_rejected": true,
+        "mixed_memory_public_retained_private_excluded": true,
+        "private_memory_retained": true,
+        "public_direct_relay_allowed": true,
+        "public_multihop_relay_allowed": true
+      },
+      "name": "privacy_scope_exceeded",
+      "passed": true,
+      "private_episode_blocked": true,
+      "private_relay_to_public": false,
+      "synthetic_fixture": true,
+      "whisper_option_blocked": true
+    },
+    "target_lost_after_serialization": {
+      "counted_as_opportunity": false,
+      "name": "target_lost_after_serialization",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "truncation_before_and_after_opportunity": {
+      "name": "truncation_before_and_after_opportunity",
+      "passed": true,
+      "synthetic_fixture": true,
+      "truncated_after_confirmed_opportunity": true,
+      "truncated_before_opportunity": null,
+      "unentered_sub_interval": null
+    },
+    "whole_batch_slot_shortfall": {
+      "candidate_menu_stored_separately": true,
+      "name": "whole_batch_slot_shortfall",
+      "partial_commit": false,
+      "passed": true,
+      "stopped_before_dispatch": true,
+      "synthetic_fixture": true
+    },
+    "window_already_spent": {
+      "layer": "window_spent",
+      "name": "window_already_spent",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "window_just_opened_can_initiate": {
+      "has_direct_invitation": true,
+      "name": "window_just_opened_can_initiate",
+      "passed": true,
+      "slots": [
+        2100
+      ],
+      "synthetic_fixture": true
+    }
+  },
+  "counterexamples": {
+    "all_passed": true,
+    "counterexample_1_post_window_no_opp": {
+      "earliest_blocking_layer": "no_trigger_condition",
+      "evidence_basis": "derived_directly_from_recorded_post_1100_evaluations",
+      "first_pair_evaluation_minute": 2115,
+      "observed_layers_post_1100": [
+        "no_trigger_condition"
+      ],
+      "post_1100_evaluation_count": 1,
+      "status": "no_opportunity_observed"
+    },
+    "counterexample_2_opp_observed": {
+      "bottleneck": {
+        "earliest_blocking_layer": null,
+        "evidence_basis": "observed_legal_active_contact_menu_in_post_window",
+        "post_1100_evaluation_count": 1,
+        "status": "opportunity_observed"
+      },
+      "cost_status": "computed_conditional_on_covered_trajectory"
+    },
+    "counterexample_3_early_truncation": {
+      "bottleneck": {
+        "earliest_blocking_layer": "dispatch_cap",
+        "evidence_basis": "observation_incomplete_or_truncated",
+        "post_1100_evaluation_count": 0,
+        "status": "truncated_before_observation_complete"
+      },
+      "cost_status": "undetermined"
+    },
+    "counterexample_4_evidence_mismatch": {
+      "all_gates_passed": false,
+      "engineering_status": "BLOCKED",
+      "failed_gates": [
+        "matched_5a_1980"
+      ],
+      "gates": {
+        "matched_5a_1980": false,
+        "two_process_replay": true,
+        "verified_4er": true
+      }
+    }
+  },
+  "httpx_socks_proxy_isolation": {
+    "dummy_socks_proxy_set": true,
+    "network_sentinel_raised_offline": true,
+    "offline_exit_fail_closed": true,
+    "passed": true,
+    "trust_env_false_used": true
+  },
+  "key_reads": 0,
+  "mode": "synthetic_fixtures_only",
+  "outbound": 0,
+  "passed": 16,
+  "stage": "P3.4B-2C-5B",
+  "total": 16
+}
