@@ -1,0 +1,254 @@
+{
+  "branches": [
+    {
+      "action": {
+        "choice": "postpone",
+        "goal": "alone",
+        "room": "KITCHEN_DINING"
+      },
+      "destination": "KITCHEN_DINING",
+      "direct_talk_option_a02_to_a03": false,
+      "direct_talk_source": null,
+      "moved": true,
+      "next_actors": [],
+      "next_boundary_minute": null,
+      "next_menu_summary": {},
+      "next_quotes": {},
+      "next_reasons": {},
+      "no_talk_reason": "no_re_encounter_a02_a03_never_co_present_through_1860",
+      "pick": 1,
+      "re_encounter": false,
+      "re_encounter_minute": null,
+      "re_encounter_room": null,
+      "real_target": null,
+      "stop_status": "complete",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 3
+    },
+    {
+      "action": {
+        "choice": "postpone",
+        "goal": "alone",
+        "room": "LIVING_ROOM"
+      },
+      "destination": "LIVING_ROOM",
+      "direct_talk_option_a02_to_a03": true,
+      "direct_talk_source": "arrival_review_supplement",
+      "moved": true,
+      "next_actors": [
+        "A02"
+      ],
+      "next_boundary_minute": 1305,
+      "next_menu_summary": {
+        "A02": [
+          [
+            1,
+            "continue",
+            null,
+            "alone",
+            "LIVING_ROOM"
+          ],
+          [
+            2,
+            "talk",
+            "A03",
+            null,
+            "LIVING_ROOM"
+          ]
+        ]
+      },
+      "next_quotes": {
+        "A02": {
+          "estimated_cost": 17508,
+          "input_estimate": 7730,
+          "wire_bytes": 3353
+        }
+      },
+      "next_reasons": {
+        "A02": [
+          "arrival_review"
+        ]
+      },
+      "no_talk_reason": null,
+      "pick": 2,
+      "re_encounter": true,
+      "re_encounter_minute": 1305,
+      "re_encounter_room": "LIVING_ROOM",
+      "real_target": null,
+      "stop_status": "next_boundary",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 1
+    },
+    {
+      "action": {
+        "choice": "continue",
+        "goal": "read",
+        "room": "GARDEN"
+      },
+      "destination": "GARDEN",
+      "direct_talk_option_a02_to_a03": false,
+      "direct_talk_source": null,
+      "moved": false,
+      "next_actors": [],
+      "next_boundary_minute": null,
+      "next_menu_summary": {},
+      "next_quotes": {},
+      "next_reasons": {},
+      "no_talk_reason": "no_re_encounter_a02_a03_never_co_present_through_1860",
+      "pick": 3,
+      "re_encounter": false,
+      "re_encounter_minute": null,
+      "re_encounter_room": null,
+      "real_target": null,
+      "stop_status": "complete",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 1
+    },
+    {
+      "action": {
+        "choice": "seek",
+        "goal": null,
+        "room": "LIVING_ROOM"
+      },
+      "destination": "LIVING_ROOM",
+      "direct_talk_option_a02_to_a03": true,
+      "direct_talk_source": "arrival_review_supplement",
+      "moved": true,
+      "next_actors": [
+        "A02"
+      ],
+      "next_boundary_minute": 1305,
+      "next_menu_summary": {
+        "A02": [
+          [
+            1,
+            "continue",
+            null,
+            "read",
+            "GARDEN"
+          ],
+          [
+            2,
+            "talk",
+            "A03",
+            null,
+            "LIVING_ROOM"
+          ]
+        ]
+      },
+      "next_quotes": {
+        "A02": {
+          "estimated_cost": 17156,
+          "input_estimate": 7554,
+          "wire_bytes": 3265
+        }
+      },
+      "next_reasons": {
+        "A02": [
+          "arrival_review"
+        ]
+      },
+      "no_talk_reason": null,
+      "pick": 4,
+      "re_encounter": true,
+      "re_encounter_minute": 1305,
+      "re_encounter_room": "LIVING_ROOM",
+      "real_target": "A01",
+      "stop_status": "next_boundary",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 1
+    },
+    {
+      "action": {
+        "choice": "postpone",
+        "goal": "alone",
+        "room": "BALCONY"
+      },
+      "destination": "BALCONY",
+      "direct_talk_option_a02_to_a03": false,
+      "direct_talk_source": null,
+      "moved": true,
+      "next_actors": [],
+      "next_boundary_minute": null,
+      "next_menu_summary": {},
+      "next_quotes": {},
+      "next_reasons": {},
+      "no_talk_reason": "no_re_encounter_a02_a03_never_co_present_through_1860",
+      "pick": 5,
+      "re_encounter": false,
+      "re_encounter_minute": null,
+      "re_encounter_room": null,
+      "real_target": null,
+      "stop_status": "complete",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 3
+    },
+    {
+      "action": {
+        "choice": "postpone",
+        "goal": "alone",
+        "room": "GARDEN"
+      },
+      "destination": "GARDEN",
+      "direct_talk_option_a02_to_a03": false,
+      "direct_talk_source": null,
+      "moved": false,
+      "next_actors": [],
+      "next_boundary_minute": null,
+      "next_menu_summary": {},
+      "next_quotes": {},
+      "next_reasons": {},
+      "no_talk_reason": "no_re_encounter_a02_a03_never_co_present_through_1860",
+      "pick": 6,
+      "re_encounter": false,
+      "re_encounter_minute": null,
+      "re_encounter_room": null,
+      "real_target": null,
+      "stop_status": "complete",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 2
+    },
+    {
+      "action": {
+        "choice": "postpone",
+        "goal": "alone",
+        "room": "STUDY"
+      },
+      "destination": "STUDY",
+      "direct_talk_option_a02_to_a03": false,
+      "direct_talk_source": null,
+      "moved": true,
+      "next_actors": [],
+      "next_boundary_minute": null,
+      "next_menu_summary": {},
+      "next_quotes": {},
+      "next_reasons": {},
+      "no_talk_reason": "no_re_encounter_a02_a03_never_co_present_through_1860",
+      "pick": 7,
+      "re_encounter": false,
+      "re_encounter_minute": null,
+      "re_encounter_room": null,
+      "real_target": null,
+      "stop_status": "complete",
+      "target_blocks_after_1301": [],
+      "window_events_after_1301": 3
+    }
+  ],
+  "first_1304_quote": {
+    "estimated_cost": 19280,
+    "input_estimate": 8616,
+    "model": "deepseek-flash",
+    "output_limit": 256,
+    "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+    "sha256": "a88beff557a7914359480f4b4f7e5b88f5625ce711045216d7259871731ab993",
+    "verified_upper_bound": null,
+    "wire_bytes": 3796
+  },
+  "matches_prior_4e_branches": true,
+  "note": "Offline deterministic verification of all 7 legal 1304 display picks from the same frozen 1301 handoff. Not a probability sample; never pre-selects live opening.",
+  "outbound": 0,
+  "paid": 0,
+  "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+  "review_digest": "c4dbb939f3373adf8bea102d77a04014043faeacc2d1984021aaac64e6f218bd",
+  "stage": "P3.4B-2C-4E-R"
+}

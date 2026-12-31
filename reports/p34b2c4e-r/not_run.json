@@ -1,0 +1,36 @@
+{
+  "attempts": null,
+  "booked": 0,
+  "confirmed_end": null,
+  "first_new_conversation": {
+    "ordinary_bilateral": null,
+    "strict_bilateral": null
+  },
+  "key_reads": 0,
+  "max_dispatches": 12,
+  "memory_visibility": {
+    "A02": {
+      "first_legal_decision": null,
+      "first_peer_facing_decision": null
+    },
+    "A03": {
+      "first_legal_decision": null,
+      "first_peer_facing_decision": null
+    }
+  },
+  "outbound": 0,
+  "paid_calls": 0,
+  "peak_estimate": null,
+  "re_encounter": null,
+  "real": false,
+  "real_reserve_microyuan": 0,
+  "sealed": null,
+  "stage": "P3.4B-2C-4E-R",
+  "stage_limit_microyuan": 240000,
+  "status": "not_run",
+  "supplier_debit": null,
+  "time_estimate": null,
+  "unknown": null,
+  "usage": null,
+  "wire_calls": 0
+}

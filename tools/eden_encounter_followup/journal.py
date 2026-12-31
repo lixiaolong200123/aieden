@@ -22,7 +22,7 @@ from .history import PAST_4E, PAST_BEFORE_4DR, SETTLED_4DR
 
 PAST = PAST_4E  # 287623
 LIMIT = 240000
-MAX_DISPATCHES = 10
+MAX_DISPATCHES = 12
 PROJECT_LIMIT = 1000000
 DAILY_LIMIT = 1000000
 START_BALANCE = PROJECT_LIMIT - PAST  # 712377
@@ -253,6 +253,7 @@ class Trial:
             }
             raise Halt("budget")
         if self.replay and self.saved[len(self.events)]["kind"] == "stop":
+            self.trigger = {"minute": t, "reason": "guard"}
             raise Halt("guard")
         try:
             self.guard()
@@ -282,10 +283,11 @@ class Trial:
                 n = len(decoded)
                 key = digest([self.binding, binding, a, slot])
 
-                def guard(r=r, q=q, remaining=remaining):
+                def guard(r=r, q=q, remaining=remaining, slot=slot):
                     try:
                         self.guard()
                     except Exception as exc:
+                        self.trigger = {"minute": t, "slot": slot, "reason": "guard"}
                         raise Halt("guard") from exc
                     self.check()
                     require(
@@ -311,6 +313,7 @@ class Trial:
                         guard()
                     except Halt:
                         self.record("cancel", slot=slot)
+                        self.trigger = {"minute": t, "slot": slot, "reason": "guard"}
                         raise
 
                 if self.replay:
@@ -318,10 +321,12 @@ class Trial:
                         len(self.saved) <= len(self.events)
                         or self.saved[len(self.events)]["kind"] != "dispatch"
                     ):
+                        self.trigger = {"minute": t, "slot": slot, "reason": "guard"}
                         raise Halt("guard")
                     sent(key)
                     if self.saved[len(self.events)]["kind"] == "cancel":
                         self.record("cancel", slot=slot)
+                        self.trigger = {"minute": t, "slot": slot, "reason": "guard"}
                         raise Halt("guard")
                 elif self.simulate:
                     sent(key)
@@ -338,6 +343,11 @@ class Trial:
                                 raise
                             if self.events[-1]["kind"] == "dispatch":
                                 self.record("cancel", slot=slot)
+                            self.trigger = {
+                                "minute": t,
+                                "slot": slot,
+                                "reason": "guard",
+                            }
                             raise Halt("guard") from exc
                         facts = {
                             "error": "timeout"
@@ -402,6 +412,7 @@ class Trial:
                     raise Halt(bill["error"])
                 self.valid += 1
                 if self.replay and self.saved[len(self.events)]["kind"] == "stop":
+                    self.trigger = {"minute": t, "slot": slot, "reason": "guard"}
                     raise Halt("guard")
                 result[a] = bill["pick"]
                 guard(remaining=remaining)

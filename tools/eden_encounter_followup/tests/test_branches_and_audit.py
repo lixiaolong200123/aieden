@@ -114,15 +114,19 @@ def test_seven_branches_and_full_trajectories():
         assert t_bi3["first_new_conversation"]["strict_bilateral"] is True
         assert t_bi3["first_new_conversation"]["ordinary_bilateral"] is True
 
-        t_cap10 = trajs["pick2_talk_bilateral_4turn_cap10"]
+        t_cap10 = trajs["pick2_talk_bilateral_4turn_counterfactual_cap10"]
         assert t_cap10["status"] == "dispatch_cap"
         assert t_cap10["attempts"] == 10
         assert t_cap10["last_committed_minute"] == 1309
         assert t_cap10["first_new_conversation"]["strict_bilateral"] is None
+        assert t_cap10["first_new_conversation"]["ordinary_bilateral"] is None
 
-        t_cap12 = trajs["pick2_talk_bilateral_4turn_sensitivity_cap12"]
+        t_cap12 = trajs["pick2_talk_bilateral_4turn_default_cap12"]
         assert t_cap12["status"] == "complete"
+        assert t_cap12["max_dispatches"] == 12
+        assert t_cap12["batches"] == 7
         assert t_cap12["attempts"] == 12
+        assert t_cap12["last_committed_minute"] == 1860
         assert t_cap12["first_new_conversation"]["strict_bilateral"] is True
         assert t_cap12["first_new_conversation"]["ordinary_bilateral"] is True
 

@@ -1,8 +1,11 @@
-"""Tests for 4E independent historical verifier, version locks, and 1301 handoff."""
+"""Tests for 4E-R independent historical verifier, version locks, lease, and 1301 handoff."""
 
+import os
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
+from eden.p33br_budget import exclusive
 from eden.pilot import offline
 
 from tools.eden_effects_trial import ledger as disk
@@ -20,22 +23,82 @@ def _host_available():
 HOST_AVAILABLE = _host_available()
 
 
-def test_allowed_4e_paths_strict():
-    assert history.allowed_4e_path("tools/eden_encounter_followup/history.py")
-    assert history.allowed_4e_path("reports/p34b2c4e/design.json")
-    assert history.allowed_4e_path("docs/P3_4B2C4E_PROTOCOL.md")
-    assert history.allowed_4e_path("docs/P3_4B2C4E_VALIDATION.md")
-    # Protected areas must NEVER be allowed
-    assert not history.allowed_4e_path("eden-server/src/eden/social.py")
-    assert not history.allowed_4e_path("tools/eden_dialogue_trial/control.py")
-    assert not history.allowed_4e_path("reports/p34b2c4d-r/live_summary.json")
-    assert not history.allowed_4e_path("docs/P3_4B2C4D_R_LIVE_REPORT.md")
-    assert not history.allowed_4e_path("configs/default.yaml")
+def test_allowed_4er_paths_strict():
+    assert history.allowed_4er_path("tools/eden_encounter_followup/history.py")
+    assert history.allowed_4er_path("reports/p34b2c4e-r/design.json")
+    assert history.allowed_4er_path("docs/P3_4B2C4E_R_PROTOCOL.md")
+    assert history.allowed_4er_path("docs/P3_4B2C4E_R_VALIDATION.md")
+    # Original 4E docs/reports and protected areas must NEVER be allowed in 4E-R
+    assert not history.allowed_4er_path("docs/P3_4B2C4E_PROTOCOL.md")
+    assert not history.allowed_4er_path("docs/P3_4B2C4E_VALIDATION.md")
+    assert not history.allowed_4er_path("reports/p34b2c4e/design.json")
+    assert not history.allowed_4er_path("eden-server/src/eden/social.py")
+    assert not history.allowed_4er_path("tools/eden_dialogue_trial/control.py")
+    assert not history.allowed_4er_path("reports/p34b2c4d-r/live_summary.json")
+    assert not history.allowed_4er_path("docs/P3_4B2C4D_R_LIVE_REPORT.md")
+    assert not history.allowed_4er_path("configs/default.yaml")
+
+
+def test_temp_lock_reproduction_and_lease_rejection(tmp_path):
+    """Prove real OS flock fails on nested open, succeeds after release, and lease fails closed."""
+    first = tmp_path / "stage"
+    init_file = first.with_suffix(".initialized")
+    init_file.write_text("temp-lock-fixture\n")
+    os.chmod(init_file, 0o600)
+    fake_prefix = SimpleNamespace(first=first, unchanged=lambda: True)
+
+    with exclusive(fake_prefix) as handle:
+        assert not handle.closed
+        with pytest.raises(BlockingIOError), exclusive(fake_prefix):
+            pass
+
+    # After release, re-acquire succeeds
+    with exclusive(fake_prefix) as handle2:
+        assert not handle2.closed
+
+    # Forged token or non-lease object rejected
+    with pytest.raises(Exception):  # noqa: B017
+        history.ProjectLockLease(object(), fake_prefix, None, init_file, (0, 0))
+    with pytest.raises(Exception), history.read_host_evidence(True):  # noqa: B017
+        pass
+    with pytest.raises(Exception), history.read_host_evidence(None):  # noqa: B017
+        pass
+
+    # Scope exit invalidates lease; replaced lock file inode invalidates lease
+    with patch.object(history.pilot_local, "directory", return_value=first):
+        with history.project_lock(fake_prefix) as lease:
+            assert lease.verify() is True
+            # Wrong PID fails
+            saved_pid = lease.owner_pid
+            lease.owner_pid = saved_pid + 999999
+            with pytest.raises(Exception):  # noqa: B017
+                lease.verify()
+            lease.owner_pid = saved_pid
+
+            # Drifted prefix fails
+            fake_prefix.unchanged = lambda: False
+            with pytest.raises(Exception):  # noqa: B017
+                lease.verify()
+            fake_prefix.unchanged = lambda: True
+
+            # Replaced lock file (new inode) fails
+            replacement = tmp_path / "replacement"
+            replacement.write_text("new-inode\n")
+            os.chmod(replacement, 0o600)
+            os.replace(replacement, init_file)
+            with pytest.raises(Exception):  # noqa: B017
+                lease.verify()
+
+        # Exited scope always fails
+        assert lease.active is False
+        with pytest.raises(Exception):  # noqa: B017
+            lease.verify()
 
 
 def test_git_lineage_and_isolated_4dr_code():
     with offline():
         lin = history.verify_git_lineage()
+        assert lin["base_4e"] == history.BASE_4E
         assert lin["report_4dr"] == history.REPORT_4DR
         assert lin["release_4dr"] == history.RELEASE_4DR
         assert lin["base_4d"] == history.BASE_4D
@@ -52,7 +115,14 @@ def test_git_lineage_and_isolated_4dr_code():
 
 def test_missing_originals_returns_incomplete(tmp_path):
     missing_dir = tmp_path / "nonexistent"
+    fake_first = tmp_path / "stage"
+    init_file = fake_first.with_suffix(".initialized")
+    init_file.write_text("lock\n")
+    os.chmod(init_file, 0o600)
+    fake_prefix = SimpleNamespace(first=fake_first, unchanged=lambda: True)
     with (
+        patch.object(history.pilot_local, "directory", return_value=fake_first),
+        patch.object(history, "Prefix", return_value=fake_prefix),
         patch.object(history.c4d, "directory", return_value=missing_dir),
         pytest.raises(history.Incomplete),
         history.host_evidence_lock(),
@@ -74,7 +144,6 @@ def test_tampered_4dr_ledger_rejected(tmp_path):
 
 
 def test_reused_old_answer_or_wrong_branch_rejected():
-    # Verify anchor checker rejects non-1304 or tampered state
     with pytest.raises(Exception):  # noqa: B017
         menu.verify_first_1304_anchors(None, None, {}, {}, {})
 
@@ -103,7 +172,6 @@ def test_host_history_verification_and_double_1301_handoff():
         assert hist["evidence_boundary"]["original_seal_verified"] is False
         assert hist["evidence_boundary"]["official_replay_passed"] is False
 
-        # Double rebuild in-process + 1304 anchor verification
         runs = []
         for _ in range(2):
 
@@ -135,7 +203,6 @@ def test_host_history_verification_and_double_1301_handoff():
         assert first["menu"][3]["choice"] == "seek"
         assert first["menu"][3]["target"] == "A01"
 
-        # Two independent processes produce identical 1301 & 1304 digests
         two_proc = history.verify_two_process_handoff()
         assert two_proc["exact_match"] is True
         assert two_proc["point_1301"] == runs[0]["point_1301"]

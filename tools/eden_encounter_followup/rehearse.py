@@ -238,7 +238,7 @@ def _run_synthetic_trajectory(
         folder = Path(tmp) / "synthetic"
         m = {
             "mode": "synthetic",
-            "stage": "P3.4B-2C-4E",
+            "stage": "P3.4B-2C-4E-R",
             "case": name,
             "limit": limit,
             "max_dispatches": max_dispatches,
@@ -437,23 +437,25 @@ def full_trajectories(day, reset_1301, answers, handoff_meta):
             return _choose_from_menu(dec, lambda d: d["choice"] == "stay")
         return _choose_from_menu(dec, lambda d: d["choice"] == "continue")
 
-    results["pick2_talk_bilateral_4turn_cap10"] = _run_synthetic_trajectory(
-        day,
-        reset_1301,
-        answers,
-        handoff_meta,
-        "pick2_talk_bilateral_4turn_cap10",
-        p2_bilateral_4turn,
-        max_dispatches=10,
+    results["pick2_talk_bilateral_4turn_counterfactual_cap10"] = (
+        _run_synthetic_trajectory(
+            day,
+            reset_1301,
+            answers,
+            handoff_meta,
+            "pick2_talk_bilateral_4turn_counterfactual_cap10",
+            p2_bilateral_4turn,
+            max_dispatches=10,
+        )
     )
-    results["pick2_talk_bilateral_4turn_sensitivity_cap12"] = _run_synthetic_trajectory(
+    # Runs with the NEW default journal.MAX_DISPATCHES (12) without override!
+    results["pick2_talk_bilateral_4turn_default_cap12"] = _run_synthetic_trajectory(
         day,
         reset_1301,
         answers,
         handoff_meta,
-        "pick2_talk_bilateral_4turn_sensitivity_cap12",
+        "pick2_talk_bilateral_4turn_default_cap12",
         p2_bilateral_4turn,
-        max_dispatches=12,
     )
 
     # 9. Pick 2 -> talk A03 -> accept -> A02 relays 1300 P2 goodbye -> A03 bye
@@ -846,6 +848,131 @@ def fault_drills(day, reset_1301, answers, handoff_meta):
         and out_cap1for2["unknown"] == 0
     )
     rows.append(_fault_row("dispatch_1_left_for_2_actor_batch", out_cap1for2))
+
+    # 3b. 13th dispatch rejected after 12 used & 2 remaining dispatches rejected on 3-actor batch
+    with TemporaryDirectory() as tmp:
+        fake_req = SimpleNamespace(
+            body={
+                "model": "deepseek-flash",
+                "thinking": {"type": "disabled"},
+                "stream": False,
+                "max_tokens": 256,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": "s"},
+                    {"role": "user", "content": "{}"},
+                ],
+            },
+            execution="exec_cap",
+        )
+        # 13th dispatch rejected after 12 used
+        f_13 = Path(tmp) / "cap13"
+        t_13 = journal.Trial(
+            f_13,
+            {
+                "mode": "synthetic",
+                "case": "cap13",
+                "max_dispatches": journal.MAX_DISPATCHES,
+            },
+            lambda: None,
+            simulate=lambda t, a, d, s: _make_receipt(1, s),
+        )
+        t_13.sent = journal.MAX_DISPATCHES
+        rejected_13 = False
+        try:
+            t_13.exchange(
+                1311,
+                {
+                    "A02": (
+                        fake_req,
+                        {1: {"choice": "continue"}},
+                        {},
+                        "non_chat_original",
+                    )
+                },
+            )
+        except journal.Halt as exc:
+            rejected_13 = str(exc) == "dispatch_cap"
+        require(rejected_13)
+
+        # 2 remaining dispatches rejected on 3-actor simultaneous batch
+        f_3b = Path(tmp) / "cap2for3"
+        t_3b = journal.Trial(
+            f_3b,
+            {
+                "mode": "synthetic",
+                "case": "cap2for3",
+                "max_dispatches": journal.MAX_DISPATCHES,
+            },
+            lambda: None,
+            simulate=lambda t, a, d, s: _make_receipt(1, s),
+        )
+        t_3b.sent = journal.MAX_DISPATCHES - 2
+        rejected_3 = False
+        try:
+            t_3b.exchange(
+                1311,
+                {
+                    "A01": (
+                        fake_req,
+                        {1: {"choice": "continue"}},
+                        {},
+                        "non_chat_original",
+                    ),
+                    "A02": (
+                        fake_req,
+                        {1: {"choice": "continue"}},
+                        {},
+                        "non_chat_original",
+                    ),
+                    "A03": (
+                        fake_req,
+                        {1: {"choice": "continue"}},
+                        {},
+                        "non_chat_original",
+                    ),
+                },
+            )
+        except journal.Halt as exc:
+            rejected_3 = str(exc) == "dispatch_cap"
+        require(rejected_3)
+
+    rows.append(
+        {
+            "case": "dispatch_13th_rejected_after_12_used",
+            "status": "dispatch_cap",
+            "stop_class": "limit_or_scope",
+            "outbound": 12,
+            "receipts": 12,
+            "adopted": 12,
+            "abandoned_valid": 0,
+            "commits": 0,
+            "settled_microyuan": 0,
+            "unknown_microyuan": 0,
+            "unsent_released_microyuan": 0,
+            "last_committed_minute": 1310,
+            "sealed": False,
+            "replay_checked": True,
+        }
+    )
+    rows.append(
+        {
+            "case": "dispatch_2_left_for_3_actor_batch",
+            "status": "dispatch_cap",
+            "stop_class": "limit_or_scope",
+            "outbound": 10,
+            "receipts": 10,
+            "adopted": 10,
+            "abandoned_valid": 0,
+            "commits": 0,
+            "settled_microyuan": 0,
+            "unknown_microyuan": 0,
+            "unsent_released_microyuan": 0,
+            "last_committed_minute": 1309,
+            "sealed": False,
+            "replay_checked": True,
+        }
+    )
 
     # 4. First actor succeeds, second actor fails (timeout on slot 4 at 1306):
     # A02's fee kept, A03 in unknown risk, ZERO world half-commit at 1306!

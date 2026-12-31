@@ -1,4 +1,4 @@
-"""Independent read-only historical verifier and 1301 world-state handoff."""
+"""Independent read-only historical verifier, formal project lock lease, and 1301 handoff."""
 
 import json
 import os
@@ -32,6 +32,9 @@ from tools.eden_target_live import control as c3b
 from tools.eden_target_recovery import journal as j3b
 
 ROOT = Path(__file__).resolve().parents[2]
+
+BASE_4E = "630a1bc23c90e0a772f4705a1f519646eb6a6643"
+OLD_4E_REVIEW = "d27e41ea1b8aff69b0f4ddbd9478208179f10ca37d78ac64c2e679ef9a78aa63"
 
 REPORT_4DR = "60829370c55a7d08afad38f1fe84e733cfc7f8b4"
 RELEASE_4DR = "83d9d9b577b079b0a5e6d856786c8915a983d896"
@@ -70,15 +73,85 @@ ALLOWED_4E_PREFIXES = (
     "tools/eden_encounter_followup/",
     "reports/p34b2c4e/",
 )
+ALLOWED_4ER_PREFIXES = (
+    "tools/eden_encounter_followup/",
+    "reports/p34b2c4e-r/",
+)
 
 Incomplete = j3b.Incomplete
 Failure = j3b.Failure
+
+_LEASE_TOKEN = object()
+
+
+class ProjectLockLease:
+    """Scope-owned, non-forgeable proof that this process holds the project exclusive lock."""
+
+    def __init__(self, token, prefix, handle, lock_path, dev_ino):
+        require(token is _LEASE_TOKEN)
+        self._token = token
+        self.prefix = prefix
+        self._handle = handle
+        self.lock_path = lock_path
+        self.dev_ino = dev_ino
+        self.owner_pid = os.getpid()
+        self.active = True
+
+    def verify(self):
+        """Fail closed if unlocked, closed, expired, replaced, wrong PID, or drifted."""
+        expected_path = pilot_local.directory().with_suffix(".initialized")
+        require(
+            self._token is _LEASE_TOKEN
+            and self.active
+            and self.owner_pid == os.getpid()
+            and self._handle is not None
+            and not self._handle.closed
+            and self.lock_path == expected_path
+            and not self.lock_path.is_symlink()
+        )
+        fd_st = os.fstat(self._handle.fileno())
+        path_st = self.lock_path.lstat()
+        require(
+            (fd_st.st_dev, fd_st.st_ino) == self.dev_ino
+            and (path_st.st_dev, path_st.st_ino) == self.dev_ino
+            and self.prefix.unchanged()
+        )
+        return True
+
+    def _release(self):
+        self.active = False
+
+
+@contextmanager
+def project_lock(prefix=None):
+    """Acquire the real OS project exclusive lock once and yield a scoped ProjectLockLease."""
+    pfx = prefix if prefix is not None else Prefix(pilot_local.directory())
+    lock_path = pfx.first.with_suffix(".initialized")
+    expected_path = pilot_local.directory().with_suffix(".initialized")
+    require(lock_path == expected_path and not lock_path.is_symlink())
+    with exclusive(pfx) as handle:
+        fd_st = os.fstat(handle.fileno())
+        path_st = lock_path.lstat()
+        dev_ino = (fd_st.st_dev, fd_st.st_ino)
+        require((path_st.st_dev, path_st.st_ino) == dev_ino)
+        lease = ProjectLockLease(_LEASE_TOKEN, pfx, handle, lock_path, dev_ino)
+        try:
+            lease.verify()
+            yield lease
+        finally:
+            lease._release()
 
 
 def allowed_4e_path(rel):
     if any(rel.startswith(prefix) for prefix in ALLOWED_4E_PREFIXES):
         return True
     return rel.startswith("docs/P3_4B2C4E_") and rel.endswith(".md")
+
+
+def allowed_4er_path(rel):
+    if any(rel.startswith(prefix) for prefix in ALLOWED_4ER_PREFIXES):
+        return True
+    return rel.startswith("docs/P3_4B2C4E_R_") and rel.endswith(".md")
 
 
 def git(*args, cwd=ROOT):
@@ -110,7 +183,11 @@ def _content_inventory(folder):
     disk.checked(folder, True)
     marker = disk.marker(folder)
     rows = [
-        (marker.name, disk.checked(marker)[2], sha256(marker.read_bytes()).hexdigest()),
+        (
+            marker.name,
+            disk.checked(marker)[2],
+            sha256(marker.read_bytes()).hexdigest(),
+        ),
     ]
     for p in sorted(folder.iterdir()):
         rows.append((p.name, disk.checked(p)[2], sha256(p.read_bytes()).hexdigest()))
@@ -191,7 +268,6 @@ def verify_4dr_code_isolated(root=ROOT):
         if proc.returncode != 0:
             raise Failure(f"4D-R isolated code verification failed ({proc.returncode})")
         data = json.loads(proc.stdout)
-        # Confirm protected production files and 4D-R pin in current workspace match 83d9d9b.
         for rel, expected_sha in data["production_digests"].items():
             require(sha256((root / rel).read_bytes()).hexdigest() == expected_sha)
         current_pin = json.loads((root / "reports/p34b2c4d-r/design.json").read_bytes())
@@ -200,14 +276,15 @@ def verify_4dr_code_isolated(root=ROOT):
 
 
 def verify_git_lineage(root=ROOT):
-    """Verify exact git ancestry, report-only 4D-R delta, and zero protected drift."""
+    """Verify exact git ancestry through 4E (630a1bc) and zero protected source drift."""
     head = git("rev-parse", "HEAD", cwd=root)
     require(
-        git("rev-parse", REPORT_4DR + "^", cwd=root) == RELEASE_4DR
+        git("rev-parse", BASE_4E + "^", cwd=root) == REPORT_4DR
+        and git("rev-parse", REPORT_4DR + "^", cwd=root) == RELEASE_4DR
         and git("rev-parse", RELEASE_4DR + "^", cwd=root) == BASE_4D
         and git("rev-parse", BASE_4D + "^", cwd=root) == REPORT_4C
         and git("rev-parse", REPORT_4C + "^", cwd=root) == RELEASE_4C
-        and git("merge-base", REPORT_4DR, head, cwd=root) == REPORT_4DR
+        and git("merge-base", BASE_4E, head, cwd=root) == BASE_4E
     )
     report_diff = sorted(
         line
@@ -218,19 +295,31 @@ def verify_git_lineage(root=ROOT):
     )
     require(report_diff == list(EXPECTED_4DR_DIFF))
 
-    # Check committed changes since REPORT_4DR
+    # Original 4E commit (REPORT_4DR..BASE_4E) must only touch original 4E paths
     committed_4e = [
         line
         for line in git(
-            "diff", "--name-only", REPORT_4DR, head, "--", ".", cwd=root
+            "diff", "--name-only", REPORT_4DR, BASE_4E, "--", ".", cwd=root
         ).splitlines()
         if line
     ]
-    if not all(allowed_4e_path(p) for p in committed_4e):
+    if not committed_4e or not all(allowed_4e_path(p) for p in committed_4e):
         bad = [p for p in committed_4e if not allowed_4e_path(p)]
-        raise Failure(f"disallowed committed paths since 4D-R: {bad}")
+        raise Failure(f"disallowed committed paths in 4E baseline: {bad}")
 
-    # Check tracked modified files in working tree against protected areas
+    # 4E-R changes (BASE_4E..HEAD) must ONLY touch allowed 4E-R paths (never original 4E docs/reports!)
+    committed_4er = [
+        line
+        for line in git(
+            "diff", "--name-only", BASE_4E, head, "--", ".", cwd=root
+        ).splitlines()
+        if line
+    ]
+    if not all(allowed_4er_path(p) for p in committed_4er):
+        bad = [p for p in committed_4er if not allowed_4er_path(p)]
+        raise Failure(f"disallowed committed paths since 4E baseline: {bad}")
+
+    # Protected sources and original 4E docs/reports must have zero working-tree drift
     protected_roots = (
         "eden-server/src",
         "eden-server/tests",
@@ -246,9 +335,12 @@ def verify_git_lineage(root=ROOT):
         "tools/eden_target_live",
         "tools/eden_target_probe",
         "tools/eden_target_recovery",
+        "reports/p34b2c4e",
         "reports/p34b2c4d-r",
         "reports/p34b2c4d",
         "reports/p34b2c4c",
+        "docs/P3_4B2C4E_PROTOCOL.md",
+        "docs/P3_4B2C4E_VALIDATION.md",
     )
     dirty_protected = git(
         "status", "--porcelain", "-uall", "--", *protected_roots, cwd=root
@@ -256,7 +348,10 @@ def verify_git_lineage(root=ROOT):
     if dirty_protected:
         raise Failure(f"protected source drift detected: {dirty_protected}")
 
-    # Verify old 4D-R CLI release() status on current HEAD (read-only)
+    # Confirm original 4E design.json still equals OLD_4E_REVIEW (preserved as 10-cap reference)
+    old_4e_pin = json.loads((root / "reports/p34b2c4e/design.json").read_bytes())
+    require(digest(old_4e_pin) == OLD_4E_REVIEW)
+
     try:
         c4d.release()
         old_cli_on_head = "passed"
@@ -265,12 +360,14 @@ def verify_git_lineage(root=ROOT):
 
     return {
         "head": head,
+        "base_4e": BASE_4E,
         "report_4dr": REPORT_4DR,
         "release_4dr": RELEASE_4DR,
         "base_4d": BASE_4D,
         "report_4c": REPORT_4C,
         "report_4dr_diff": report_diff,
-        "committed_4e_paths": committed_4e,
+        "committed_4e_paths_count": len(committed_4e),
+        "committed_4er_paths": committed_4er,
         "protected_drift": False,
         "old_4dr_cli_on_head": old_cli_on_head,
     }
@@ -306,7 +403,6 @@ def _verify_4dr_ledger_rows(m, events, folder):
     proof = disk.read(folder / "proof")
     require(proof == {"count": 9, "head": head} and head == PROOF_HEAD_4DR)
 
-    # Recompute slot keys, receipts, billing, risk, and stop result independently
     batch_ev = events[0]
     require(batch_ev["minute"] == 1300 and batch_ev["actors"] == ["A02", "A03"])
     quotes = batch_ev["quotes"]
@@ -414,8 +510,11 @@ def _verify_4dr_ledger_rows(m, events, folder):
 
 
 @contextmanager
-def host_evidence_lock():
-    """Single non-recursive read-only lock over all host historical ledgers."""
+def read_host_evidence(lease):
+    """Read-only host evidence access strictly under an already-held ProjectLockLease."""
+    require(isinstance(lease, ProjectLockLease))
+    lease.verify()
+
     f3b = c3b.directory()
     f4c = c4c.directory()
     f4d = c4d.directory()
@@ -443,149 +542,170 @@ def host_evidence_lock():
         disk.marker(f4d),
     ]
     with guarded(), readonly(protected_paths):
-        prefix = Prefix(pilot_local.directory())
-        with exclusive(prefix):
-            inv_3b_before = j3b.inventory(f3b)
-            inv_4c_before = _dir_inventory(f4c)
-            inv_4d_before = _dir_inventory(f4d)
-            proof_before = (
-                j3b.checked(proof_3br),
-                sha256(proof_3br.read_bytes()).hexdigest(),
-            )
-            try:
-                yield {
-                    "f3b": f3b,
-                    "f4c": f4c,
-                    "f4d": f4d,
-                    "proof_3br": proof_3br,
-                    "inv_3b": inv_3b_before,
-                    "inv_4c": inv_4c_before,
-                    "inv_4d": inv_4d_before,
-                    "content_4c": _content_inventory(f4c),
-                    "content_4d": _content_inventory(f4d),
-                    "proof_sha": proof_before[1],
-                }
-            finally:
-                require(
-                    j3b.inventory(f3b) == inv_3b_before
-                    and _dir_inventory(f4c) == inv_4c_before
-                    and _dir_inventory(f4d) == inv_4d_before
-                    and (
-                        j3b.checked(proof_3br),
-                        sha256(proof_3br.read_bytes()).hexdigest(),
-                    )
-                    == proof_before
-                    and prefix.unchanged()
+        lease.verify()
+        inv_3b_before = j3b.inventory(f3b)
+        inv_4c_before = _dir_inventory(f4c)
+        inv_4d_before = _dir_inventory(f4d)
+        proof_before = (
+            j3b.checked(proof_3br),
+            sha256(proof_3br.read_bytes()).hexdigest(),
+        )
+        try:
+            yield {
+                "f3b": f3b,
+                "f4c": f4c,
+                "f4d": f4d,
+                "proof_3br": proof_3br,
+                "inv_3b": inv_3b_before,
+                "inv_4c": inv_4c_before,
+                "inv_4d": inv_4d_before,
+                "content_4c": _content_inventory(f4c),
+                "content_4d": _content_inventory(f4d),
+                "proof_sha": proof_before[1],
+            }
+        finally:
+            require(
+                j3b.inventory(f3b) == inv_3b_before
+                and _dir_inventory(f4c) == inv_4c_before
+                and _dir_inventory(f4d) == inv_4d_before
+                and (
+                    j3b.checked(proof_3br),
+                    sha256(proof_3br.read_bytes()).hexdigest(),
                 )
+                == proof_before
+            )
+            lease.verify()
 
 
-def verify_history(root=ROOT):
+@contextmanager
+def host_evidence_lock(lease=None):
+    """Acquire project_lock() once if no lease is supplied, else verify and reuse lease."""
+    if lease is not None:
+        with read_host_evidence(lease) as host:
+            yield host
+    else:
+        with project_lock() as owned_lease, read_host_evidence(owned_lease) as host:
+            yield host
+
+
+def verify_host_evidence_under_lock(lease, root=ROOT):
+    """Fast read-only host evidence & ledger verification using an active ProjectLockLease."""
+    require(isinstance(lease, ProjectLockLease))
+    lease.verify()
+    with offline(), read_host_evidence(lease) as host:
+        inv_before_4dr = c4d.inventory()
+        pin_4dr = json.loads((root / "reports/p34b2c4d-r/design.json").read_bytes())
+        require(inv_before_4dr == pin_4dr["evidence"])
+
+        v4c = c4c.verify()
+        require(
+            v4c["status"] == "complete"
+            and v4c["valid"] == 12
+            and v4c["complete_pairs"] == 6
+            and v4c["sealed"] is True
+            and v4c["risk"] == 0
+            and v4c["settled"] == 5560
+        )
+
+        m4d, events4d = j4d.read(host["f4d"], sealed=True)
+        v4d = _verify_4dr_ledger_rows(m4d, events4d, host["f4d"])
+
+        pub_4dr = json.loads(
+            (root / "reports/p34b2c4d-r/live_summary.json").read_bytes()
+        )
+        require(
+            pub_4dr["status"] == "complete"
+            and pub_4dr["release"] == RELEASE_4DR
+            and pub_4dr["review"] == REVIEW_4DR
+            and pub_4dr["manifest_digest"] == MANIFEST_4DR
+            and pub_4dr["audit"]["proof_head"] == PROOF_HEAD_4DR
+            and pub_4dr["audit"]["stop_result_digest"] == STOP_RESULT_4DR
+            and pub_4dr["accounting"]["peak_estimate_microyuan"] == SETTLED_4DR
+            and pub_4dr["accounting"]["project_after_peak_microyuan"] == PAST_4E
+            and pub_4dr["accounting"]["daily_remaining_microyuan"] == 1000000 - PAST_4E
+            and pub_4dr["endpoints"]["strict"] is False
+            and pub_4dr["endpoints"]["ordinary"] is False
+        )
+
+        pub_3br = b4d.h.audit.published()
+        require(
+            pub_3br["recovery_status"] == "recovered_unsealed"
+            and pub_3br["original_seal_status"] == "missing"
+            and pub_3br["original_seal_verified"] is False
+            and pub_3br["official_replay_passed"] is False
+        )
+
+        host_digest = digest(
+            {
+                "inv_before_4dr": inv_before_4dr,
+                "inv_4d": host["inv_4d"],
+                "content_4d": host["content_4d"],
+                "manifest_4dr": MANIFEST_4DR,
+                "proof_head_4dr": PROOF_HEAD_4DR,
+            }
+        )
+        return {
+            "host_4c": {
+                "status": v4c["status"],
+                "valid": v4c["valid"],
+                "complete_pairs": v4c["complete_pairs"],
+                "sealed": v4c["sealed"],
+                "risk": v4c["risk"],
+                "settled": v4c["settled"],
+            },
+            "host_4dr": v4d,
+            "host_inventory_digest": host_digest,
+        }
+
+
+def verify_history(root=ROOT, *, lease=None):
     """Independent read-only verification binding isolated 4D-R code and host evidence."""
     with offline():
         lineage = verify_git_lineage(root)
         code_4dr = verify_4dr_code_isolated(root)
 
-        with host_evidence_lock() as host:
-            # Verify 4D-R host evidence inventory equals the pinned design.json evidence
-            inv_before_4dr = c4d.inventory()
-            pin_4dr = json.loads((root / "reports/p34b2c4d-r/design.json").read_bytes())
-            require(inv_before_4dr == pin_4dr["evidence"])
+        if lease is not None:
+            host_res = verify_host_evidence_under_lock(lease, root)
+        else:
+            with project_lock() as owned_lease:
+                host_res = verify_host_evidence_under_lock(owned_lease, root)
 
-            # Verify 4C host ledger independently
-            v4c = c4c.verify()
-            require(
-                v4c["status"] == "complete"
-                and v4c["valid"] == 12
-                and v4c["complete_pairs"] == 6
-                and v4c["sealed"] is True
-                and v4c["risk"] == 0
-                and v4c["settled"] == 5560
-            )
+        code_digest = digest(code_4dr)
+        evidence_binding = digest([host_res["host_inventory_digest"], code_digest])
 
-            # Verify 4D-R host ledger independently
-            m4d, events4d = j4d.read(host["f4d"], sealed=True)
-            v4d = _verify_4dr_ledger_rows(m4d, events4d, host["f4d"])
-
-            # Verify 4D-R live_summary.json public report matches host ledger facts
-            pub_4dr = json.loads(
-                (root / "reports/p34b2c4d-r/live_summary.json").read_bytes()
-            )
-            require(
-                pub_4dr["status"] == "complete"
-                and pub_4dr["release"] == RELEASE_4DR
-                and pub_4dr["review"] == REVIEW_4DR
-                and pub_4dr["manifest_digest"] == MANIFEST_4DR
-                and pub_4dr["audit"]["proof_head"] == PROOF_HEAD_4DR
-                and pub_4dr["audit"]["stop_result_digest"] == STOP_RESULT_4DR
-                and pub_4dr["accounting"]["peak_estimate_microyuan"] == SETTLED_4DR
-                and pub_4dr["accounting"]["project_after_peak_microyuan"] == PAST_4E
-                and pub_4dr["accounting"]["daily_remaining_microyuan"]
-                == 1000000 - PAST_4E
-                and pub_4dr["endpoints"]["strict"] is False
-                and pub_4dr["endpoints"]["ordinary"] is False
-            )
-
-            # Verify 3B-R historical B scope
-            pub_3br = b4d.h.audit.published()
-            require(
-                pub_3br["recovery_status"] == "recovered_unsealed"
-                and pub_3br["original_seal_status"] == "missing"
-                and pub_3br["original_seal_verified"] is False
-                and pub_3br["official_replay_passed"] is False
-            )
-
-            host_digest = digest(
-                {
-                    "inv_before_4dr": inv_before_4dr,
-                    "inv_4d": host["inv_4d"],
-                    "content_4d": host["content_4d"],
-                    "manifest_4dr": MANIFEST_4DR,
-                    "proof_head_4dr": PROOF_HEAD_4DR,
-                }
-            )
-            code_digest = digest(code_4dr)
-            evidence_binding = digest([host_digest, code_digest])
-
-            return {
-                "status": "verified",
-                "independent_verifier": "passed",
-                "old_4dr_cli_on_head": lineage["old_4dr_cli_on_head"],
-                "old_4dr_cli_at_release": "passed",
-                "evidence_boundary": {
-                    "local_storage_trust": True,
-                    "third_party_signature": False,
-                    "past_scope": "recovered_unsealed",
-                    "original_seal_status": "missing",
-                    "original_seal_verified": False,
-                    "official_replay_passed": False,
-                    "4dr_seal_scope": "4D-R_single_branch_only",
-                },
-                "lineage": lineage,
-                "code_4dr": code_4dr,
-                "host_4c": {
-                    "status": v4c["status"],
-                    "valid": v4c["valid"],
-                    "complete_pairs": v4c["complete_pairs"],
-                    "sealed": v4c["sealed"],
-                    "risk": v4c["risk"],
-                    "settled": v4c["settled"],
-                },
-                "host_4dr": v4d,
-                "host_inventory_digest": host_digest,
-                "code_evidence_digest": code_digest,
-                "evidence_binding": evidence_binding,
-                "budget_before_4e": {
-                    "prior_before_4dr": PAST_BEFORE_4DR,
-                    "settled_4dr": SETTLED_4DR,
-                    "prior_4e_total": PAST_4E,
-                    "estimated_balance": 1000000 - PAST_4E,
-                    "prior_4dr_hold_reused": False,
-                },
-            }
+        return {
+            "status": "verified",
+            "independent_verifier": "passed",
+            "old_4dr_cli_on_head": lineage["old_4dr_cli_on_head"],
+            "old_4dr_cli_at_release": "passed",
+            "evidence_boundary": {
+                "local_storage_trust": True,
+                "third_party_signature": False,
+                "past_scope": "recovered_unsealed",
+                "original_seal_status": "missing",
+                "original_seal_verified": False,
+                "official_replay_passed": False,
+                "4dr_seal_scope": "4D-R_single_branch_only",
+            },
+            "lineage": lineage,
+            "code_4dr": code_4dr,
+            "host_4c": host_res["host_4c"],
+            "host_4dr": host_res["host_4dr"],
+            "host_inventory_digest": host_res["host_inventory_digest"],
+            "code_evidence_digest": code_digest,
+            "evidence_binding": evidence_binding,
+            "budget_before_4e": {
+                "prior_before_4dr": PAST_BEFORE_4DR,
+                "settled_4dr": SETTLED_4DR,
+                "prior_4e_total": PAST_4E,
+                "estimated_balance": 1000000 - PAST_4E,
+                "prior_4dr_hold_reused": False,
+            },
+        }
 
 
 def _verify_1301_anchors(day, report_4dr, answers):
-    """Validate all Section 2.2 handoff anchors at 1301 committed end state."""
+    """Validate all handoff anchors at 1301 committed end state."""
     require(
         not answers
         and report_4dr["status"] == "complete"
@@ -632,7 +752,6 @@ def _verify_1301_anchors(day, report_4dr, answers):
         and not mutual(s, "A02", "A03")
     )
 
-    # Verify both 1300 farewell memories are retrievable and linked to the same P2 utterance
     store = MemoryStore(day.e.store, s)
     priv = day.e.store.private_history(s.run_id)
     utts_1300 = [
@@ -673,7 +792,6 @@ def _verify_1301_anchors(day, report_4dr, answers):
     a02_seq, a02_view = a02_farewell[0]
     a03_seq, a03_view = a03_farewell[0]
 
-    # Verify raw private_log entries point to the exact same P2 utterance ordinal and key
     a02_raw = json.loads(store.entry(a02_seq)["body"])
     a03_raw = json.loads(store.entry(a03_seq)["body"])
     require(
@@ -742,34 +860,37 @@ def _verify_1301_anchors(day, report_4dr, answers):
     }
 
 
-def handoff(work, *, verify=True, root=ROOT):
+def handoff(work, *, verify=True, root=ROOT, lease=None):
     """Read-only replay of 4D-R to 1301 and in-place handoff into `work`.
 
-    `work(day, reset_1301, answers, meta)` receives the live isolated world at the
-    committed 1301 end state with empty `answers` and a clean snapshot `reset_1301`.
+    Historical reading & 1299->1301 replay execute strictly under `offline()` and
+    `host_evidence_lock(lease=lease)` (zero nested lock when `lease` is supplied),
+    then exit both read-only guards BEFORE invoking `work(day, reset_1301, answers, meta)`.
     """
-    hist = verify_history(root) if verify else None
-    with host_evidence_lock() as host:
-        log_1299 = b4d.prefix_only(host["f3b"])
-        m4d, events4d = j4d.read(host["f4d"], sealed=True)
-        _verify_4dr_ledger_rows(m4d, events4d, host["f4d"])
-        f4d = host["f4d"]
+    hist = verify_history(root, lease=lease) if verify else None
 
     with TemporaryDirectory() as tmp, b4d.world.runtime():
-        answers = {}
-        day = b4d.h.replay.prefix(Path(tmp) / "world", log_1299, answers)
-        require(
-            not answers
-            and log_1299.cursor == len(log_1299.rows)
-            and day.e._state.current_time == 1299
-            and b4d.world.point(day) == POINT_1299
-        )
-        with b4d.h.replay.snapshot(day) as reset_1299:
-            trial = j4d.Trial(f4d, m4d, lambda: None, replay=True)
-            report_4dr = j4d.execute(trial, day, reset_1299, answers)
-            require(not answers and day.e._state.current_time == 1301)
+        with offline(), host_evidence_lock(lease=lease) as host:
+            log_1299 = b4d.prefix_only(host["f3b"])
+            m4d, events4d = j4d.read(host["f4d"], sealed=True)
+            _verify_4dr_ledger_rows(m4d, events4d, host["f4d"])
+            f4d = host["f4d"]
 
-        anchors = _verify_1301_anchors(day, report_4dr, answers)
+            answers = {}
+            day = b4d.h.replay.prefix(Path(tmp) / "world", log_1299, answers)
+            require(
+                not answers
+                and log_1299.cursor == len(log_1299.rows)
+                and day.e._state.current_time == 1299
+                and b4d.world.point(day) == POINT_1299
+            )
+            with b4d.h.replay.snapshot(day) as reset_1299:
+                trial = j4d.Trial(f4d, m4d, lambda: None, replay=True)
+                report_4dr = j4d.execute(trial, day, reset_1299, answers)
+                require(not answers and day.e._state.current_time == 1301)
+
+            anchors = _verify_1301_anchors(day, report_4dr, answers)
+
         meta = {
             "history": hist,
             "handoff": anchors,

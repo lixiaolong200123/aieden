@@ -15,7 +15,7 @@ from . import branch, control, history, rehearse
 
 def main(args):
     if not args:
-        return {"status": "disabled", "stage": "P3.4B-2C-4E", "outbound": 0}
+        return {"status": "disabled", "stage": control.STAGE, "outbound": 0}
     require(not sys.flags.optimize)
     if args == ["--live"]:
         return control.launch()
@@ -31,7 +31,7 @@ def main(args):
             )
             return {
                 "status": "passed" if not leaked else "failed",
-                "stage": "P3.4B-2C-4E",
+                "stage": control.STAGE,
                 "private_relay_to_public": leaked,
                 "current_4dr_7probes": cur,
                 "private_scope_truncation": syn["private_scope_truncation"],
@@ -55,7 +55,7 @@ def main(args):
             hand = history.handoff(_cap, verify=False)
             return {
                 "status": "verified",
-                "stage": "P3.4B-2C-4E",
+                "stage": control.STAGE,
                 "history": hist,
                 "handoff": hand,
                 "outbound": 0,
@@ -67,7 +67,7 @@ def main(args):
 
             return {
                 "mode": "synthetic",
-                "stage": "P3.4B-2C-4E",
+                "stage": control.STAGE,
                 "outbound": 0,
                 "paid": 0,
                 **history.handoff(_branches, verify=True),
@@ -79,7 +79,7 @@ def main(args):
 
             return {
                 "mode": "synthetic",
-                "stage": "P3.4B-2C-4E",
+                "stage": control.STAGE,
                 "outbound": 0,
                 "paid": 0,
                 "results": history.handoff(_all, verify=True),
@@ -108,7 +108,7 @@ def main(args):
             rep = history.handoff(_rep, verify=True)
             return {
                 "status": "matched",
-                "stage": "P3.4B-2C-4E",
+                "stage": control.STAGE,
                 "point_1301": rep["point_1301"],
                 "first_1304_signature": rep["first_1304_signature"],
                 "digest": digest(rep),
@@ -128,11 +128,11 @@ if __name__ == "__main__":
         print(json.dumps(main(sys.argv[1:]), ensure_ascii=False, indent=2))
     except (FileNotFoundError, history.Incomplete):
         print(
-            '{"status":"incomplete","stage":"P3.4B-2C-4E","eligible":false,"authorized":false,"dispatch":false,"outbound":0}'
+            '{"status":"incomplete","stage":"P3.4B-2C-4E-R","eligible":false,"authorized":false,"dispatch":false,"outbound":0}'
         )
         sys.exit(2)
     except Exception:  # noqa: BLE001 - never echo owner input or private transcript
         print(
-            '{"status":"failed","stage":"P3.4B-2C-4E","eligible":false,"authorized":false,"dispatch":false,"outbound":0}'
+            '{"status":"failed","stage":"P3.4B-2C-4E-R","eligible":false,"authorized":false,"dispatch":false,"outbound":0}'
         )
         sys.exit(1)

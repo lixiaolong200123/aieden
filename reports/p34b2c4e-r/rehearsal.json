@@ -1,0 +1,6088 @@
+{
+  "cap_10_vs_12_comparison": {
+    "counterfactual_cap10": {
+      "batch_schedule": [
+        [
+          1304,
+          [
+            "A02"
+          ],
+          19280
+        ],
+        [
+          1305,
+          [
+            "A02"
+          ],
+          17508
+        ],
+        [
+          1306,
+          [
+            "A02",
+            "A03"
+          ],
+          48936
+        ],
+        [
+          1307,
+          [
+            "A02",
+            "A03"
+          ],
+          42872
+        ],
+        [
+          1308,
+          [
+            "A02",
+            "A03"
+          ],
+          44984
+        ],
+        [
+          1309,
+          [
+            "A02",
+            "A03"
+          ],
+          46512
+        ]
+      ],
+      "batches": 6,
+      "dispatches": 10,
+      "last_committed_minute": 1309,
+      "max_occupied_microyuan": 58008,
+      "ordinary_bilateral": null,
+      "status": "dispatch_cap",
+      "strict_bilateral": null
+    },
+    "default_cap12": {
+      "batch_schedule": [
+        [
+          1304,
+          [
+            "A02"
+          ],
+          19280
+        ],
+        [
+          1305,
+          [
+            "A02"
+          ],
+          17508
+        ],
+        [
+          1306,
+          [
+            "A02",
+            "A03"
+          ],
+          48936
+        ],
+        [
+          1307,
+          [
+            "A02",
+            "A03"
+          ],
+          42872
+        ],
+        [
+          1308,
+          [
+            "A02",
+            "A03"
+          ],
+          44984
+        ],
+        [
+          1309,
+          [
+            "A02",
+            "A03"
+          ],
+          46512
+        ],
+        [
+          1310,
+          [
+            "A02",
+            "A03"
+          ],
+          46936
+        ]
+      ],
+      "batches": 7,
+      "dispatches": 12,
+      "last_committed_minute": 1860,
+      "max_occupied_microyuan": 61306,
+      "ordinary_bilateral": true,
+      "status": "complete",
+      "strict_bilateral": true
+    }
+  },
+  "cost_summary_by_path": {
+    "pick2_living_room_continue": {
+      "batches": 2,
+      "dispatches": 2,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 36788,
+      "largest_batch_reserve_microyuan": 19280,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 19280,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 2874
+    },
+    "pick2_talk_bilateral_3turn_bye": {
+      "batches": 6,
+      "dispatches": 10,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 220092,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 58008,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 14370
+    },
+    "pick2_talk_bilateral_4turn_counterfactual_cap10": {
+      "batches": 6,
+      "dispatches": 10,
+      "fits_12_dispatches": false,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 220092,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 10,
+      "max_occupied_microyuan": 58008,
+      "status": "dispatch_cap",
+      "synthetic_peak_settled_microyuan": 14370
+    },
+    "pick2_talk_bilateral_4turn_default_cap12": {
+      "batches": 7,
+      "dispatches": 12,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 267028,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 61306,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 17244
+    },
+    "pick2_talk_decline": {
+      "batches": 3,
+      "dispatches": 4,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 85724,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 51810,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 5748
+    },
+    "pick2_talk_relay_1300_goodbye": {
+      "batches": 5,
+      "dispatches": 8,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 173572,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 53598,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 11496
+    },
+    "pick2_talk_silent_expire": {
+      "batches": 3,
+      "dispatches": 4,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 85724,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 51810,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 5748
+    },
+    "pick2_talk_unilateral_bye": {
+      "batches": 4,
+      "dispatches": 6,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 128596,
+      "largest_batch_reserve_microyuan": 48936,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 51810,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 8622
+    },
+    "pick3_continue_reading": {
+      "batches": 1,
+      "dispatches": 1,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 19280,
+      "largest_batch_reserve_microyuan": 19280,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 19280,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 1437
+    },
+    "pick4_seek_a01_transient": {
+      "batches": 2,
+      "dispatches": 2,
+      "fits_12_dispatches": true,
+      "fits_240000_stage_cap": true,
+      "held_total_flow_microyuan": 36436,
+      "largest_batch_reserve_microyuan": 19280,
+      "max_dispatches_cap": 12,
+      "max_occupied_microyuan": 19280,
+      "status": "complete",
+      "synthetic_peak_settled_microyuan": 2874
+    }
+  },
+  "mode": "synthetic_offline",
+  "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+  "real_outbound": 0,
+  "real_paid": 0,
+  "review_digest": "c4dbb939f3373adf8bea102d77a04014043faeacc2d1984021aaac64e6f218bd",
+  "stage": "P3.4B-2C-4E-R",
+  "synthetic_fixtures": {
+    "a01_intervention_and_three_way_batch": {
+      "a01_initiated_talk": true,
+      "batch_of_3_blocked_when_remaining_dispatches_2": true,
+      "batch_of_3_counts_as_3_dispatches": true,
+      "batch_of_3_fits_50000_microyuan": true,
+      "passed": true,
+      "simultaneous_3actor_batches": [
+        [
+          421,
+          [
+            "A01",
+            "A02",
+            "A03"
+          ]
+        ]
+      ],
+      "synthetic_fixture": true
+    },
+    "co_present_no_talk": {
+      "passed": true,
+      "reunion_enabled": false,
+      "synthetic_fixture": true,
+      "target_reason_a02_to_a03": "shown",
+      "target_reason_a03_to_a02": "shown",
+      "target_reason_continuous": "continuous",
+      "target_reason_personal_cap": "personal_cap"
+    },
+    "invitation_unreceived_or_expired": {
+      "expired": true,
+      "passed": true,
+      "proposal_statuses": [
+        "pending",
+        "expired"
+      ],
+      "response_menus_observed": [],
+      "synthetic_fixture": true
+    },
+    "memory_visibility_probes": {
+      "episodes_only_no_m_people": true,
+      "m_people_only_no_episodes": true,
+      "no_subsequent_decision_yields_na": true,
+      "passed": true,
+      "peer_absent_from_seek_candidates_verified_in_1304": true,
+      "privacy_7_probes": {
+        "direct_whisper_to_private_rejected": true,
+        "direct_whisper_to_public_rejected": true,
+        "indirect_whisper_multihop_rejected": true,
+        "mixed_memory_public_retained_private_excluded": true,
+        "private_memory_retained": true,
+        "public_direct_relay_allowed": true,
+        "public_multihop_relay_allowed": true
+      },
+      "privacy_mock_leak": false,
+      "retrieved_but_trimmed": true,
+      "same_content_different_source_public_only": true,
+      "synthetic_fixture": true
+    },
+    "private_scope_truncation": {
+      "passed": true,
+      "private_episode_in_payload": true,
+      "synthetic_fixture": true,
+      "whisper_option_out_of_scope": true
+    }
+  },
+  "trajectories": {
+    "pick2_living_room_continue": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 36788,
+        "largest_batch_microyuan": 19280,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 19280,
+        "peak_estimate_microyuan": 2874,
+        "residual_microyuan": 237126,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 2874,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 2,
+        "A03": 0
+      },
+      "attempts": 2,
+      "batches": 2,
+      "commits": 21,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": null,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposal_key": null,
+        "speeches_count": 0,
+        "strict_bilateral": "N/A"
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 6,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "continue",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "reason": "no_post_1301_model_decision",
+            "status": "N/A"
+          },
+          "first_peer_facing_decision": {
+            "reason": "no_peer_facing_model_decision",
+            "status": "N/A"
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        }
+      ],
+      "opportunities_count": 6,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1326,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 20,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1325,
+            "minutes": 20,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 30,
+        "matched_commits": 21
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02"
+        ]
+      },
+      "trigger": null,
+      "valid": 2,
+      "world_adoptions": 2
+    },
+    "pick2_talk_bilateral_3turn_bye": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 220092,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 58008,
+        "peak_estimate_microyuan": 14370,
+        "residual_microyuan": 225630,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 14370,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 6,
+        "A03": 4
+      },
+      "attempts": 10,
+      "batches": 6,
+      "commits": 26,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": true,
+        "opened_minute": 1306,
+        "ordinary_bilateral": true,
+        "proposal_key": "18c6480b770bb5353817",
+        "speeches_count": 3,
+        "strict_bilateral": true
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "accept",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        },
+        {
+          "actor": "A02",
+          "choice": "say",
+          "content": "greeting",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "bye",
+            "say",
+            "pass",
+            "share",
+            "exit",
+            "relay",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11554,
+          "menu_count": 9,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 9,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25156,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5265
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 7834,
+          "menu_count": 2,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 17716,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3405
+        },
+        {
+          "actor": "A02",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "stay",
+            "exit"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8596,
+          "menu_count": 2,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 19240,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3786
+        },
+        {
+          "actor": "A03",
+          "choice": "say",
+          "content": "reply",
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "say",
+            "relay",
+            "bye",
+            "share",
+            "share",
+            "say",
+            "say",
+            "pass"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11848,
+          "menu_count": 9,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25744,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 5412
+        },
+        {
+          "actor": "A02",
+          "choice": "bye",
+          "content": "goodbye",
+          "effects_added": true,
+          "facing_other": [
+            "share",
+            "bye",
+            "say",
+            "relay",
+            "pass",
+            "relay",
+            "exit",
+            "say",
+            "share",
+            "say",
+            "share"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 12766,
+          "menu_count": 11,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 27580,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5871
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8442,
+          "menu_count": 2,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 18932,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3709
+        }
+      ],
+      "opportunities_count": 16,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1310,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:not_new"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 24,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1329,
+            "minutes": 24,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 59,
+        "matched_commits": 26
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 1,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 1,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 10,
+      "world_adoptions": 10
+    },
+    "pick2_talk_bilateral_4turn_counterfactual_cap10": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 220092,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 10,
+        "max_occupied_microyuan": 58008,
+        "peak_estimate_microyuan": 14370,
+        "residual_microyuan": 225630,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 14370,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 6,
+        "A03": 4
+      },
+      "attempts": 10,
+      "batches": 6,
+      "commits": 7,
+      "complete_window": false,
+      "first_new_conversation": {
+        "closed": false,
+        "opened_minute": 1306,
+        "ordinary_bilateral": null,
+        "proposal_key": "18c6480b770bb5353817",
+        "speeches_count": 3,
+        "strict_bilateral": null
+      },
+      "last_committed_minute": 1309,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "accept",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        },
+        {
+          "actor": "A02",
+          "choice": "say",
+          "content": "question",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "bye",
+            "say",
+            "pass",
+            "share",
+            "exit",
+            "relay",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11554,
+          "menu_count": 9,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25156,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5265
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 7834,
+          "menu_count": 2,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 17716,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3405
+        },
+        {
+          "actor": "A02",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "stay",
+            "exit"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8596,
+          "menu_count": 2,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 19240,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3786
+        },
+        {
+          "actor": "A03",
+          "choice": "say",
+          "content": "reply",
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "say",
+            "relay",
+            "bye",
+            "share",
+            "share",
+            "say",
+            "say",
+            "pass"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11848,
+          "menu_count": 9,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25744,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 5412
+        },
+        {
+          "actor": "A02",
+          "choice": "say",
+          "content": "greeting",
+          "effects_added": true,
+          "facing_other": [
+            "share",
+            "bye",
+            "say",
+            "relay",
+            "pass",
+            "relay",
+            "exit",
+            "say",
+            "share",
+            "say",
+            "share"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 12766,
+          "menu_count": 11,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 3,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 27580,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5871
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8442,
+          "menu_count": 2,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 18932,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3709
+        }
+      ],
+      "opportunities_count": 11,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 1,
+        "instant_encounters": [
+          {
+            "basis": "committed_tx_invoke",
+            "minute": 1309,
+            "positions_after": {
+              "A01": {
+                "current_activity": "rest",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "talk",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "talk",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              }
+            },
+            "positions_before": {
+              "A01": {
+                "current_activity": "rest",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "talk",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              },
+              "A03": {
+                "current_activity": "talk",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              }
+            },
+            "room": "LIVING_ROOM"
+          }
+        ],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 4,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1309,
+            "minutes": 4,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 40,
+        "matched_commits": 7
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 1,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 1,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "dispatch_cap",
+      "stop_class": "limit_or_scope",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": {
+        "batch_size": 2,
+        "max_dispatches": 10,
+        "minute": 1310,
+        "reason": "dispatch_cap",
+        "sent": 10
+      },
+      "valid": 10,
+      "world_adoptions": 10
+    },
+    "pick2_talk_bilateral_4turn_default_cap12": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 267028,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 61306,
+        "peak_estimate_microyuan": 17244,
+        "residual_microyuan": 222756,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 17244,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 7,
+        "A03": 5
+      },
+      "attempts": 12,
+      "batches": 7,
+      "commits": 27,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": true,
+        "opened_minute": 1306,
+        "ordinary_bilateral": true,
+        "proposal_key": "18c6480b770bb5353817",
+        "speeches_count": 4,
+        "strict_bilateral": true
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "accept",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        },
+        {
+          "actor": "A02",
+          "choice": "say",
+          "content": "question",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "bye",
+            "say",
+            "pass",
+            "share",
+            "exit",
+            "relay",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11554,
+          "menu_count": 9,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25156,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5265
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 7834,
+          "menu_count": 2,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 17716,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3405
+        },
+        {
+          "actor": "A02",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "stay",
+            "exit"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8596,
+          "menu_count": 2,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 19240,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3786
+        },
+        {
+          "actor": "A03",
+          "choice": "say",
+          "content": "reply",
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "say",
+            "relay",
+            "bye",
+            "share",
+            "share",
+            "say",
+            "say",
+            "pass"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11848,
+          "menu_count": 9,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25744,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 5412
+        },
+        {
+          "actor": "A02",
+          "choice": "say",
+          "content": "greeting",
+          "effects_added": true,
+          "facing_other": [
+            "share",
+            "bye",
+            "say",
+            "relay",
+            "pass",
+            "relay",
+            "exit",
+            "say",
+            "share",
+            "say",
+            "share"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 12766,
+          "menu_count": 11,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 3,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 27580,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5871
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8442,
+          "menu_count": 2,
+          "minute": 1309,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 18932,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3709
+        },
+        {
+          "actor": "A02",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "stay",
+            "exit"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8806,
+          "menu_count": 2,
+          "minute": 1310,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 19660,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3891
+        },
+        {
+          "actor": "A03",
+          "choice": "say",
+          "content": "question",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "relay",
+            "relay",
+            "share",
+            "bye",
+            "pass",
+            "say",
+            "exit",
+            "share",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 12614,
+          "menu_count": 11,
+          "minute": 1310,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 27276,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 5795
+        }
+      ],
+      "opportunities_count": 18,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1310,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 25,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1330,
+            "minutes": 25,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 66,
+        "matched_commits": 27
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 1,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 1,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 12,
+      "world_adoptions": 12
+    },
+    "pick2_talk_decline": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 85724,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 51810,
+        "peak_estimate_microyuan": 5748,
+        "residual_microyuan": 234252,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 5748,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 3,
+        "A03": 1
+      },
+      "attempts": 4,
+      "batches": 3,
+      "commits": 22,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": null,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposal_key": null,
+        "speeches_count": 0,
+        "strict_bilateral": "N/A"
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "decline",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "decline",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "decline",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        }
+      ],
+      "opportunities_count": 8,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1326,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 20,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1325,
+            "minutes": 20,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 37,
+        "matched_commits": 22
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 1,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 4,
+      "world_adoptions": 4
+    },
+    "pick2_talk_relay_1300_goodbye": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 173572,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 53598,
+        "peak_estimate_microyuan": 11496,
+        "residual_microyuan": 228504,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 11496,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 5,
+        "A03": 3
+      },
+      "attempts": 8,
+      "batches": 5,
+      "commits": 25,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": true,
+        "opened_minute": 1306,
+        "ordinary_bilateral": false,
+        "proposal_key": "18c6480b770bb5353817",
+        "speeches_count": 2,
+        "strict_bilateral": true
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "accept",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        },
+        {
+          "actor": "A02",
+          "choice": "relay",
+          "content": "goodbye",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "bye",
+            "say",
+            "pass",
+            "share",
+            "exit",
+            "relay",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11554,
+          "menu_count": 9,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 8,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25156,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5265
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 7834,
+          "menu_count": 2,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 17716,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3405
+        },
+        {
+          "actor": "A02",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "stay",
+            "exit"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8594,
+          "menu_count": 2,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 19236,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3785
+        },
+        {
+          "actor": "A03",
+          "choice": "bye",
+          "content": "goodbye",
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "say",
+            "relay",
+            "bye",
+            "share",
+            "share",
+            "say",
+            "say",
+            "pass"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11846,
+          "menu_count": 9,
+          "minute": 1308,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25740,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 5411
+        }
+      ],
+      "opportunities_count": 14,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:not_new"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1309,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:not_new"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1321,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 23,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1328,
+            "minutes": 23,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 52,
+        "matched_commits": 25
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 1,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 1,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 8,
+      "world_adoptions": 8
+    },
+    "pick2_talk_silent_expire": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 85724,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 51810,
+        "peak_estimate_microyuan": 5748,
+        "residual_microyuan": 234252,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 5748,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 3,
+        "A03": 1
+      },
+      "attempts": 4,
+      "batches": 3,
+      "commits": 23,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": null,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposal_key": null,
+        "speeches_count": 0,
+        "strict_bilateral": "N/A"
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 2,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "silent",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 2,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "silent",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "silent",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 3,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        }
+      ],
+      "opportunities_count": 10,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1318,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1320,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1320,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1326,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 20,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1325,
+            "minutes": 20,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 38,
+        "matched_commits": 23
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 1,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 4,
+      "world_adoptions": 4
+    },
+    "pick2_talk_unilateral_bye": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 128596,
+        "largest_batch_microyuan": 48936,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 51810,
+        "peak_estimate_microyuan": 8622,
+        "residual_microyuan": 231378,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 8622,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 4,
+        "A03": 2
+      },
+      "attempts": 6,
+      "batches": 4,
+      "commits": 24,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": true,
+        "opened_minute": 1306,
+        "ordinary_bilateral": false,
+        "proposal_key": "18c6480b770bb5353817",
+        "speeches_count": 1,
+        "strict_bilateral": false
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "postpone",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "talk",
+            "selected_target": "A03",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A03",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "speech",
+            "farewell_knowledge": "experience",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 1,
+            "minute": 1306,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 6,
+            "retrieved": true,
+            "selected_choice": "accept",
+            "selected_target": "A02",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "postpone",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 2,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "talk",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7730,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17508,
+          "room": "LIVING_ROOM",
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3353
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "withdraw"
+          ],
+          "goal": "alone",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11648,
+          "menu_count": 12,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 11,
+          "reasons": [
+            "outgoing"
+          ],
+          "reserve_microyuan": 25344,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5312
+        },
+        {
+          "actor": "A03",
+          "choice": "accept",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "silent",
+            "accept",
+            "decline"
+          ],
+          "goal": null,
+          "has_response_other": true,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 10772,
+          "menu_count": 14,
+          "minute": 1306,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 4,
+          "reasons": [
+            "invitation"
+          ],
+          "reserve_microyuan": 23592,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 4874
+        },
+        {
+          "actor": "A02",
+          "choice": "bye",
+          "content": "goodbye",
+          "effects_added": true,
+          "facing_other": [
+            "say",
+            "share",
+            "bye",
+            "say",
+            "pass",
+            "share",
+            "exit",
+            "relay",
+            "say"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 11554,
+          "menu_count": 9,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 3,
+          "reasons": [
+            "turn"
+          ],
+          "reserve_microyuan": 25156,
+          "room": null,
+          "target": "A03",
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 5265
+        },
+        {
+          "actor": "A03",
+          "choice": "stay",
+          "content": null,
+          "effects_added": true,
+          "facing_other": [
+            "exit",
+            "stay"
+          ],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 7834,
+          "menu_count": 2,
+          "minute": 1307,
+          "mode": "public_chat_v1",
+          "other_peer_targets": [],
+          "pick": 2,
+          "reasons": [
+            "heard_turn"
+          ],
+          "reserve_microyuan": 17716,
+          "room": null,
+          "target": "A02",
+          "visible_peers": [
+            "A02"
+          ],
+          "wire_bytes": 3405
+        }
+      ],
+      "opportunities_count": 12,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": true,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1307,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:not_new"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1308,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:not_new"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1320,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1320,
+          "mutual_visible": true,
+          "reasons": [
+            "no_new_trigger_or_busy"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1328,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "sustained",
+        "first_minute": 1305,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 22,
+        "sustained_count": 1,
+        "sustained_intervals": [
+          {
+            "end": 1327,
+            "minutes": 22,
+            "room": "LIVING_ROOM",
+            "start": 1305
+          }
+        ],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 45,
+        "matched_commits": 24
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": 1305,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 1,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 1,
+          "proposals_expired_count": 0,
+          "proposals_sent": 1,
+          "receiver_accepted_count": 1,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 1,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 1,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02",
+          "A03"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02",
+          "A03"
+        ]
+      },
+      "trigger": null,
+      "valid": 6,
+      "world_adoptions": 6
+    },
+    "pick3_continue_reading": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 19280,
+        "largest_batch_microyuan": 19280,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 19280,
+        "peak_estimate_microyuan": 1437,
+        "residual_microyuan": 238563,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 1437,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 1,
+        "A03": 0
+      },
+      "attempts": 1,
+      "batches": 1,
+      "commits": 18,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": null,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposal_key": null,
+        "speeches_count": 0,
+        "strict_bilateral": "N/A"
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "continue",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "reason": "no_peer_facing_model_decision",
+            "status": "N/A"
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "reason": "no_post_1301_model_decision",
+            "status": "N/A"
+          },
+          "first_peer_facing_decision": {
+            "reason": "no_peer_facing_model_decision",
+            "status": "N/A"
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": "read",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 3,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "GARDEN",
+          "target": null,
+          "visible_peers": [],
+          "wire_bytes": 3796
+        }
+      ],
+      "opportunities_count": 1,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": false,
+        "arrival_process": null,
+        "elapsed_since_1301": null,
+        "first_kind": null,
+        "first_minute": null,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "observation_basis": "full_window_1302_to_1860_settled",
+        "room": null,
+        "settled_minutes": 0,
+        "sustained_count": 0,
+        "sustained_intervals": [],
+        "trigger_minute": null
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 23,
+        "matched_commits": 18
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": "no_talk_option_offered",
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [],
+        "who_had_re_encounter": [],
+        "who_saw_farewell_before_choice": [
+          "A02"
+        ]
+      },
+      "trigger": null,
+      "valid": 1,
+      "world_adoptions": 1
+    },
+    "pick4_seek_a01_transient": {
+      "a01_p2_private_leak": false,
+      "abandoned_valid": 0,
+      "accounting": {
+        "held_total_microyuan": 36436,
+        "largest_batch_microyuan": 19280,
+        "max_dispatches": 12,
+        "max_occupied_microyuan": 19280,
+        "peak_estimate_microyuan": 2874,
+        "residual_microyuan": 237126,
+        "stage_limit_microyuan": 240000,
+        "supplier_debit": null,
+        "time_estimate_microyuan": 2874,
+        "unknown_microyuan": 0,
+        "unsent_released_microyuan": 0
+      },
+      "actor_model_counts": {
+        "A01": 0,
+        "A02": 2,
+        "A03": 0
+      },
+      "attempts": 2,
+      "batches": 2,
+      "commits": 20,
+      "complete_window": true,
+      "first_new_conversation": {
+        "closed": null,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposal_key": null,
+        "speeches_count": 0,
+        "strict_bilateral": "N/A"
+      },
+      "last_committed_minute": 1860,
+      "local_decisions_count": 0,
+      "memory_visibility": {
+        "A02": {
+          "farewell_memory": {
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "role": "listener"
+          },
+          "first_legal_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 5,
+            "minute": 1304,
+            "other_in_people": false,
+            "people_field_present": true,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 4,
+            "retrieved": true,
+            "selected_choice": "seek",
+            "selected_target": "A01",
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          },
+          "first_peer_facing_decision": {
+            "actor": "A02",
+            "actually_dispatched": true,
+            "choice_adopted": true,
+            "farewell_kind": "heard",
+            "farewell_knowledge": "direct",
+            "in_final_earlier": false,
+            "in_final_episodes": true,
+            "in_m_people_last_interaction": false,
+            "in_recent": true,
+            "in_relay_sources": false,
+            "ledger_age_min_at_t_plus_1": 6,
+            "minute": 1305,
+            "other_in_people": false,
+            "people_field_present": false,
+            "raw_episode_present": true,
+            "real_outbound": false,
+            "receipt_valid": true,
+            "request_age_min_at_t": 5,
+            "retrieved": true,
+            "selected_choice": "continue",
+            "selected_target": null,
+            "trimmed_out": false,
+            "truncated": false,
+            "world_committed": true
+          }
+        },
+        "A03": {
+          "farewell_memory": {
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute": 1300,
+            "role": "speaker"
+          },
+          "first_legal_decision": {
+            "reason": "no_post_1301_model_decision",
+            "status": "N/A"
+          },
+          "first_peer_facing_decision": {
+            "reason": "no_peer_facing_model_decision",
+            "status": "N/A"
+          }
+        }
+      },
+      "model_decisions": [
+        {
+          "actor": "A02",
+          "choice": "seek",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [],
+          "goal": null,
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": false,
+          "input_estimate": 8616,
+          "menu_count": 7,
+          "minute": 1304,
+          "mode": "non_chat_original",
+          "other_peer_targets": [
+            "A01"
+          ],
+          "pick": 4,
+          "reasons": [
+            "schedule_review"
+          ],
+          "reserve_microyuan": 19280,
+          "room": "LIVING_ROOM",
+          "target": "A01",
+          "visible_peers": [],
+          "wire_bytes": 3796
+        },
+        {
+          "actor": "A02",
+          "choice": "continue",
+          "content": null,
+          "effects_added": false,
+          "facing_other": [
+            "talk"
+          ],
+          "goal": "read",
+          "has_response_other": false,
+          "has_seek_other": false,
+          "has_talk_other": true,
+          "input_estimate": 7554,
+          "menu_count": 2,
+          "minute": 1305,
+          "mode": "non_chat_original",
+          "other_peer_targets": [],
+          "pick": 1,
+          "reasons": [
+            "arrival_review"
+          ],
+          "reserve_microyuan": 17156,
+          "room": "GARDEN",
+          "target": null,
+          "visible_peers": [
+            "A03"
+          ],
+          "wire_bytes": 3265
+        }
+      ],
+      "opportunities_count": 4,
+      "opportunities_sample": [
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1302,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": true,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "arrival_review:supplement_talk",
+            "menu_had_talk",
+            "native_window:spent_face",
+            "target_ledger:original"
+          ],
+          "routed_to_model": true
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A03->A02",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1305,
+          "mutual_visible": true,
+          "reasons": [
+            "native_window:spent_face",
+            "target_ledger:shown"
+          ],
+          "routed_to_model": false
+        },
+        {
+          "chose_seek": false,
+          "chose_talk": false,
+          "direction": "A02->A03",
+          "has_seek_option": false,
+          "has_talk_option": false,
+          "minute": 1306,
+          "mutual_visible": false,
+          "reasons": [
+            "native_window:spent_face"
+          ],
+          "routed_to_model": false
+        }
+      ],
+      "re_encounter": {
+        "achieved": true,
+        "arrival_process": {
+          "after": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "GARDEN",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          },
+          "before": {
+            "A01": {
+              "current_activity": "rest",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "LIVING_ROOM"
+            }
+          }
+        },
+        "elapsed_since_1301": 4,
+        "first_kind": "instant",
+        "first_minute": 1305,
+        "instant_count": 1,
+        "instant_encounters": [
+          {
+            "basis": "committed_tx_invoke",
+            "minute": 1305,
+            "positions_after": {
+              "A01": {
+                "current_activity": "rest",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "GARDEN",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              }
+            },
+            "positions_before": {
+              "A01": {
+                "current_activity": "rest",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "LIVING_ROOM"
+              }
+            },
+            "room": "LIVING_ROOM"
+          }
+        ],
+        "observation_basis": "committed_tx_invoke",
+        "room": "LIVING_ROOM",
+        "settled_minutes": 0,
+        "sustained_count": 0,
+        "sustained_intervals": [],
+        "trigger_minute": 1305
+      },
+      "real_prefix_1301": true,
+      "replay": {
+        "checked": true,
+        "events": 29,
+        "matched_commits": 20
+      },
+      "secondary_endpoints": {
+        "A02->A03": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": 1305,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 1,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 1
+        },
+        "A03->A02": {
+          "first_seek_chosen_minute": null,
+          "first_seek_option_minute": null,
+          "first_talk_chosen_minute": null,
+          "first_talk_option_minute": null,
+          "new_conversations_opened": 0,
+          "only_other_peer_option_decisions": 0,
+          "proposals_delivered": 0,
+          "proposals_expired_count": 0,
+          "proposals_sent": 0,
+          "receiver_accepted_count": 0,
+          "receiver_declined_count": 0,
+          "receiver_response_option_count": 0,
+          "seek_chosen_count": 0,
+          "seek_option_denominator": 0,
+          "talk_chosen_count": 0,
+          "talk_option_denominator": 0
+        }
+      },
+      "status": "complete",
+      "stop_class": "complete",
+      "synthetic_run": true,
+      "three_questions": {
+        "missing_denominators": {
+          "A02->A03": null,
+          "A03->A02": "no_talk_option_offered"
+        },
+        "who_got_contact_choice": [
+          "A02"
+        ],
+        "who_had_re_encounter": [
+          "A02",
+          "A03"
+        ],
+        "who_saw_farewell_before_choice": [
+          "A02"
+        ]
+      },
+      "trigger": null,
+      "valid": 2,
+      "world_adoptions": 2
+    }
+  }
+}

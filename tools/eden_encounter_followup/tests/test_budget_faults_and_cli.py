@@ -26,7 +26,7 @@ def test_budget_constants_and_fits_predicate():
     assert journal.PAST == 287623
     assert journal.START_BALANCE == 712377
     assert journal.LIMIT == 240000
-    assert journal.MAX_DISPATCHES == 10
+    assert journal.MAX_DISPATCHES == 12
     assert journal.FULL_LIMIT_BALANCE == 472377
 
     # Exact fit and short by 1 microyuan
@@ -45,7 +45,7 @@ def test_budget_constants_and_fits_predicate():
 def test_cli_disabled_by_default_and_verify_fresh(tmp_path):
     with offline():
         res = main([])
-        assert res == {"status": "disabled", "stage": "P3.4B-2C-4E", "outbound": 0}
+        assert res == {"status": "disabled", "stage": "P3.4B-2C-4E-R", "outbound": 0}
 
         priv = main(["--privacy"])
         assert priv["status"] == "passed"
@@ -87,7 +87,12 @@ def test_all_fault_drills():
             verify=False,
         )
         by_case = {r["case"]: r for r in rows}
-        assert len(rows) == 25
+        assert len(rows) == 27
+
+        assert (
+            by_case["dispatch_13th_rejected_after_12_used"]["status"] == "dispatch_cap"
+        )
+        assert by_case["dispatch_2_left_for_3_actor_batch"]["status"] == "dispatch_cap"
 
         assert by_case["budget_exact_fit"]["status"] == "complete"
         assert by_case["budget_exact_fit"]["outbound"] == 1
