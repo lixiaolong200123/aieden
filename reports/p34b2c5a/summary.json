@@ -1,0 +1,508 @@
+{
+  "action_taxonomy": {
+    "excluded_non_active": {
+      "appointment_execution": [
+        "cancel",
+        "defer",
+        "go",
+        "skip"
+      ],
+      "in_chat_turns": [
+        "bye",
+        "exit",
+        "pass",
+        "relay",
+        "say",
+        "share",
+        "stay"
+      ],
+      "non_menu_facts": [
+        "ordinary_movement_without_seek",
+        "room_co_presence_alone",
+        "peer_mention_in_episodes_or_people",
+        "local_or_rule_routed_decision"
+      ],
+      "ordinary_local": [
+        "abandon",
+        "continue",
+        "postpone",
+        "quiet",
+        "replace",
+        "solitude",
+        "wait"
+      ],
+      "passive_responses_and_visits": [
+        "accept",
+        "allow",
+        "counter",
+        "decline",
+        "enter",
+        "leave",
+        "revoke",
+        "silent",
+        "visit_stay",
+        "withdraw"
+      ]
+    },
+    "primary_endpoint_active_contact": {
+      "all": [
+        "invite",
+        "knock",
+        "seek",
+        "talk"
+      ],
+      "direct_invitation": [
+        "invite",
+        "talk"
+      ],
+      "remote_seek": [
+        "knock",
+        "seek"
+      ],
+      "requires_final_audited_model_menu": true,
+      "requires_peer_binding": true
+    },
+    "source_symbols": {
+      "eden.p34a2_route.FACE": [
+        "invite",
+        "join",
+        "talk",
+        "whisper"
+      ],
+      "eden.p34a2_route.REMOTE": [
+        "knock",
+        "seek"
+      ],
+      "eden.p34a_route.LOCAL": [
+        "abandon",
+        "continue",
+        "postpone",
+        "quiet",
+        "replace",
+        "solitude",
+        "wait"
+      ],
+      "eden.p34a_route.SOCIAL": [
+        "accept",
+        "allow",
+        "bye",
+        "cancel",
+        "counter",
+        "decline",
+        "defer",
+        "enter",
+        "exit",
+        "go",
+        "invite",
+        "join",
+        "knock",
+        "leave",
+        "pass",
+        "relay",
+        "revoke",
+        "say",
+        "seek",
+        "share",
+        "silent",
+        "skip",
+        "stay",
+        "talk",
+        "visit_stay",
+        "whisper",
+        "withdraw"
+      ],
+      "eden.social.CONTACT": [
+        "invite",
+        "join",
+        "knock",
+        "seek",
+        "talk",
+        "whisper"
+      ],
+      "eden.social.RESPONSES": [
+        "accept",
+        "counter",
+        "decline",
+        "silent"
+      ]
+    },
+    "tracked_separately_not_active_initiation": {
+      "join_existing_public_chat": [
+        "join"
+      ],
+      "private_out_of_scope_blocked": [
+        "whisper"
+      ]
+    }
+  },
+  "authorized": false,
+  "baseline_commits": {
+    "base_4e": "630a1bc23c90e0a772f4705a1f519646eb6a6643",
+    "release_4er": "e6f46f65dba0f952c45b3ef3fe7f845d9dc70d1b",
+    "report_4er": "4bc3c0789ffa277f5b4e485881cfdaa2228d7a2d"
+  },
+  "budget_accounting": {
+    "beijing_daily_separate_from_project": true,
+    "future_first_natural_opportunity_min_batch_forecast": {
+      "estimated_reserve_range_microyuan": null,
+      "min_batch_requests": null,
+      "reason": "No natural model decision or active contact opportunity occurred within frozen (1860, 1980] window.",
+      "status": "undetermined"
+    },
+    "hard_bound_verified": false,
+    "prior_project_peak_estimate_microyuan": 289567,
+    "project_estimated_remaining_microyuan": 710433,
+    "project_limit_microyuan": 1000000,
+    "simulated_crossday_resets_real_budget": false,
+    "supplier_debit": null,
+    "verified_upper_bound": null,
+    "window_1860_1980_offline_estimate": {
+      "actual_cache_hit": null,
+      "actual_settled_microyuan": null,
+      "actual_tokens": null,
+      "batches": 0,
+      "cumulative_conservative_reserve_microyuan": 0,
+      "hard_bound_verified": false,
+      "holds": [],
+      "model_slots_used": 0,
+      "note": "Offline conservative reservation estimates only; zero real dispatches or fees.",
+      "peak_batch_reserve_microyuan": 0,
+      "verified_upper_bound": null
+    }
+  },
+  "dispatch": false,
+  "engineering_status": "PASS",
+  "frozen_window": {
+    "clock_span": "Day 2 07:00 to 09:00",
+    "end_settled": 1980,
+    "max_model_slots": 12,
+    "new_decision_constraint": "1860 < t < 1980",
+    "start_settled": 1860
+  },
+  "mode": "offline_feasibility_only",
+  "new_real_cost_microyuan": 0,
+  "new_real_reserve_microyuan": 0,
+  "privacy_and_audit": {
+    "current_4dr_7probes": {
+      "direct_whisper_to_private_rejected": true,
+      "direct_whisper_to_public_rejected": true,
+      "indirect_whisper_multihop_rejected": true,
+      "mixed_memory_public_retained_private_excluded": true,
+      "private_memory_retained": true,
+      "public_direct_relay_allowed": true,
+      "public_multihop_relay_allowed": true
+    },
+    "parity_checks": {
+      "baseline_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+      "events_in_window_1860_1980": 34,
+      "hooks_on_vs_off_point_identical": true,
+      "minute_by_minute_business_equal": true,
+      "minute_by_minute_endpoints_equal": true,
+      "minute_by_minute_events_equal": true,
+      "no_hook_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab"
+    },
+    "private_relay_to_public": false,
+    "synthetic_fixtures_passed": "14/14",
+    "trajectory_privacy_audit": {
+      "a01_p2_private_leak": false,
+      "invisible_location_leaked": false,
+      "unauthorized_relay": false
+    },
+    "two_process_full_digest": "5ec2a0a7d03e18b19ea070fec7489bf59907ccc7d48efc168d5ce64c9ab23fcf",
+    "two_process_replay_match": true
+  },
+  "real_key_reads": 0,
+  "real_outbound": 0,
+  "reproduction_commands": [
+    ".venv/bin/python -m tools.eden_crossday_verify --verify-4er",
+    ".venv/bin/python -m tools.eden_crossday_verify --boundary",
+    ".venv/bin/python -m tools.eden_crossday_verify --run",
+    ".venv/bin/python -m tools.eden_crossday_verify --fixtures",
+    ".venv/bin/python -m tools.eden_crossday_verify --replay"
+  ],
+  "scientific_observation": {
+    "background_a01_contacts": {
+      "A01/A02": {
+        "settled_minutes": 56,
+        "sustained_intervals": [
+          {
+            "end": 1915,
+            "minutes": 11,
+            "room": "KITCHEN_DINING",
+            "start": 1904
+          },
+          {
+            "end": 1980,
+            "minutes": 45,
+            "room": "STUDY",
+            "start": 1935
+          }
+        ]
+      },
+      "A01/A03": {
+        "settled_minutes": 45,
+        "sustained_intervals": [
+          {
+            "end": 1980,
+            "minutes": 45,
+            "room": "STUDY",
+            "start": 1935
+          }
+        ]
+      }
+    },
+    "bottleneck_localization": {
+      "code_location": "eden-server/src/eden/social.py:725-732 (and configs/simulation.yaml:6)",
+      "mechanism": "SocialConfig.windows=[660,840,1080] (11:00, 14:00, 18:00). Across Day 2 07:00-09:00 (1860 < t < 1980), t % 1440 is in [421, 539] < 660, so slots=[] and social.Batch.prepare() returns before contacts()/invite/Windows.filter/TARGET.",
+      "next_single_limitation_to_check": "Day 2 first open social window at 11:00 (minute 2100, w=660) under unchanged rules (not executed in 5A; awaiting chief designer review).",
+      "primary_layer": "social_window_gate",
+      "secondary_factors": [
+        "review.SLOTS only defines Day 1 minutes {1155,1162,1169,1290,1297,1304} (eden-server/src/eden/p34b2a/review.py:23-32)",
+        "At 1885 (KITCHEN_DINING) A03 is mid-eat (interruptible=False, eden-server/src/eden/life.py:109,216); at 1930 (STUDY) both A02 and A03 are interruptible with non-empty new peers yet blocked by slots==[]",
+        "No hunger/energy threshold crossing, resource conflict (DESK capacity=4), or plan item expiry occurs in (1860, 1980]"
+      ]
+    },
+    "directions": {
+      "A02->A03": {
+        "active_opportunity_batches": 0,
+        "chosen_active_count": 0,
+        "chosen_direct_invitation_count": 0,
+        "chosen_remote_seek_count": 0,
+        "direct_invitation_batches": 0,
+        "first_active_opportunity_minute": null,
+        "first_direct_invitation_minute": null,
+        "first_model_decision_minute": null,
+        "first_remote_seek_minute": null,
+        "local_batches": 0,
+        "model_batches": 0,
+        "non_appearance_reasons": [
+          "activity_uninterruptible:eat",
+          "no_life_boundary_reason",
+          "peer_uninterruptible:eat",
+          "social_window_closed_before_1100"
+        ],
+        "only_other_peer_active_batches": 0,
+        "primary_endpoint_active_opportunity": false,
+        "remote_seek_batches": 0,
+        "seek_before_co_presence": false,
+        "total_active_options": 0,
+        "total_decision_batches": 0,
+        "total_direct_invitation_options": 0,
+        "total_remote_seek_options": 0
+      },
+      "A03->A02": {
+        "active_opportunity_batches": 0,
+        "chosen_active_count": 0,
+        "chosen_direct_invitation_count": 0,
+        "chosen_remote_seek_count": 0,
+        "direct_invitation_batches": 0,
+        "first_active_opportunity_minute": null,
+        "first_direct_invitation_minute": null,
+        "first_model_decision_minute": null,
+        "first_remote_seek_minute": null,
+        "local_batches": 0,
+        "model_batches": 0,
+        "non_appearance_reasons": [
+          "activity_uninterruptible:eat",
+          "no_life_boundary_reason",
+          "peer_uninterruptible:eat",
+          "social_window_closed_before_1100"
+        ],
+        "only_other_peer_active_batches": 0,
+        "primary_endpoint_active_opportunity": false,
+        "remote_seek_batches": 0,
+        "seek_before_co_presence": false,
+        "total_active_options": 0,
+        "total_decision_batches": 0,
+        "total_direct_invitation_options": 0,
+        "total_remote_seek_options": 0
+      }
+    },
+    "first_model_batch_in_window": null,
+    "first_new_conversation": {
+      "opened": false,
+      "opened_minute": null,
+      "ordinary_bilateral": "N/A",
+      "proposals_count": 0,
+      "reason": "no_new_conversation_opened_in_window",
+      "strict_bilateral": "N/A"
+    },
+    "funnel_counts": {
+      "local_decisions_count": 0,
+      "model_decision_batches": 0,
+      "model_decisions_count": 0,
+      "model_request_slots_used": 0,
+      "total_decision_batches": 0
+    },
+    "memory_audit_1300_farewell": {
+      "A02": {
+        "first_active_opportunity": {
+          "reason": "no_active_opportunity_in_window",
+          "status": "N/A"
+        },
+        "first_model_decision": {
+          "reason": "no_natural_model_decision_in_window",
+          "status": "N/A"
+        },
+        "other_natural_model_decisions": [],
+        "storage_at_1860": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 250,
+          "book_encounters": 10,
+          "book_last_interaction": {
+            "age_min": 561,
+            "direction": "received",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "heard",
+          "knowledge": "direct",
+          "minute_checked": 1860,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 562,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 5,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "listener",
+          "source_utterance_ordinal": 559
+        },
+        "storage_at_end": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 301,
+          "book_encounters": 12,
+          "book_last_interaction": {
+            "age_min": 681,
+            "direction": "received",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "heard",
+          "knowledge": "direct",
+          "minute_checked": 1980,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 562,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 5,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "listener",
+          "source_utterance_ordinal": 559
+        }
+      },
+      "A03": {
+        "first_active_opportunity": {
+          "reason": "no_active_opportunity_in_window",
+          "status": "N/A"
+        },
+        "first_model_decision": {
+          "reason": "no_natural_model_decision_in_window",
+          "status": "N/A"
+        },
+        "other_natural_model_decisions": [],
+        "storage_at_1860": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 250,
+          "book_encounters": 10,
+          "book_last_interaction": {
+            "age_min": 561,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "speech",
+          "knowledge": "experience",
+          "minute_checked": 1860,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 560,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 7,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "speaker",
+          "source_utterance_ordinal": 559
+        },
+        "storage_at_end": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 301,
+          "book_encounters": 12,
+          "book_last_interaction": {
+            "age_min": 681,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "speech",
+          "knowledge": "experience",
+          "minute_checked": 1980,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 560,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 7,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "speaker",
+          "source_utterance_ordinal": 559
+        }
+      }
+    },
+    "opportunity_determination": "no_model_batch_and_no_active_opportunity_in_frozen_1860_1980_window",
+    "primary_endpoint": {
+      "A02->A03": false,
+      "A03->A02": false,
+      "any_direction": false,
+      "tri_value_semantics": "true=observed, false=complete_window_not_observed, null=truncated_not_observed"
+    },
+    "re_encounter": {
+      "achieved": true,
+      "first_kind": "sustained",
+      "first_minute": 1885,
+      "instant_count": 0,
+      "instant_encounters": [],
+      "room": "KITCHEN_DINING",
+      "settled_minutes": 51,
+      "sustained_count": 2,
+      "sustained_intervals": [
+        {
+          "end": 1886,
+          "minutes": 1,
+          "room": "KITCHEN_DINING",
+          "start": 1885
+        },
+        {
+          "end": 1980,
+          "minutes": 50,
+          "room": "STUDY",
+          "start": 1930
+        }
+      ]
+    }
+  },
+  "stage": "P3.4B-2C-5A",
+  "verified_4er_evidence": {
+    "event_count": 23,
+    "host_inventory_unchanged": true,
+    "inventory_4er_unchanged": true,
+    "isolated_4er_verify_matches_inproc": true,
+    "isolated_4er_verify_passed": true,
+    "manifest_digest": "531474defcf5b79bdce070f59c486f66f1a9ac17dedb584b32d78b7582b59e01",
+    "official_replay_passed": false,
+    "original_seal_status": "missing",
+    "original_seal_verified": false,
+    "past_scope": "recovered_unsealed",
+    "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+    "proof": {
+      "count": 23,
+      "head": "77ebbc4cc2e8fc961baaf5ad9d7c7cb182f415ab00618809c599418b339e34cc"
+    },
+    "stop_result_digest": "c234e02f264ff49e1ddcadca77841b6c07b82546003d5c759c4582e163351e6e"
+  }
+}

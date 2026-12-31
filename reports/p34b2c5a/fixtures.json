@@ -1,0 +1,148 @@
+{
+  "cases": {
+    "active_talk_invitation": {
+      "choices": [
+        "talk",
+        "invite"
+      ],
+      "direct_invitation_count": 2,
+      "has_active_opportunity": true,
+      "name": "active_talk_invitation",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "co_present_no_menu": {
+      "co_present": true,
+      "minute": 1930,
+      "model_menu_offered": false,
+      "name": "co_present_no_menu",
+      "open_social_slots": [],
+      "passed": true,
+      "primary_endpoint": false,
+      "reason": "social_window_closed_before_1100",
+      "synthetic_fixture": true
+    },
+    "corrupted_history_evidence": {
+      "missing_fields_reported": [
+        "4er_consumed_marker",
+        "4er_hold",
+        "4er_proof"
+      ],
+      "missing_originals_returns_blocked": true,
+      "name": "corrupted_history_evidence",
+      "passed": true,
+      "synthetic_fixture": true,
+      "tampered_proof_returns_blocked": true,
+      "temp_copy_only": true
+    },
+    "different_rooms_seekable": {
+      "co_present": false,
+      "has_active_opportunity": true,
+      "has_direct_invitation": false,
+      "has_remote_seek": true,
+      "name": "different_rooms_seekable",
+      "passed": true,
+      "seek_before_co_presence": true,
+      "synthetic_fixture": true
+    },
+    "local_decision_only": {
+      "counted_as_model_opportunity": false,
+      "local_decisions_count": 1,
+      "model_decisions_count": 0,
+      "name": "local_decision_only",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "memory_in_request_no_target": {
+      "in_final_episodes": true,
+      "name": "memory_in_request_no_target",
+      "other_in_people": false,
+      "passed": true,
+      "primary_endpoint_a02_to_a03": false,
+      "synthetic_fixture": true
+    },
+    "memory_in_store_not_in_request": {
+      "in_final_episodes": false,
+      "name": "memory_in_store_not_in_request",
+      "passed": true,
+      "raw_episode_present": true,
+      "retrieved": true,
+      "synthetic_fixture": true,
+      "trimmed_out": true,
+      "truncated": true
+    },
+    "multi_actor_batch_slot_shortfall": {
+      "max_slots": 12,
+      "name": "multi_actor_batch_slot_shortfall",
+      "next_batch_size": 2,
+      "partial_commit": false,
+      "passed": true,
+      "stop_reason": "dispatch_cap",
+      "synthetic_fixture": true,
+      "used_slots": 11,
+      "whole_batch_stopped_before_dispatch": true
+    },
+    "no_opportunity": {
+      "active_option_count": 0,
+      "name": "no_opportunity",
+      "passed": true,
+      "primary_endpoint": false,
+      "synthetic_fixture": true
+    },
+    "only_seek_a01": {
+      "a02_to_a01_background_seek": true,
+      "a02_to_a03_active": false,
+      "name": "only_seek_a01",
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "passive_response_excluded": {
+      "has_active_opportunity": false,
+      "name": "passive_response_excluded",
+      "passed": true,
+      "passive_response_count": 4,
+      "synthetic_fixture": true
+    },
+    "privacy_scope_exceeded": {
+      "current_4dr_7probes": {
+        "direct_whisper_to_private_rejected": true,
+        "direct_whisper_to_public_rejected": true,
+        "indirect_whisper_multihop_rejected": true,
+        "mixed_memory_public_retained_private_excluded": true,
+        "private_memory_retained": true,
+        "public_direct_relay_allowed": true,
+        "public_multihop_relay_allowed": true
+      },
+      "name": "privacy_scope_exceeded",
+      "passed": true,
+      "private_episode_blocked": true,
+      "private_relay_to_public": false,
+      "synthetic_fixture": true,
+      "whisper_option_blocked": true
+    },
+    "truncation_before_and_after_opportunity": {
+      "confirmed_event_preserved": true,
+      "name": "truncation_before_and_after_opportunity",
+      "passed": true,
+      "synthetic_fixture": true,
+      "truncated_after_confirmed_opportunity": true,
+      "truncated_before_opportunity": null
+    },
+    "unresumable_terminal_state": {
+      "advance_1861_rejected": true,
+      "finished_not_flipped": true,
+      "name": "unresumable_terminal_state",
+      "passed": true,
+      "restart_rejected": true,
+      "simulation_status": "finished",
+      "synthetic_fixture": true,
+      "terminal_minute": 1860
+    }
+  },
+  "key_reads": 0,
+  "mode": "synthetic_fixtures_only",
+  "outbound": 0,
+  "passed": 14,
+  "stage": "P3.4B-2C-5A",
+  "total": 14
+}

@@ -1,0 +1,1697 @@
+{
+  "conditional_trajectories": {
+    "baseline": {
+      "id": "baseline_1860_to_1980",
+      "point_end": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+      "summary": {
+        "background_a01_contacts": {
+          "A01/A02": {
+            "settled_minutes": 56,
+            "sustained_intervals": [
+              {
+                "end": 1915,
+                "minutes": 11,
+                "room": "KITCHEN_DINING",
+                "start": 1904
+              },
+              {
+                "end": 1980,
+                "minutes": 45,
+                "room": "STUDY",
+                "start": 1935
+              }
+            ]
+          },
+          "A01/A03": {
+            "settled_minutes": 45,
+            "sustained_intervals": [
+              {
+                "end": 1980,
+                "minutes": 45,
+                "room": "STUDY",
+                "start": 1935
+              }
+            ]
+          }
+        },
+        "co_presence_diagnostics": [
+          {
+            "actor_activity": "eat",
+            "direction": "A02->A03",
+            "minute": 1885,
+            "peer_activity": "eat",
+            "reasons_no_active_option": [
+              "activity_uninterruptible:eat",
+              "no_life_boundary_reason",
+              "peer_uninterruptible:eat",
+              "social_window_closed_before_1100"
+            ],
+            "room": "KITCHEN_DINING"
+          },
+          {
+            "actor_activity": "eat",
+            "direction": "A03->A02",
+            "minute": 1885,
+            "peer_activity": "eat",
+            "reasons_no_active_option": [
+              "activity_uninterruptible:eat",
+              "no_life_boundary_reason",
+              "peer_uninterruptible:eat",
+              "social_window_closed_before_1100"
+            ],
+            "room": "KITCHEN_DINING"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A02->A03",
+            "minute": 1930,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A03->A02",
+            "minute": 1930,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A02->A03",
+            "minute": 1934,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A03->A02",
+            "minute": 1934,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A02->A03",
+            "minute": 1935,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A03->A02",
+            "minute": 1935,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A02->A03",
+            "minute": 1980,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          },
+          {
+            "actor_activity": "work",
+            "direction": "A03->A02",
+            "minute": 1980,
+            "peer_activity": "work",
+            "reasons_no_active_option": [
+              "no_life_boundary_reason",
+              "social_window_closed_before_1100"
+            ],
+            "room": "STUDY"
+          }
+        ],
+        "complete_window": true,
+        "directions": {
+          "A02->A03": {
+            "active_opportunity_batches": 0,
+            "chosen_active_count": 0,
+            "chosen_direct_invitation_count": 0,
+            "chosen_remote_seek_count": 0,
+            "direct_invitation_batches": 0,
+            "first_active_opportunity_minute": null,
+            "first_direct_invitation_minute": null,
+            "first_model_decision_minute": null,
+            "first_remote_seek_minute": null,
+            "local_batches": 0,
+            "model_batches": 0,
+            "non_appearance_reasons": [
+              "activity_uninterruptible:eat",
+              "no_life_boundary_reason",
+              "peer_uninterruptible:eat",
+              "social_window_closed_before_1100"
+            ],
+            "only_other_peer_active_batches": 0,
+            "primary_endpoint_active_opportunity": false,
+            "remote_seek_batches": 0,
+            "seek_before_co_presence": false,
+            "total_active_options": 0,
+            "total_decision_batches": 0,
+            "total_direct_invitation_options": 0,
+            "total_remote_seek_options": 0
+          },
+          "A03->A02": {
+            "active_opportunity_batches": 0,
+            "chosen_active_count": 0,
+            "chosen_direct_invitation_count": 0,
+            "chosen_remote_seek_count": 0,
+            "direct_invitation_batches": 0,
+            "first_active_opportunity_minute": null,
+            "first_direct_invitation_minute": null,
+            "first_model_decision_minute": null,
+            "first_remote_seek_minute": null,
+            "local_batches": 0,
+            "model_batches": 0,
+            "non_appearance_reasons": [
+              "activity_uninterruptible:eat",
+              "no_life_boundary_reason",
+              "peer_uninterruptible:eat",
+              "social_window_closed_before_1100"
+            ],
+            "only_other_peer_active_batches": 0,
+            "primary_endpoint_active_opportunity": false,
+            "remote_seek_batches": 0,
+            "seek_before_co_presence": false,
+            "total_active_options": 0,
+            "total_decision_batches": 0,
+            "total_direct_invitation_options": 0,
+            "total_remote_seek_options": 0
+          }
+        },
+        "first_new_conversation": {
+          "opened": false,
+          "opened_minute": null,
+          "ordinary_bilateral": "N/A",
+          "proposals_count": 0,
+          "reason": "no_new_conversation_opened_in_window",
+          "strict_bilateral": "N/A"
+        },
+        "funnel_counts": {
+          "local_decisions_count": 0,
+          "model_decision_batches": 0,
+          "model_decisions_count": 0,
+          "model_request_slots_used": 0,
+          "total_decision_batches": 0
+        },
+        "last_committed_minute": 1980,
+        "local_decisions": [],
+        "memory_audit_1300_farewell": {
+          "A02": {
+            "first_active_opportunity": {
+              "reason": "no_active_opportunity_in_window",
+              "status": "N/A"
+            },
+            "first_model_decision": {
+              "reason": "no_natural_model_decision_in_window",
+              "status": "N/A"
+            },
+            "other_natural_model_decisions": [],
+            "storage_at_1860": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 250,
+              "book_encounters": 10,
+              "book_last_interaction": {
+                "age_min": 561,
+                "direction": "received",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "heard",
+              "knowledge": "direct",
+              "minute_checked": 1860,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 562,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 5,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "listener",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_end": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 301,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 681,
+                "direction": "received",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "heard",
+              "knowledge": "direct",
+              "minute_checked": 1980,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 562,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 5,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "listener",
+              "source_utterance_ordinal": 559
+            }
+          },
+          "A03": {
+            "first_active_opportunity": {
+              "reason": "no_active_opportunity_in_window",
+              "status": "N/A"
+            },
+            "first_model_decision": {
+              "reason": "no_natural_model_decision_in_window",
+              "status": "N/A"
+            },
+            "other_natural_model_decisions": [],
+            "storage_at_1860": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 250,
+              "book_encounters": 10,
+              "book_last_interaction": {
+                "age_min": 561,
+                "direction": "sent",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "speech",
+              "knowledge": "experience",
+              "minute_checked": 1860,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 560,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 7,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "speaker",
+              "source_utterance_ordinal": 559
+            },
+            "storage_at_end": {
+              "book_bilateral_chats": 0,
+              "book_co_present_min": 301,
+              "book_encounters": 12,
+              "book_last_interaction": {
+                "age_min": 681,
+                "direction": "sent",
+                "kind": "speech"
+              },
+              "farewell_minute": 1300,
+              "in_recent_8": true,
+              "kind": "speech",
+              "knowledge": "experience",
+              "minute_checked": 1980,
+              "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+              "ordinal": 560,
+              "provenance_verified": true,
+              "raw_episode_present": true,
+              "recent_8_count": 7,
+              "recent_8_rank": 1,
+              "retrieval_tested": false,
+              "role": "speaker",
+              "source_utterance_ordinal": 559
+            }
+          }
+        },
+        "model_decisions": [],
+        "observation_incomplete": false,
+        "offline_cost_estimate": {
+          "actual_cache_hit": null,
+          "actual_settled_microyuan": null,
+          "actual_tokens": null,
+          "batches": 0,
+          "cumulative_conservative_reserve_microyuan": 0,
+          "hard_bound_verified": false,
+          "holds": [],
+          "model_slots_used": 0,
+          "note": "Offline conservative reservation estimates only; zero real dispatches or fees.",
+          "peak_batch_reserve_microyuan": 0,
+          "verified_upper_bound": null
+        },
+        "primary_endpoint": {
+          "A02->A03": false,
+          "A03->A02": false,
+          "any_direction": false,
+          "tri_value_semantics": "true=observed, false=complete_window_not_observed, null=truncated_not_observed"
+        },
+        "privacy_audit": {
+          "a01_p2_private_leak": false,
+          "invisible_location_leaked": false,
+          "unauthorized_relay": false
+        },
+        "re_encounter": {
+          "achieved": true,
+          "first_kind": "sustained",
+          "first_minute": 1885,
+          "instant_count": 0,
+          "instant_encounters": [],
+          "room": "KITCHEN_DINING",
+          "settled_minutes": 51,
+          "sustained_count": 2,
+          "sustained_intervals": [
+            {
+              "end": 1886,
+              "minutes": 1,
+              "room": "KITCHEN_DINING",
+              "start": 1885
+            },
+            {
+              "end": 1980,
+              "minutes": 50,
+              "room": "STUDY",
+              "start": 1930
+            }
+          ]
+        },
+        "source_label": "deterministic_from_verified_1860_no_model_batch",
+        "status": "complete",
+        "timeline": [
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1883,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1884,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "KITCHEN_DINING",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1885,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": true,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1886,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "move",
+                "destination_id": "GARDEN",
+                "location_id": null
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1887,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "alone",
+                "destination_id": null,
+                "location_id": "BEDROOM_A01"
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1902,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "move",
+                "destination_id": "LIVING_ROOM",
+                "location_id": null
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1903,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "move",
+                "destination_id": "KITCHEN_DINING",
+                "location_id": null
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1904,
+            "modes": {},
+            "mutual_a01_a02_after": true,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A02": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1915,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A02": {
+                "current_activity": "move",
+                "destination_id": "STUDY",
+                "location_id": null
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1916,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "read",
+                "destination_id": null,
+                "location_id": "GARDEN"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1929,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": false,
+            "positions_after": {
+              "A01": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "move",
+                "destination_id": "STUDY",
+                "location_id": null
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1930,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": true,
+            "positions_after": {
+              "A01": {
+                "current_activity": "eat",
+                "destination_id": null,
+                "location_id": "KITCHEN_DINING"
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1934,
+            "modes": {},
+            "mutual_a01_a02_after": false,
+            "mutual_a01_a03_after": false,
+            "mutual_a02_a03_after": true,
+            "positions_after": {
+              "A01": {
+                "current_activity": "move",
+                "destination_id": "STUDY",
+                "location_id": null
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1935,
+            "modes": {},
+            "mutual_a01_a02_after": true,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": true,
+            "positions_after": {
+              "A01": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          },
+          {
+            "actors": [],
+            "choices": {},
+            "minute": 1980,
+            "modes": {},
+            "mutual_a01_a02_after": true,
+            "mutual_a01_a03_after": true,
+            "mutual_a02_a03_after": true,
+            "positions_after": {
+              "A01": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A02": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              },
+              "A03": {
+                "current_activity": "work",
+                "destination_id": null,
+                "location_id": "STUDY"
+              }
+            },
+            "selected": {},
+            "targets": {},
+            "wire_quotes": {}
+          }
+        ],
+        "trigger": null,
+        "window": [
+          1860,
+          1980
+        ]
+      }
+    },
+    "max_slots_per_trajectory": 12,
+    "policy_name": "first_legal_display_pick",
+    "policy_rule": "Select display option 1 in original menu order (actor-agnostic; position bias noted; never real resident choice).",
+    "sensitivity": {
+      "covered_count": 1,
+      "omitted_count": 0,
+      "omitted_note": "no_model_batch_in_frozen_window_baseline_only",
+      "theoretical_count": 1,
+      "trajectories": []
+    }
+  },
+  "deterministic_prefix": {
+    "first_model_batch": null,
+    "point_end": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+    "summary": {
+      "background_a01_contacts": {
+        "A01/A02": {
+          "settled_minutes": 56,
+          "sustained_intervals": [
+            {
+              "end": 1915,
+              "minutes": 11,
+              "room": "KITCHEN_DINING",
+              "start": 1904
+            },
+            {
+              "end": 1980,
+              "minutes": 45,
+              "room": "STUDY",
+              "start": 1935
+            }
+          ]
+        },
+        "A01/A03": {
+          "settled_minutes": 45,
+          "sustained_intervals": [
+            {
+              "end": 1980,
+              "minutes": 45,
+              "room": "STUDY",
+              "start": 1935
+            }
+          ]
+        }
+      },
+      "co_presence_diagnostics": [
+        {
+          "actor_activity": "eat",
+          "direction": "A02->A03",
+          "minute": 1885,
+          "peer_activity": "eat",
+          "reasons_no_active_option": [
+            "activity_uninterruptible:eat",
+            "no_life_boundary_reason",
+            "peer_uninterruptible:eat",
+            "social_window_closed_before_1100"
+          ],
+          "room": "KITCHEN_DINING"
+        },
+        {
+          "actor_activity": "eat",
+          "direction": "A03->A02",
+          "minute": 1885,
+          "peer_activity": "eat",
+          "reasons_no_active_option": [
+            "activity_uninterruptible:eat",
+            "no_life_boundary_reason",
+            "peer_uninterruptible:eat",
+            "social_window_closed_before_1100"
+          ],
+          "room": "KITCHEN_DINING"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A02->A03",
+          "minute": 1930,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A03->A02",
+          "minute": 1930,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A02->A03",
+          "minute": 1934,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A03->A02",
+          "minute": 1934,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A02->A03",
+          "minute": 1935,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A03->A02",
+          "minute": 1935,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A02->A03",
+          "minute": 1980,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        },
+        {
+          "actor_activity": "work",
+          "direction": "A03->A02",
+          "minute": 1980,
+          "peer_activity": "work",
+          "reasons_no_active_option": [
+            "no_life_boundary_reason",
+            "social_window_closed_before_1100"
+          ],
+          "room": "STUDY"
+        }
+      ],
+      "complete_window": true,
+      "directions": {
+        "A02->A03": {
+          "active_opportunity_batches": 0,
+          "chosen_active_count": 0,
+          "chosen_direct_invitation_count": 0,
+          "chosen_remote_seek_count": 0,
+          "direct_invitation_batches": 0,
+          "first_active_opportunity_minute": null,
+          "first_direct_invitation_minute": null,
+          "first_model_decision_minute": null,
+          "first_remote_seek_minute": null,
+          "local_batches": 0,
+          "model_batches": 0,
+          "non_appearance_reasons": [
+            "activity_uninterruptible:eat",
+            "no_life_boundary_reason",
+            "peer_uninterruptible:eat",
+            "social_window_closed_before_1100"
+          ],
+          "only_other_peer_active_batches": 0,
+          "primary_endpoint_active_opportunity": false,
+          "remote_seek_batches": 0,
+          "seek_before_co_presence": false,
+          "total_active_options": 0,
+          "total_decision_batches": 0,
+          "total_direct_invitation_options": 0,
+          "total_remote_seek_options": 0
+        },
+        "A03->A02": {
+          "active_opportunity_batches": 0,
+          "chosen_active_count": 0,
+          "chosen_direct_invitation_count": 0,
+          "chosen_remote_seek_count": 0,
+          "direct_invitation_batches": 0,
+          "first_active_opportunity_minute": null,
+          "first_direct_invitation_minute": null,
+          "first_model_decision_minute": null,
+          "first_remote_seek_minute": null,
+          "local_batches": 0,
+          "model_batches": 0,
+          "non_appearance_reasons": [
+            "activity_uninterruptible:eat",
+            "no_life_boundary_reason",
+            "peer_uninterruptible:eat",
+            "social_window_closed_before_1100"
+          ],
+          "only_other_peer_active_batches": 0,
+          "primary_endpoint_active_opportunity": false,
+          "remote_seek_batches": 0,
+          "seek_before_co_presence": false,
+          "total_active_options": 0,
+          "total_decision_batches": 0,
+          "total_direct_invitation_options": 0,
+          "total_remote_seek_options": 0
+        }
+      },
+      "first_new_conversation": {
+        "opened": false,
+        "opened_minute": null,
+        "ordinary_bilateral": "N/A",
+        "proposals_count": 0,
+        "reason": "no_new_conversation_opened_in_window",
+        "strict_bilateral": "N/A"
+      },
+      "funnel_counts": {
+        "local_decisions_count": 0,
+        "model_decision_batches": 0,
+        "model_decisions_count": 0,
+        "model_request_slots_used": 0,
+        "total_decision_batches": 0
+      },
+      "last_committed_minute": 1980,
+      "local_decisions": [],
+      "memory_audit_1300_farewell": {
+        "A02": {
+          "first_active_opportunity": {
+            "reason": "no_active_opportunity_in_window",
+            "status": "N/A"
+          },
+          "first_model_decision": {
+            "reason": "no_natural_model_decision_in_window",
+            "status": "N/A"
+          },
+          "other_natural_model_decisions": [],
+          "storage_at_1860": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 250,
+            "book_encounters": 10,
+            "book_last_interaction": {
+              "age_min": 561,
+              "direction": "received",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute_checked": 1860,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 562,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 5,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "listener",
+            "source_utterance_ordinal": 559
+          },
+          "storage_at_end": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 301,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 681,
+              "direction": "received",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute_checked": 1980,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 562,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 5,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "listener",
+            "source_utterance_ordinal": 559
+          }
+        },
+        "A03": {
+          "first_active_opportunity": {
+            "reason": "no_active_opportunity_in_window",
+            "status": "N/A"
+          },
+          "first_model_decision": {
+            "reason": "no_natural_model_decision_in_window",
+            "status": "N/A"
+          },
+          "other_natural_model_decisions": [],
+          "storage_at_1860": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 250,
+            "book_encounters": 10,
+            "book_last_interaction": {
+              "age_min": 561,
+              "direction": "sent",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute_checked": 1860,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 560,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 7,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "speaker",
+            "source_utterance_ordinal": 559
+          },
+          "storage_at_end": {
+            "book_bilateral_chats": 0,
+            "book_co_present_min": 301,
+            "book_encounters": 12,
+            "book_last_interaction": {
+              "age_min": 681,
+              "direction": "sent",
+              "kind": "speech"
+            },
+            "farewell_minute": 1300,
+            "in_recent_8": true,
+            "kind": "speech",
+            "knowledge": "experience",
+            "minute_checked": 1980,
+            "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+            "ordinal": 560,
+            "provenance_verified": true,
+            "raw_episode_present": true,
+            "recent_8_count": 7,
+            "recent_8_rank": 1,
+            "retrieval_tested": false,
+            "role": "speaker",
+            "source_utterance_ordinal": 559
+          }
+        }
+      },
+      "model_decisions": [],
+      "observation_incomplete": false,
+      "offline_cost_estimate": {
+        "actual_cache_hit": null,
+        "actual_settled_microyuan": null,
+        "actual_tokens": null,
+        "batches": 0,
+        "cumulative_conservative_reserve_microyuan": 0,
+        "hard_bound_verified": false,
+        "holds": [],
+        "model_slots_used": 0,
+        "note": "Offline conservative reservation estimates only; zero real dispatches or fees.",
+        "peak_batch_reserve_microyuan": 0,
+        "verified_upper_bound": null
+      },
+      "primary_endpoint": {
+        "A02->A03": false,
+        "A03->A02": false,
+        "any_direction": false,
+        "tri_value_semantics": "true=observed, false=complete_window_not_observed, null=truncated_not_observed"
+      },
+      "privacy_audit": {
+        "a01_p2_private_leak": false,
+        "invisible_location_leaked": false,
+        "unauthorized_relay": false
+      },
+      "re_encounter": {
+        "achieved": true,
+        "first_kind": "sustained",
+        "first_minute": 1885,
+        "instant_count": 0,
+        "instant_encounters": [],
+        "room": "KITCHEN_DINING",
+        "settled_minutes": 51,
+        "sustained_count": 2,
+        "sustained_intervals": [
+          {
+            "end": 1886,
+            "minutes": 1,
+            "room": "KITCHEN_DINING",
+            "start": 1885
+          },
+          {
+            "end": 1980,
+            "minutes": 50,
+            "room": "STUDY",
+            "start": 1930
+          }
+        ]
+      },
+      "source_label": "deterministic_from_verified_1860",
+      "status": "complete",
+      "timeline": [
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1883,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1884,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "KITCHEN_DINING",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1885,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": true,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1886,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "move",
+              "destination_id": "GARDEN",
+              "location_id": null
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1887,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "alone",
+              "destination_id": null,
+              "location_id": "BEDROOM_A01"
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1902,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "move",
+              "destination_id": "LIVING_ROOM",
+              "location_id": null
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1903,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "move",
+              "destination_id": "KITCHEN_DINING",
+              "location_id": null
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1904,
+          "modes": {},
+          "mutual_a01_a02_after": true,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A02": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1915,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A02": {
+              "current_activity": "move",
+              "destination_id": "STUDY",
+              "location_id": null
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1916,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "read",
+              "destination_id": null,
+              "location_id": "GARDEN"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1929,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": false,
+          "positions_after": {
+            "A01": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "move",
+              "destination_id": "STUDY",
+              "location_id": null
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1930,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": true,
+          "positions_after": {
+            "A01": {
+              "current_activity": "eat",
+              "destination_id": null,
+              "location_id": "KITCHEN_DINING"
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1934,
+          "modes": {},
+          "mutual_a01_a02_after": false,
+          "mutual_a01_a03_after": false,
+          "mutual_a02_a03_after": true,
+          "positions_after": {
+            "A01": {
+              "current_activity": "move",
+              "destination_id": "STUDY",
+              "location_id": null
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1935,
+          "modes": {},
+          "mutual_a01_a02_after": true,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": true,
+          "positions_after": {
+            "A01": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        },
+        {
+          "actors": [],
+          "choices": {},
+          "minute": 1980,
+          "modes": {},
+          "mutual_a01_a02_after": true,
+          "mutual_a01_a03_after": true,
+          "mutual_a02_a03_after": true,
+          "positions_after": {
+            "A01": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A02": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            },
+            "A03": {
+              "current_activity": "work",
+              "destination_id": null,
+              "location_id": "STUDY"
+            }
+          },
+          "selected": {},
+          "targets": {},
+          "wire_quotes": {}
+        }
+      ],
+      "trigger": null,
+      "window": [
+        1860,
+        1980
+      ]
+    }
+  },
+  "mode": "offline_trajectories_separated",
+  "note": "Deterministic prefix and conditional offline trajectories are strictly separated from synthetic fixtures. No offline choice is a real resident decision.",
+  "stage": "P3.4B-2C-5A"
+}

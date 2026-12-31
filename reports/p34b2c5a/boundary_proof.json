@@ -1,0 +1,382 @@
+{
+  "anchors_1860_authoritative": {
+    "audit_sequence": 638,
+    "book_a02_a03_1861": {
+      "bilateral_chats": 0,
+      "co_present_min": 250,
+      "encounters": 10,
+      "last_interaction": {
+        "age_min": 561,
+        "direction": "received",
+        "kind": "speech"
+      },
+      "last_seen_age_min": 560,
+      "last_seen_room": "GARDEN",
+      "name": "周言",
+      "peer": "a80f5edc2a8fadff6ebf"
+    },
+    "book_a03_a02_1861": {
+      "bilateral_chats": 0,
+      "co_present_min": 250,
+      "encounters": 10,
+      "last_interaction": {
+        "age_min": 561,
+        "direction": "sent",
+        "kind": "speech"
+      },
+      "last_seen_age_min": 560,
+      "last_seen_room": "GARDEN",
+      "name": "陈浩",
+      "peer": "14757294f5b9d3ace0f0"
+    },
+    "config_digest": "c092852085791360f5529638f698df2e53fced19394c43003feb60c5a5620797",
+    "current_time": 1860,
+    "event_sequence": 498,
+    "farewell_1860": {
+      "A02": {
+        "in_recent_8": true,
+        "kind": "heard",
+        "knowledge": "direct",
+        "minute": 1300,
+        "ordinal": 562,
+        "raw_episode_present": true,
+        "recent_8_count": 5,
+        "recent_8_rank": 1,
+        "role": "listener",
+        "source_utterance": 559
+      },
+      "A03": {
+        "in_recent_8": true,
+        "kind": "speech",
+        "knowledge": "experience",
+        "minute": 1300,
+        "ordinal": 560,
+        "raw_episode_present": true,
+        "recent_8_count": 7,
+        "recent_8_rank": 1,
+        "role": "speaker",
+        "source_utterance": 559
+      }
+    },
+    "next_save": 1920,
+    "pending_events_1860": [
+      {
+        "actor": "A02",
+        "location": null,
+        "minute": 1883,
+        "priority": 1,
+        "target": null,
+        "type": "ACTIVITY_ENDED"
+      },
+      {
+        "actor": "A03",
+        "location": null,
+        "minute": 1886,
+        "priority": 1,
+        "target": null,
+        "type": "ACTIVITY_ENDED"
+      },
+      {
+        "actor": "A01",
+        "location": null,
+        "minute": 1902,
+        "priority": 1,
+        "target": null,
+        "type": "ACTIVITY_ENDED"
+      }
+    ],
+    "positions_1860": {
+      "A01": {
+        "available_at": 1902,
+        "current_activity": "alone",
+        "destination_id": null,
+        "energy": 0.9988,
+        "hunger": 0.3734,
+        "location_id": "BEDROOM_A01",
+        "plan_version": 2
+      },
+      "A02": {
+        "available_at": 1883,
+        "current_activity": "alone",
+        "destination_id": null,
+        "energy": 0.9916,
+        "hunger": 0.2253,
+        "location_id": "BEDROOM_A02",
+        "plan_version": 2
+      },
+      "A03": {
+        "available_at": 1886,
+        "current_activity": "eat",
+        "destination_id": null,
+        "energy": 0.9846,
+        "hunger": 0.276,
+        "location_id": "KITCHEN_DINING",
+        "plan_version": 2
+      }
+    },
+    "public_cross_check_passed": true,
+    "simulation_status": "finished",
+    "world_version": 498
+  },
+  "equivalence": {
+    "actual_diff_keys": [
+      "config_digest",
+      "event_sequence",
+      "simulation_status",
+      "world_version"
+    ],
+    "allowed_diff_keys": [
+      "config_digest",
+      "event_sequence",
+      "simulation_status",
+      "world_version"
+    ],
+    "allowed_diffs_detail": {
+      "config_digest": {
+        "ext_duration_2": "7230eb3d939a354a8316134b1ba95dd4c0e2efb64038715d7c4193e1941b55f3",
+        "orig_duration_1": "c092852085791360f5529638f698df2e53fced19394c43003feb60c5a5620797"
+      },
+      "event_sequence": {
+        "ext_duration_2": 497,
+        "orig_duration_1": 498
+      },
+      "simulation_status": {
+        "ext_duration_2": "running",
+        "orig_duration_1": "finished"
+      },
+      "world_version": {
+        "ext_duration_2": 497,
+        "orig_duration_1": 498
+      }
+    },
+    "book_equal_to_1860": true,
+    "business_events_count_to_1860": 320,
+    "day2_plans_already_generated_before_1860": {
+      "A01": {
+        "activity_end": 1902,
+        "activity_goal": "alone",
+        "activity_start": 1858,
+        "plan_version": 2
+      },
+      "A02": {
+        "activity_end": 1883,
+        "activity_goal": "alone",
+        "activity_start": 1846,
+        "plan_version": 2
+      },
+      "A03": {
+        "activity_end": 1886,
+        "activity_goal": "eat",
+        "activity_start": 1856,
+        "plan_version": 2
+      }
+    },
+    "decisions_semantic_equal_to_1860": true,
+    "due_events_at_1860": [],
+    "earliest_post_1860_event_minute": 1883,
+    "equivalent_through_1860": true,
+    "event_sequence_delta": 1,
+    "events_equal_to_1860": true,
+    "ledger_equal_to_1860": true,
+    "pending_events_equal_at_1860": true,
+    "prefix_1218_semantic_equal": true,
+    "private_history_equal_to_1860": true,
+    "private_history_rows_to_1860": 638,
+    "unexpected_diff_keys": [],
+    "unresumable_finished_check": {
+      "advance_past_1860_rejected": true,
+      "engine_finished_guard_rejected": true,
+      "status_remains_finished": true
+    },
+    "windows_equal_to_1860": true,
+    "world_day_vs_quota_day": {
+      "day2_first_social_window_minute": 2100,
+      "minute_1860_clock": "Day 2 07:00",
+      "minute_1860_world_day_index": 1,
+      "minute_1980_clock": "Day 2 09:00",
+      "quota_day_is_beijing_wall_clock": true,
+      "simulated_crossday_resets_real_budget": false,
+      "simulation_end_4er": 1860,
+      "simulation_end_5a_extended": 3300,
+      "simulation_start": 420,
+      "social_windows_minute_of_day": [
+        660,
+        840,
+        1080
+      ]
+    },
+    "world_finished_control_event_only": true,
+    "world_version_delta": 1
+  },
+  "mode": "offline_boundary_proof",
+  "parity_checks": {
+    "baseline_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+    "events_in_window_1860_1980": 34,
+    "hooks_on_vs_off_point_identical": true,
+    "minute_by_minute_business_equal": true,
+    "minute_by_minute_endpoints_equal": true,
+    "minute_by_minute_events_equal": true,
+    "no_hook_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab"
+  },
+  "point_1860_extended": "8f38a2b576e293876e196fffdaa5817d1eea4db965f983c256cb382ace99e374",
+  "stage": "P3.4B-2C-5A",
+  "two_process_replay": {
+    "baseline_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+    "exact_match": true,
+    "first_model_batch": null,
+    "full_digest": "5ec2a0a7d03e18b19ea070fec7489bf59907ccc7d48efc168d5ce64c9ab23fcf",
+    "memory_audit": {
+      "A02": {
+        "first_active_opportunity": {
+          "reason": "no_active_opportunity_in_window",
+          "status": "N/A"
+        },
+        "first_model_decision": {
+          "reason": "no_natural_model_decision_in_window",
+          "status": "N/A"
+        },
+        "other_natural_model_decisions": [],
+        "storage_at_1860": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 250,
+          "book_encounters": 10,
+          "book_last_interaction": {
+            "age_min": 561,
+            "direction": "received",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "heard",
+          "knowledge": "direct",
+          "minute_checked": 1860,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 562,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 5,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "listener",
+          "source_utterance_ordinal": 559
+        },
+        "storage_at_end": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 301,
+          "book_encounters": 12,
+          "book_last_interaction": {
+            "age_min": 681,
+            "direction": "received",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "heard",
+          "knowledge": "direct",
+          "minute_checked": 1980,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 562,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 5,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "listener",
+          "source_utterance_ordinal": 559
+        }
+      },
+      "A03": {
+        "first_active_opportunity": {
+          "reason": "no_active_opportunity_in_window",
+          "status": "N/A"
+        },
+        "first_model_decision": {
+          "reason": "no_natural_model_decision_in_window",
+          "status": "N/A"
+        },
+        "other_natural_model_decisions": [],
+        "storage_at_1860": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 250,
+          "book_encounters": 10,
+          "book_last_interaction": {
+            "age_min": 561,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "speech",
+          "knowledge": "experience",
+          "minute_checked": 1860,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 560,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 7,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "speaker",
+          "source_utterance_ordinal": 559
+        },
+        "storage_at_end": {
+          "book_bilateral_chats": 0,
+          "book_co_present_min": 301,
+          "book_encounters": 12,
+          "book_last_interaction": {
+            "age_min": 681,
+            "direction": "sent",
+            "kind": "speech"
+          },
+          "farewell_minute": 1300,
+          "in_recent_8": true,
+          "kind": "speech",
+          "knowledge": "experience",
+          "minute_checked": 1980,
+          "note": "Storage state only; no natural model request fabricated at this checkpoint.",
+          "ordinal": 560,
+          "provenance_verified": true,
+          "raw_episode_present": true,
+          "recent_8_count": 7,
+          "recent_8_rank": 1,
+          "retrieval_tested": false,
+          "role": "speaker",
+          "source_utterance_ordinal": 559
+        }
+      }
+    },
+    "point_1860_extended": "8f38a2b576e293876e196fffdaa5817d1eea4db965f983c256cb382ace99e374",
+    "prefix_point": "d1a507e44d934c9aca7578b8355533b52c89bdd6ba325ee0c91d7513f3b6d0ab",
+    "primary_endpoint": {
+      "A02->A03": false,
+      "A03->A02": false,
+      "any_direction": false,
+      "tri_value_semantics": "true=observed, false=complete_window_not_observed, null=truncated_not_observed"
+    },
+    "processes": 2,
+    "re_encounter": {
+      "achieved": true,
+      "first_kind": "sustained",
+      "first_minute": 1885,
+      "instant_count": 0,
+      "instant_encounters": [],
+      "room": "KITCHEN_DINING",
+      "settled_minutes": 51,
+      "sustained_count": 2,
+      "sustained_intervals": [
+        {
+          "end": 1886,
+          "minutes": 1,
+          "room": "KITCHEN_DINING",
+          "start": 1885
+        },
+        {
+          "end": 1980,
+          "minutes": 50,
+          "room": "STUDY",
+          "start": 1930
+        }
+      ]
+    }
+  }
+}
