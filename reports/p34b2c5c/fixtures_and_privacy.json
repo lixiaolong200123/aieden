@@ -1,0 +1,288 @@
+{
+  "all_passed": true,
+  "cases": {
+    "counterexample_01_other_minute": {
+      "code": "minute_out_of_5c_scope",
+      "detail": 2106,
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_02_other_actor": {
+      "code": "actors_out_of_5c_scope",
+      "detail": [
+        "A01",
+        "A03"
+      ],
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_03_missing_actor": {
+      "code": "actors_out_of_5c_scope",
+      "detail": [
+        "A02"
+      ],
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_04_in_chat": {
+      "code": "active_chat_out_of_5c_scope",
+      "detail": [
+        "fake_chat"
+      ],
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_05_invisible_whisper_target": {
+      "code": "whisper_target_not_visible_peer",
+      "detail": "A03",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_06_whisper_cooldown_active": {
+      "code": "whisper_offered_under_active_cooldown",
+      "detail": "A01",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_07_duplicate_whisper": {
+      "code": "duplicate_whisper_option_for_target",
+      "detail": "A02",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_08_swapped_target": {
+      "code": "whisper_batch_binding_mismatch",
+      "detail": {
+        "bound": "A03",
+        "decoded": "A02",
+        "option_id": "61e91925bd71da85e88a/2"
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_09_misaligned_display_pick": {
+      "code": "decode_options_failed",
+      "detail": "试验条件不符",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_10_whisper_content_injected": {
+      "code": "decode_options_failed",
+      "detail": "试验条件不符",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_10b_whisper_option_content_via_prepare": {
+      "code": "whisper_wire_keys_exceed_minimal_schema",
+      "detail": {
+        "actual": [
+          "activity",
+          "content",
+          "peer",
+          "room",
+          "window"
+        ],
+        "allowed": [
+          "activity",
+          "peer",
+          "room",
+          "window"
+        ],
+        "pick": 3
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_11_private_history_injected": {
+      "code": "private_episode_in_payload",
+      "detail": "c08d6685f04affd795b1",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_12a_unverified_relay_or_summary": {
+      "code": "episode_missing_committed_provenance",
+      "detail": {
+        "kind": "heard",
+        "minute": 1400
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_12b_unexpected_effects_key": {
+      "code": "unknown_payload_keys",
+      "detail": [
+        "effects"
+      ],
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_12c_non_past_episode": {
+      "code": "episode_not_strictly_past",
+      "detail": 2105,
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_12d_private_ancestor_relay": {
+      "code": "heard_episode_provenance_rejected",
+      "detail": "private_ancestor",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_13_invisible_location_leak": {
+      "code": "seek_location_leak_or_invalid_known_room",
+      "detail": {
+        "known": "STUDY",
+        "room": "BEDROOM_A03",
+        "target": "A03"
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_14a_batch_signature_changed": {
+      "code": "batch_signature_mismatch",
+      "detail": "A02",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_14b_execution_signature_changed": {
+      "code": "execution_signature_mismatch",
+      "detail": "A01",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15a_half_batch_missing": {
+      "code": "half_batch_missing_actor",
+      "detail": [
+        "A02"
+      ],
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15b_bool_as_int": {
+      "code": "invalid_pick_type_or_range",
+      "detail": {
+        "actor": "A02",
+        "type": "bool",
+        "value": "True"
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15c_out_of_range_pick": {
+      "code": "invalid_pick_type_or_range",
+      "detail": {
+        "actor": "A02",
+        "type": "int",
+        "value": "99"
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15d_cross_actor_response": {
+      "code": "cross_actor_response",
+      "detail": {
+        "declared": "A02",
+        "slot": "A01"
+      },
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15e_duplicate_actor_arrival": {
+      "code": "duplicate_response_for_actor",
+      "detail": "A01",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15f_timeout_response": {
+      "code": "response_error_or_timeout",
+      "detail": "A02",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_15g_native_packet_bool_rejected": {
+      "code": "native_parse_failed",
+      "detail": "A02:",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true,
+      "valid_packet_order_invariant": true
+    },
+    "counterexample_16_unverified_anchor_blocked": {
+      "code": "historical_anchor_not_verified",
+      "detail": null,
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "counterexample_17_request_byte_diff_rejected": {
+      "code": "request_body_modified_bytes_differ",
+      "detail": "A01",
+      "passed": true,
+      "rejected": true,
+      "synthetic_fixture": true
+    },
+    "httpx_socks_proxy_isolation": {
+      "context_exit_fail_closed_conflict": true,
+      "offline_sentinel_triggered": true,
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "privacy_4dr_7probes": {
+      "passed": true,
+      "private_relay_to_public": false,
+      "probes": {
+        "direct_whisper_to_private_rejected": true,
+        "direct_whisper_to_public_rejected": true,
+        "indirect_whisper_multihop_rejected": true,
+        "mixed_memory_public_retained_private_excluded": true,
+        "private_memory_retained": true,
+        "public_direct_relay_allowed": true,
+        "public_multihop_relay_allowed": true
+      },
+      "synthetic_fixture": true
+    },
+    "synthetic_valid_2105_control": {
+      "batch_signature": "5b16d55f3a6e5e09fd1d048349efa7c6f6a4818e86617116d604d4591ac1547a",
+      "old_5b_gate_still_rejected": true,
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    "unchanged_global_4e_5b_constants": {
+      "PRIVATE_BLOCKED_CHOICES": [
+        "whisper"
+      ],
+      "passed": true,
+      "synthetic_fixture": true,
+      "whisper_in_SUPPORTED_NON_CHAT": false
+    }
+  },
+  "key_reads": 0,
+  "note": "Strictly separated synthetic counterexamples and privacy probes; zero dependency on host 4E-R ledger.",
+  "passed": 32,
+  "total": 32
+}

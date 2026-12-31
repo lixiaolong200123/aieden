@@ -1,0 +1,71 @@
+{
+  "authorized": false,
+  "baseline_commits": {
+    "base_4e": "630a1bc23c90e0a772f4705a1f519646eb6a6643",
+    "release_4er": "e6f46f65dba0f952c45b3ef3fe7f845d9dc70d1b",
+    "report_4er": "4bc3c0789ffa277f5b4e485881cfdaa2228d7a2d",
+    "report_5a": "b88c81d18a95ec9b185aedcb20a52a72b5a71440",
+    "report_5b": "c36a9c29eaf5c72856f0cb1300555a436fefb0dd"
+  },
+  "blocked_reason": "host_evidence_inventory_mismatch:Conflict",
+  "dispatch": false,
+  "engineering_gates": {
+    "all_gates_passed": false,
+    "engineering_status": "BLOCKED",
+    "failed_gates": [
+      "verified_4er_seal_and_isolated_checkout",
+      "handoff_1860_1980_2104_continuity_ok",
+      "old_5b_gate_reproduces_rejection",
+      "request_parity_minute_jump_and_process_ok",
+      "zero_byte_request_diff_and_anchors_ok",
+      "matrix_380_exhaustive_and_counts_ok",
+      "order_repeat_and_hook_off_parity_ok"
+    ],
+    "gates": {
+      "git_lineage_and_protected_files_ok": true,
+      "handoff_1860_1980_2104_continuity_ok": false,
+      "httpx_socks_proxy_isolation_passed": true,
+      "matrix_380_exhaustive_and_counts_ok": false,
+      "old_5b_gate_reproduces_rejection": false,
+      "order_repeat_and_hook_off_parity_ok": false,
+      "request_parity_minute_jump_and_process_ok": false,
+      "synthetic_counterexamples_all_passed": true,
+      "verified_4er_seal_and_isolated_checkout": false,
+      "zero_byte_request_diff_and_anchors_ok": false,
+      "zero_real_spend_and_zero_key_reads": true
+    }
+  },
+  "engineering_status": "BLOCKED",
+  "missing_evidence": [
+    "host_evidence_pin"
+  ],
+  "mode": "offline_rehearsal_only",
+  "new_real_cost_microyuan": 0,
+  "new_real_reserve_microyuan": 0,
+  "prior_pre_incident_artifacts_note": "Other JSON files in reports/p34b2c5c/ (gate_comparison.json, menu_binding_proof.json, matrix_380.json, rollback_and_cost.json) were generated immediately prior to the isolated-5B os.link st_ctime_ns side-effect on observation.json and are preserved for chief-designer inspection; current host re-verification is BLOCKED until a ruling on the st_ctime_ns pin is issued.",
+  "real_key_reads": 0,
+  "real_outbound": 0,
+  "reproduction_commands": [
+    ".venv/bin/python -m tools.eden_whisper_scope --verify-start",
+    ".venv/bin/python -m tools.eden_whisper_scope --compare-gates",
+    ".venv/bin/python -m tools.eden_whisper_scope --matrix",
+    ".venv/bin/python -m tools.eden_whisper_scope --fixtures",
+    ".venv/bin/python -m tools.eden_whisper_scope --privacy",
+    ".venv/bin/python -m tools.eden_whisper_scope --replay"
+  ],
+  "scientific_status": {
+    "a01_real_choice": "not_run",
+    "a02_real_choice": "not_run",
+    "a03_model_request_at_2105": "N/A",
+    "historical_re_verification_status": "blocked_pending_host_pin_ruling",
+    "real_resident_choice_2105": "not_run"
+  },
+  "stage": "P3.4B-2C-5C",
+  "synthetic_fixtures_summary": {
+    "all_passed": true,
+    "httpx_socks_proxy_isolation_passed": true,
+    "passed": 32,
+    "privacy_4dr_7probes_passed": true,
+    "total": 32
+  }
+}

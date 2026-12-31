@@ -1,0 +1,952 @@
+{
+  "batch_signature": "4fd77da283e1b585a74f462d25ad57addfecf0f1c7e4ae6ee8e2d30b2875242d",
+  "minute": 2105,
+  "per_actor": {
+    "A01": {
+      "active_options_by_peer": {
+        "A02": {
+          "active_option_count": 4,
+          "direct_invitation_options": [
+            {
+              "activity": "talk",
+              "choice": "talk",
+              "pick": 5,
+              "room": "LIVING_ROOM"
+            },
+            {
+              "activity": "read",
+              "choice": "invite",
+              "pick": 11,
+              "room": "STUDY"
+            },
+            {
+              "activity": "eat",
+              "choice": "invite",
+              "pick": 13,
+              "room": "KITCHEN_DINING"
+            },
+            {
+              "activity": "walk",
+              "choice": "invite",
+              "pick": 16,
+              "room": "GARDEN"
+            }
+          ],
+          "has_active_opportunity": true,
+          "has_direct_invitation": true,
+          "has_remote_seek": false,
+          "join_options": [],
+          "passive_response_options": [],
+          "remote_seek_options": []
+        },
+        "A03": {
+          "active_option_count": 1,
+          "direct_invitation_options": [],
+          "has_active_opportunity": true,
+          "has_direct_invitation": false,
+          "has_remote_seek": true,
+          "join_options": [],
+          "passive_response_options": [],
+          "remote_seek_options": [
+            {
+              "activity": "knock",
+              "choice": "knock",
+              "pick": 15,
+              "room": "BEDROOM_A03"
+            }
+          ]
+        }
+      },
+      "actor": "A01",
+      "binding_rows": [
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 1,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/9",
+          "original_1based": 10,
+          "original_index": 9,
+          "peer_ref": null,
+          "room": "STUDY",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "quiet",
+          "display_differs_from_index": true,
+          "display_pick": 2,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/11",
+          "original_1based": 12,
+          "original_index": 11,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 3,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/7",
+          "original_1based": 8,
+          "original_index": 7,
+          "peer_ref": null,
+          "room": "GARDEN",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "replace",
+          "display_differs_from_index": true,
+          "display_pick": 4,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/3",
+          "original_1based": 4,
+          "original_index": 3,
+          "peer_ref": null,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "wire_field_keys": [
+            "item"
+          ]
+        },
+        {
+          "activity": "talk",
+          "choice": "talk",
+          "display_differs_from_index": true,
+          "display_pick": 5,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/16",
+          "original_1based": 17,
+          "original_index": 16,
+          "peer_ref": "b1ae2dda27572a783555",
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": false,
+          "display_pick": 6,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/6",
+          "original_1based": 7,
+          "original_index": 6,
+          "peer_ref": null,
+          "room": "BEDROOM_A01",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 7,
+          "goal": "eat",
+          "option_id": "248719350117aa2aa0ab/1",
+          "original_1based": 2,
+          "original_index": 1,
+          "peer_ref": null,
+          "room": "KITCHEN_DINING",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "wait",
+          "display_differs_from_index": true,
+          "display_pick": 8,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/10",
+          "original_1based": 11,
+          "original_index": 10,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "solitude",
+          "display_differs_from_index": true,
+          "display_pick": 9,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/12",
+          "original_1based": 13,
+          "original_index": 12,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 10,
+          "goal": "rest",
+          "option_id": "248719350117aa2aa0ab/2",
+          "original_1based": 3,
+          "original_index": 2,
+          "peer_ref": null,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "wire_field_keys": [
+            "item"
+          ]
+        },
+        {
+          "activity": "read",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 11,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/15",
+          "original_1based": 16,
+          "original_index": 15,
+          "peer_ref": "b1ae2dda27572a783555",
+          "room": "STUDY",
+          "target": "A02",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": "whisper",
+          "choice": "whisper",
+          "display_differs_from_index": true,
+          "display_pick": 12,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/17",
+          "original_1based": 18,
+          "original_index": 17,
+          "peer_ref": "b1ae2dda27572a783555",
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": "eat",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 13,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/14",
+          "original_1based": 15,
+          "original_index": 14,
+          "peer_ref": "b1ae2dda27572a783555",
+          "room": "KITCHEN_DINING",
+          "target": "A02",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 14,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/8",
+          "original_1based": 9,
+          "original_index": 8,
+          "peer_ref": null,
+          "room": "KITCHEN_DINING",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": "knock",
+          "choice": "knock",
+          "display_differs_from_index": true,
+          "display_pick": 15,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/18",
+          "original_1based": 19,
+          "original_index": 18,
+          "peer_ref": "1d9a495afeb9c5b9cab4",
+          "room": "BEDROOM_A03",
+          "target": "A03",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": "walk",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 16,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/13",
+          "original_1based": 14,
+          "original_index": 13,
+          "peer_ref": "b1ae2dda27572a783555",
+          "room": "GARDEN",
+          "target": "A02",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "continue",
+          "display_differs_from_index": true,
+          "display_pick": 17,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/0",
+          "original_1based": 1,
+          "original_index": 0,
+          "peer_ref": null,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "wire_field_keys": [
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "abandon",
+          "display_differs_from_index": true,
+          "display_pick": 18,
+          "goal": null,
+          "option_id": "248719350117aa2aa0ab/4",
+          "original_1based": 5,
+          "original_index": 4,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 19,
+          "goal": "alone",
+          "option_id": "248719350117aa2aa0ab/5",
+          "original_1based": 6,
+          "original_index": 5,
+          "peer_ref": null,
+          "room": "BALCONY",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        }
+      ],
+      "menu_count": 19,
+      "option_kinds": [
+        "abandon",
+        "continue",
+        "invite",
+        "knock",
+        "postpone",
+        "quiet",
+        "replace",
+        "solitude",
+        "talk",
+        "wait",
+        "whisper"
+      ],
+      "provenance_audit": {
+        "commitments_checked": 0,
+        "earlier_field_present": false,
+        "effects_field_present": false,
+        "episodes": [],
+        "episodes_checked": 0,
+        "invisible_location_leaked": false,
+        "people_field_present": false,
+        "private_episode_found": false,
+        "recent_checked": 5
+      },
+      "quote": {
+        "estimated_cost": 22968,
+        "input_estimate": 10460,
+        "model": "deepseek-flash",
+        "output_limit": 256,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+        "sha256": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+        "verified_upper_bound": null,
+        "wire_bytes": 4718
+      },
+      "reasons": [
+        "new_peer"
+      ],
+      "room": "LIVING_ROOM",
+      "visible_peers": [
+        "A02"
+      ],
+      "whisper_options": [
+        {
+          "option_id": "248719350117aa2aa0ab/17",
+          "peer_ref": "b1ae2dda27572a783555",
+          "pick": 12,
+          "room": "LIVING_ROOM",
+          "target": "A02",
+          "window": [
+            2106,
+            2120
+          ],
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        }
+      ],
+      "wire_bytes": 4718,
+      "wire_sha256": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+      "zero_byte_diff_vs_old_raw": true
+    },
+    "A02": {
+      "active_options_by_peer": {
+        "A01": {
+          "active_option_count": 4,
+          "direct_invitation_options": [
+            {
+              "activity": "eat",
+              "choice": "invite",
+              "pick": 5,
+              "room": "KITCHEN_DINING"
+            },
+            {
+              "activity": "read",
+              "choice": "invite",
+              "pick": 6,
+              "room": "STUDY"
+            },
+            {
+              "activity": "talk",
+              "choice": "talk",
+              "pick": 10,
+              "room": "LIVING_ROOM"
+            },
+            {
+              "activity": "walk",
+              "choice": "invite",
+              "pick": 15,
+              "room": "GARDEN"
+            }
+          ],
+          "has_active_opportunity": true,
+          "has_direct_invitation": true,
+          "has_remote_seek": false,
+          "join_options": [],
+          "passive_response_options": [],
+          "remote_seek_options": []
+        },
+        "A03": {
+          "active_option_count": 2,
+          "direct_invitation_options": [],
+          "has_active_opportunity": true,
+          "has_direct_invitation": false,
+          "has_remote_seek": true,
+          "join_options": [],
+          "passive_response_options": [],
+          "remote_seek_options": [
+            {
+              "activity": null,
+              "choice": "seek",
+              "pick": 3,
+              "room": "STUDY"
+            },
+            {
+              "activity": "knock",
+              "choice": "knock",
+              "pick": 8,
+              "room": "BEDROOM_A03"
+            }
+          ]
+        }
+      },
+      "actor": "A02",
+      "binding_rows": [
+        {
+          "activity": null,
+          "choice": "wait",
+          "display_differs_from_index": true,
+          "display_pick": 1,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/10",
+          "original_1based": 11,
+          "original_index": 10,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 2,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/5",
+          "original_1based": 6,
+          "original_index": 5,
+          "peer_ref": null,
+          "room": "BALCONY",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "seek",
+          "display_differs_from_index": true,
+          "display_pick": 3,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/19",
+          "original_1based": 20,
+          "original_index": 19,
+          "peer_ref": "a80f5edc2a8fadff6ebf",
+          "room": "STUDY",
+          "target": "A03",
+          "wire_field_keys": [
+            "peer",
+            "room"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "replace",
+          "display_differs_from_index": true,
+          "display_pick": 4,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/3",
+          "original_1based": 4,
+          "original_index": 3,
+          "peer_ref": null,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "wire_field_keys": [
+            "item"
+          ]
+        },
+        {
+          "activity": "eat",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 5,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/14",
+          "original_1based": 15,
+          "original_index": 14,
+          "peer_ref": "094fce520d144ba994c0",
+          "room": "KITCHEN_DINING",
+          "target": "A01",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": "read",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 6,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/15",
+          "original_1based": 16,
+          "original_index": 15,
+          "peer_ref": "094fce520d144ba994c0",
+          "room": "STUDY",
+          "target": "A01",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": false,
+          "display_pick": 7,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/7",
+          "original_1based": 8,
+          "original_index": 7,
+          "peer_ref": null,
+          "room": "GARDEN",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": "knock",
+          "choice": "knock",
+          "display_differs_from_index": true,
+          "display_pick": 8,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/18",
+          "original_1based": 19,
+          "original_index": 18,
+          "peer_ref": "a80f5edc2a8fadff6ebf",
+          "room": "BEDROOM_A03",
+          "target": "A03",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": false,
+          "display_pick": 9,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/9",
+          "original_1based": 10,
+          "original_index": 9,
+          "peer_ref": null,
+          "room": "STUDY",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": "talk",
+          "choice": "talk",
+          "display_differs_from_index": true,
+          "display_pick": 10,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/16",
+          "original_1based": 17,
+          "original_index": 16,
+          "peer_ref": "094fce520d144ba994c0",
+          "room": "LIVING_ROOM",
+          "target": "A01",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 11,
+          "goal": "rest",
+          "option_id": "91b5299bccf339173080/2",
+          "original_1based": 3,
+          "original_index": 2,
+          "peer_ref": null,
+          "room": "LIVING_ROOM",
+          "target": null,
+          "wire_field_keys": [
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "abandon",
+          "display_differs_from_index": true,
+          "display_pick": 12,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/4",
+          "original_1based": 5,
+          "original_index": 4,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 13,
+          "goal": "eat",
+          "option_id": "91b5299bccf339173080/1",
+          "original_1based": 2,
+          "original_index": 1,
+          "peer_ref": null,
+          "room": "KITCHEN_DINING",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 14,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/8",
+          "original_1based": 9,
+          "original_index": 8,
+          "peer_ref": null,
+          "room": "KITCHEN_DINING",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": "walk",
+          "choice": "invite",
+          "display_differs_from_index": true,
+          "display_pick": 15,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/13",
+          "original_1based": 14,
+          "original_index": 13,
+          "peer_ref": "094fce520d144ba994c0",
+          "room": "GARDEN",
+          "target": "A01",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "postpone",
+          "display_differs_from_index": true,
+          "display_pick": 16,
+          "goal": "alone",
+          "option_id": "91b5299bccf339173080/6",
+          "original_1based": 7,
+          "original_index": 6,
+          "peer_ref": null,
+          "room": "BEDROOM_A02",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "continue",
+          "display_differs_from_index": true,
+          "display_pick": 17,
+          "goal": "read",
+          "option_id": "91b5299bccf339173080/0",
+          "original_1based": 1,
+          "original_index": 0,
+          "peer_ref": null,
+          "room": "GARDEN",
+          "target": null,
+          "wire_field_keys": [
+            "attempt",
+            "item"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "solitude",
+          "display_differs_from_index": true,
+          "display_pick": 18,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/12",
+          "original_1based": 13,
+          "original_index": 12,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        },
+        {
+          "activity": "whisper",
+          "choice": "whisper",
+          "display_differs_from_index": true,
+          "display_pick": 19,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/17",
+          "original_1based": 18,
+          "original_index": 17,
+          "peer_ref": "094fce520d144ba994c0",
+          "room": "LIVING_ROOM",
+          "target": "A01",
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        },
+        {
+          "activity": null,
+          "choice": "quiet",
+          "display_differs_from_index": true,
+          "display_pick": 20,
+          "goal": null,
+          "option_id": "91b5299bccf339173080/11",
+          "original_1based": 12,
+          "original_index": 11,
+          "peer_ref": null,
+          "room": null,
+          "target": null,
+          "wire_field_keys": []
+        }
+      ],
+      "menu_count": 20,
+      "option_kinds": [
+        "abandon",
+        "continue",
+        "invite",
+        "knock",
+        "postpone",
+        "quiet",
+        "replace",
+        "seek",
+        "solitude",
+        "talk",
+        "wait",
+        "whisper"
+      ],
+      "provenance_audit": {
+        "commitments_checked": 0,
+        "earlier_field_present": false,
+        "effects_field_present": false,
+        "episodes": [
+          {
+            "channel": null,
+            "kind": "deadline",
+            "knowledge": "experience",
+            "minute": 1234,
+            "ordinal": 497,
+            "provenance_verified": true,
+            "strictly_past": true
+          },
+          {
+            "channel": "public",
+            "kind": "heard",
+            "knowledge": "direct",
+            "minute": 1300,
+            "ordinal": 562,
+            "provenance_verified": true,
+            "strictly_past": true
+          },
+          {
+            "channel": null,
+            "kind": "response",
+            "knowledge": "experience",
+            "minute": 1299,
+            "ordinal": 544,
+            "provenance_verified": true,
+            "strictly_past": true
+          }
+        ],
+        "episodes_checked": 3,
+        "invisible_location_leaked": false,
+        "people_field_present": false,
+        "private_episode_found": false,
+        "recent_checked": 5
+      },
+      "quote": {
+        "estimated_cost": 26096,
+        "input_estimate": 12024,
+        "model": "deepseek-flash",
+        "output_limit": 256,
+        "rate_version": "flash-2026-12-24/V4.1-Flash-1214/exact-v1",
+        "sha256": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532",
+        "verified_upper_bound": null,
+        "wire_bytes": 5500
+      },
+      "reasons": [
+        "new_peer"
+      ],
+      "room": "LIVING_ROOM",
+      "visible_peers": [
+        "A01"
+      ],
+      "whisper_options": [
+        {
+          "option_id": "91b5299bccf339173080/17",
+          "peer_ref": "094fce520d144ba994c0",
+          "pick": 19,
+          "room": "LIVING_ROOM",
+          "target": "A01",
+          "window": [
+            2106,
+            2120
+          ],
+          "wire_field_keys": [
+            "activity",
+            "peer",
+            "room",
+            "window"
+          ]
+        }
+      ],
+      "wire_bytes": 5500,
+      "wire_sha256": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532",
+      "zero_byte_diff_vs_old_raw": true
+    }
+  },
+  "stage": "P3.4B-2C-5C",
+  "whisper_minimal_schema": {
+    "activity": "literal 'whisper'",
+    "peer": "str (20-char local reference resolving to currently visible face-to-face peer)",
+    "room": "str (current public room == observation.room)",
+    "window": "list[int, int] of length 2 equal to [minute + 1, minute + reply_minutes]"
+  }
+}

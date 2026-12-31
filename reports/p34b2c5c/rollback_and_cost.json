@@ -1,0 +1,226 @@
+{
+  "cost_and_next_stage": {
+    "batch_conservative_reserve_microyuan": 49064,
+    "batch_conservative_reserve_yuan": 0.049064,
+    "beijing_daily_separate_from_project": true,
+    "cannot_dispatch_a02_alone": true,
+    "future_first_batch_actors_atomic": [
+      "A01",
+      "A02"
+    ],
+    "future_first_batch_real_requests_required": 2,
+    "hard_bound_verified": false,
+    "is_supplier_actual_debit": false,
+    "matches_reference_batch_reserve": true,
+    "next_stage_recommendation": "Recommend submitting an independent chief-designer review for a single-batch (2105, 2-request) live-enablement protocol that binds this exact 5C whisper-intent stop rule before any real dispatch. No live command, confirmation string, or authorization is generated in 5C.",
+    "offline_menu_inspection_cost_microyuan": 0,
+    "offline_menu_inspection_real_requests": 0,
+    "per_actor_estimate": {
+      "A01": {
+        "conservative_reserve_microyuan": 22968,
+        "input_estimate": 10460,
+        "wire_bytes": 4718
+      },
+      "A02": {
+        "conservative_reserve_microyuan": 26096,
+        "input_estimate": 12024,
+        "wire_bytes": 5500
+      }
+    },
+    "prior_project_peak_estimate_microyuan": 289567,
+    "project_estimated_remaining_microyuan": 710433,
+    "project_limit_microyuan": 1000000,
+    "reference_batch_reserve_microyuan": 49064,
+    "simulated_crossday_resets_real_budget": false,
+    "supplier_debit": null,
+    "verified_upper_bound": null,
+    "whisper_billing_vs_adoption_note": "If a future approved live stage receives both responses and either actor chooses whisper, the supplier may still bill those 2 requests; the world does NOT adopt the batch and consumed usage cannot be refunded. Requests sent, valid responses, private_intent_stop, and world_committed must always be reported separately."
+  },
+  "fault_and_rollback_checks": {
+    "all_passed": true,
+    "duplicate_commit_blocked": true,
+    "fault_after_whisper_is_anomaly_and_rolled_back": true,
+    "fault_before_whisper_is_anomaly_and_rolled_back": true,
+    "half_batch_bool_rejected_and_rolled_back": true
+  },
+  "hook_off_parity": {
+    "all_matched": true,
+    "cases": [
+      {
+        "choices": {
+          "A01": "talk",
+          "A02": "talk"
+        },
+        "hook_off_point_2105": "ce6875acdde156122bf9c4d9d2f00a524dcb1c117bfd98b64398d0634e8d1194",
+        "matched": true,
+        "picks": {
+          "A01": 5,
+          "A02": 10
+        },
+        "with_hooks_point_2105": "ce6875acdde156122bf9c4d9d2f00a524dcb1c117bfd98b64398d0634e8d1194"
+      },
+      {
+        "choices": {
+          "A01": "knock",
+          "A02": "seek"
+        },
+        "hook_off_point_2105": "6ffb524e2a36d533b2cf557aca4e26607457104560b5ad73aa1f9576aa69b412",
+        "matched": true,
+        "picks": {
+          "A01": 15,
+          "A02": 3
+        },
+        "with_hooks_point_2105": "6ffb524e2a36d533b2cf557aca4e26607457104560b5ad73aa1f9576aa69b412"
+      },
+      {
+        "choices": {
+          "A01": "knock",
+          "A02": "knock"
+        },
+        "hook_off_point_2105": "96e32e5e7ef4e35482506920cd7812734a107c010dc98d36608c70617aaa1290",
+        "matched": true,
+        "picks": {
+          "A01": 15,
+          "A02": 8
+        },
+        "with_hooks_point_2105": "96e32e5e7ef4e35482506920cd7812734a107c010dc98d36608c70617aaa1290"
+      },
+      {
+        "choices": {
+          "A01": "continue",
+          "A02": "continue"
+        },
+        "hook_off_point_2105": "77c5eab7990a2f889dc2452f9251251982740ac652741b3b4b102718e957d110",
+        "matched": true,
+        "picks": {
+          "A01": 17,
+          "A02": 17
+        },
+        "with_hooks_point_2105": "77c5eab7990a2f889dc2452f9251251982740ac652741b3b4b102718e957d110"
+      }
+    ],
+    "checked_count": 4
+  },
+  "order_repeat_parity": {
+    "all_equal": true,
+    "cases": [
+      {
+        "all_equal": true,
+        "disposition": "private_intent_stop",
+        "forward_equals_repeated": true,
+        "forward_equals_reversed": true,
+        "picks": {
+          "A01": 12,
+          "A02": 3
+        }
+      },
+      {
+        "all_equal": true,
+        "disposition": "private_intent_stop",
+        "forward_equals_repeated": true,
+        "forward_equals_reversed": true,
+        "picks": {
+          "A01": 15,
+          "A02": 19
+        }
+      },
+      {
+        "all_equal": true,
+        "disposition": "private_intent_stop",
+        "forward_equals_repeated": true,
+        "forward_equals_reversed": true,
+        "picks": {
+          "A01": 12,
+          "A02": 19
+        }
+      },
+      {
+        "all_equal": true,
+        "disposition": "legal_executed",
+        "forward_equals_repeated": true,
+        "forward_equals_reversed": true,
+        "picks": {
+          "A01": 15,
+          "A02": 8
+        }
+      },
+      {
+        "all_equal": true,
+        "disposition": "legal_executed",
+        "forward_equals_repeated": true,
+        "forward_equals_reversed": true,
+        "picks": {
+          "A01": 5,
+          "A02": 10
+        }
+      }
+    ],
+    "checked_count": 5
+  },
+  "stage": "P3.4B-2C-5C",
+  "two_process_replay": {
+    "batch_signature": "4fd77da283e1b585a74f462d25ad57addfecf0f1c7e4ae6ee8e2d30b2875242d",
+    "exact_match": true,
+    "full_digest": "b2ed3e27e9c8eda741ea378328c8ca86f3e6dac1809bd9d5ba8390e9ffb68c62",
+    "normalized_matrix_digest": "a8c1a7721473c1234e6cc8fc8e48a410983258b9989834bc84f5031b83b79ca9",
+    "point_2104": "22479019e4845e7174f6f14e6474189a4bd7252d265afb3d43299f3e708cee0f",
+    "process_1": {
+      "batch_signature": "4fd77da283e1b585a74f462d25ad57addfecf0f1c7e4ae6ee8e2d30b2875242d",
+      "counts": {
+        "a01_menu_count": 19,
+        "a02_menu_count": 20,
+        "both_whisper": 1,
+        "extra_batch_at_2105_count": 0,
+        "non_whisper_anomaly": 0,
+        "non_whisper_legal_executed": 342,
+        "non_whisper_legal_native_conflict": 0,
+        "non_whisper_total": 342,
+        "only_a01_whisper": 19,
+        "only_a02_whisper": 18,
+        "rejected_count": 0,
+        "total_evaluated": 380,
+        "total_whisper_stops": 38,
+        "whisper_all_rollback_verified": true,
+        "whisper_all_zero_propose_and_resolve": true
+      },
+      "full_digest": "b2ed3e27e9c8eda741ea378328c8ca86f3e6dac1809bd9d5ba8390e9ffb68c62",
+      "normalized_matrix_digest": "a8c1a7721473c1234e6cc8fc8e48a410983258b9989834bc84f5031b83b79ca9",
+      "point_2104": "22479019e4845e7174f6f14e6474189a4bd7252d265afb3d43299f3e708cee0f",
+      "wire_sha256": {
+        "A01": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+        "A02": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532"
+      }
+    },
+    "process_2": {
+      "batch_signature": "4fd77da283e1b585a74f462d25ad57addfecf0f1c7e4ae6ee8e2d30b2875242d",
+      "counts": {
+        "a01_menu_count": 19,
+        "a02_menu_count": 20,
+        "both_whisper": 1,
+        "extra_batch_at_2105_count": 0,
+        "non_whisper_anomaly": 0,
+        "non_whisper_legal_executed": 342,
+        "non_whisper_legal_native_conflict": 0,
+        "non_whisper_total": 342,
+        "only_a01_whisper": 19,
+        "only_a02_whisper": 18,
+        "rejected_count": 0,
+        "total_evaluated": 380,
+        "total_whisper_stops": 38,
+        "whisper_all_rollback_verified": true,
+        "whisper_all_zero_propose_and_resolve": true
+      },
+      "full_digest": "b2ed3e27e9c8eda741ea378328c8ca86f3e6dac1809bd9d5ba8390e9ffb68c62",
+      "normalized_matrix_digest": "a8c1a7721473c1234e6cc8fc8e48a410983258b9989834bc84f5031b83b79ca9",
+      "point_2104": "22479019e4845e7174f6f14e6474189a4bd7252d265afb3d43299f3e708cee0f",
+      "wire_sha256": {
+        "A01": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+        "A02": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532"
+      }
+    },
+    "wire_sha256": {
+      "A01": "c374a396100dd11a05c546da5756d410716303057b77ffbf5a47c25ddd61b962",
+      "A02": "377b561fc5fd76b2952325d8d3a4aa484c7286e99900c05ea73d2d31c76fb532"
+    }
+  }
+}
