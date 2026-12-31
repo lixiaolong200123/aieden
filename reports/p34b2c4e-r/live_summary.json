@@ -1,0 +1,956 @@
+{
+  "accounting": {
+    "abandoned_valid": 0,
+    "attempts": 1,
+    "batches": 1,
+    "commits": 18,
+    "completion_tokens": 5,
+    "daily_remaining_microyuan": 710433,
+    "fallback": 0,
+    "fee_overrun": false,
+    "hard_bound_verified": false,
+    "held_total_microyuan": 19280,
+    "holds": [
+      [
+        1304,
+        [
+          "A02"
+        ],
+        [
+          3796
+        ],
+        19280
+      ]
+    ],
+    "largest_batch_microyuan": 19280,
+    "max_dispatches": 12,
+    "max_occupied_microyuan": 19280,
+    "peak_estimate_microyuan": 1944,
+    "prior_before_4dr_microyuan": 286681,
+    "prior_daily_peak_microyuan": 287623,
+    "prior_project_peak_microyuan": 287623,
+    "project_after_peak_microyuan": 289567,
+    "project_remaining_microyuan": 710433,
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 949,
+    "prompt_tokens": 1077,
+    "settled_4dr_microyuan": 942,
+    "stage_frozen": false,
+    "stage_limit_microyuan": 240000,
+    "stage_residual_microyuan": 238056,
+    "supplier_debit": null,
+    "time_estimate_microyuan": 1944,
+    "total_tokens": 1082,
+    "unknown_calls": 0,
+    "unknown_risk_microyuan": 0,
+    "unsent_released_microyuan": 0,
+    "usage_tuple_prompt_hit_completion": [
+      1077,
+      128,
+      5
+    ],
+    "valid": 1,
+    "verified_upper_bound": null,
+    "wire_calls": 1,
+    "world_adoptions": 1
+  },
+  "audit": {
+    "distinct_receipt_digests": 1,
+    "distinct_receipt_ids": 1,
+    "event_count": 23,
+    "event_kinds": [
+      "commit",
+      "batch",
+      "dispatch",
+      "receipt",
+      "adopt",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "commit",
+      "stop"
+    ],
+    "head_matches_proof": true,
+    "historical_inventory_unchanged": true,
+    "marker_matches": true,
+    "memory_matches_offline_pick3": true,
+    "no_resume": true,
+    "official_replay_passed": false,
+    "one_shot_consumed": true,
+    "original_seal_status": "missing",
+    "original_seal_verified": false,
+    "past_scope": "recovered_unsealed",
+    "post_run_preflight_blocker": "ledger_already_consumed",
+    "private_inventory_unchanged": true,
+    "proof_count": 23,
+    "proof_head": "77ebbc4cc2e8fc961baaf5ad9d7c7cb182f415ab00618809c599418b339e34cc",
+    "re_encounter_matches_offline_pick3": true,
+    "sealed": true,
+    "stop_result_digest": "c234e02f264ff49e1ddcadca77841b6c07b82546003d5c759c4582e163351e6e",
+    "trajectory_matches_offline_pick3": true
+  },
+  "base": "630a1bc23c90e0a772f4705a1f519646eb6a6643",
+  "date_beijing": "2026-12-31",
+  "endpoints": {
+    "actor_model_counts": {
+      "A01": 0,
+      "A02": 1,
+      "A03": 0
+    },
+    "complete_window": true,
+    "confirmed_end": true,
+    "first_new_conversation": {
+      "closed": null,
+      "opened_minute": null,
+      "ordinary_bilateral": "N/A",
+      "proposal_key": null,
+      "speeches_count": 0,
+      "strict_bilateral": "N/A"
+    },
+    "interpretation_boundary": "Single-trajectory descriptive observation only; no psychological attribution, no causal claim, no relationship score, no narrative expansion.",
+    "last_committed_minute": 1860,
+    "local_decisions_count": 0,
+    "memory_visibility": {
+      "A02": {
+        "farewell_memory": {
+          "kind": "heard",
+          "knowledge": "direct",
+          "minute": 1300,
+          "role": "listener"
+        },
+        "first_legal_decision": {
+          "actor": "A02",
+          "actually_dispatched": true,
+          "choice_adopted": true,
+          "farewell_kind": "heard",
+          "farewell_knowledge": "direct",
+          "in_final_earlier": false,
+          "in_final_episodes": true,
+          "in_m_people_last_interaction": false,
+          "in_recent": true,
+          "in_relay_sources": false,
+          "ledger_age_min_at_t_plus_1": 5,
+          "minute": 1304,
+          "other_in_people": false,
+          "people_field_present": true,
+          "raw_episode_present": true,
+          "real_outbound": true,
+          "receipt_valid": true,
+          "request_age_min_at_t": 4,
+          "retrieved": true,
+          "selected_choice": "continue",
+          "selected_target": null,
+          "trimmed_out": false,
+          "truncated": false,
+          "world_committed": true
+        },
+        "first_peer_facing_decision": {
+          "reason": "no_peer_facing_model_decision",
+          "status": "N/A"
+        }
+      },
+      "A03": {
+        "farewell_memory": {
+          "kind": "speech",
+          "knowledge": "experience",
+          "minute": 1300,
+          "role": "speaker"
+        },
+        "first_legal_decision": {
+          "reason": "no_post_1301_model_decision",
+          "status": "N/A"
+        },
+        "first_peer_facing_decision": {
+          "reason": "no_peer_facing_model_decision",
+          "status": "N/A"
+        }
+      }
+    },
+    "model_decisions": [
+      {
+        "actor": "A02",
+        "choice": "continue",
+        "content": null,
+        "effects_added": false,
+        "facing_other": [],
+        "goal": "read",
+        "has_response_other": false,
+        "has_seek_other": false,
+        "has_talk_other": false,
+        "input_estimate": 8616,
+        "menu_count": 7,
+        "minute": 1304,
+        "mode": "non_chat_original",
+        "other_peer_targets": [
+          "A01"
+        ],
+        "pick": 3,
+        "reasons": [
+          "schedule_review"
+        ],
+        "reserve_microyuan": 19280,
+        "room": "GARDEN",
+        "target": null,
+        "visible_peers": [],
+        "wire_bytes": 3796
+      }
+    ],
+    "observation_incomplete": false,
+    "opportunities": [
+      {
+        "chose_seek": false,
+        "chose_talk": false,
+        "direction": "A03->A02",
+        "has_seek_option": false,
+        "has_talk_option": false,
+        "minute": 1302,
+        "mutual_visible": false,
+        "reasons": [
+          "native_window:spent_face"
+        ],
+        "routed_to_model": false
+      }
+    ],
+    "other_contacts": [],
+    "pair_chains": [],
+    "re_encounter": {
+      "achieved": false,
+      "arrival_process": null,
+      "elapsed_since_1301": null,
+      "first_kind": null,
+      "first_minute": null,
+      "instant_count": 0,
+      "instant_encounters": [],
+      "observation_basis": "full_window_1302_to_1860_settled",
+      "room": null,
+      "settled_minutes": 0,
+      "sustained_count": 0,
+      "sustained_intervals": [],
+      "trigger_minute": null
+    },
+    "secondary_endpoints": {
+      "A02->A03": {
+        "first_seek_chosen_minute": null,
+        "first_seek_option_minute": null,
+        "first_talk_chosen_minute": null,
+        "first_talk_option_minute": null,
+        "new_conversations_opened": 0,
+        "only_other_peer_option_decisions": 1,
+        "proposals_delivered": 0,
+        "proposals_expired_count": 0,
+        "proposals_sent": 0,
+        "receiver_accepted_count": 0,
+        "receiver_declined_count": 0,
+        "receiver_response_option_count": 0,
+        "seek_chosen_count": 0,
+        "seek_option_denominator": 0,
+        "talk_chosen_count": 0,
+        "talk_option_denominator": 0
+      },
+      "A03->A02": {
+        "first_seek_chosen_minute": null,
+        "first_seek_option_minute": null,
+        "first_talk_chosen_minute": null,
+        "first_talk_option_minute": null,
+        "new_conversations_opened": 0,
+        "only_other_peer_option_decisions": 0,
+        "proposals_delivered": 0,
+        "proposals_expired_count": 0,
+        "proposals_sent": 0,
+        "receiver_accepted_count": 0,
+        "receiver_declined_count": 0,
+        "receiver_response_option_count": 0,
+        "seek_chosen_count": 0,
+        "seek_option_denominator": 0,
+        "talk_chosen_count": 0,
+        "talk_option_denominator": 0
+      }
+    },
+    "stop_class": "complete",
+    "stop_reason": "complete",
+    "three_questions": {
+      "missing_denominators": {
+        "A02->A03": "no_talk_option_offered",
+        "A03->A02": "no_talk_option_offered"
+      },
+      "who_got_contact_choice": [],
+      "who_had_re_encounter": [],
+      "who_saw_farewell_before_choice": [
+        "A02"
+      ]
+    },
+    "trigger": null,
+    "valid_stop": true
+  },
+  "evidence_binding": "7b80f98a4273be2aaaf9911d711ea17f6aa31f687082809575a64fa5394e6cd8",
+  "first_1304_menu": [
+    {
+      "choice": "postpone",
+      "goal": "alone",
+      "pick": 1,
+      "room": "KITCHEN_DINING",
+      "target": null
+    },
+    {
+      "choice": "postpone",
+      "goal": "alone",
+      "pick": 2,
+      "room": "LIVING_ROOM",
+      "target": null
+    },
+    {
+      "choice": "continue",
+      "goal": "read",
+      "pick": 3,
+      "room": "GARDEN",
+      "target": null
+    },
+    {
+      "choice": "seek",
+      "goal": null,
+      "pick": 4,
+      "room": "LIVING_ROOM",
+      "target": "A01"
+    },
+    {
+      "choice": "postpone",
+      "goal": "alone",
+      "pick": 5,
+      "room": "BALCONY",
+      "target": null
+    },
+    {
+      "choice": "postpone",
+      "goal": "alone",
+      "pick": 6,
+      "room": "GARDEN",
+      "target": null
+    },
+    {
+      "choice": "postpone",
+      "goal": "alone",
+      "pick": 7,
+      "room": "STUDY",
+      "target": null
+    }
+  ],
+  "first_1304_signature": "199430858a50cd8b1072ad6a8719a0fc48f5c5447d851618511d91af49487e4b",
+  "host_inventory_digest": "598de03ff4d7e63e073efc8a9f718ca889219cbe8a798ec5b008fbea76b1d127",
+  "manifest_digest": "531474defcf5b79bdce070f59c486f66f1a9ac17dedb584b32d78b7582b59e01",
+  "point_1299": "37126e0471cc263df4231aae6d11cfced0ca93a2546665d437bad5535f644bf2",
+  "point_1301": "766f6891f1065412abf82094d7b00d58bfdbc4d9a7a569566f45df5ceefe6a4e",
+  "privacy": {
+    "a01_p2_private_leak": false,
+    "current_4dr_7probes": {
+      "direct_whisper_to_private_rejected": true,
+      "direct_whisper_to_public_rejected": true,
+      "indirect_whisper_multihop_rejected": true,
+      "mixed_memory_public_retained_private_excluded": true,
+      "private_memory_retained": true,
+      "public_direct_relay_allowed": true,
+      "public_multihop_relay_allowed": true
+    },
+    "in_relay_sources_a02_1304": false,
+    "private_relay_to_public": false,
+    "relay_utterances": 0
+  },
+  "real": true,
+  "records": [
+    {
+      "actor": "A02",
+      "adopted": true,
+      "beijing_date": "2026-12-31",
+      "choice": "continue",
+      "completion_tokens": 5,
+      "duration_ms": 884.3,
+      "fallback": false,
+      "goal": "read",
+      "input_estimate": 8616,
+      "menu_count": 7,
+      "minute": 1304,
+      "mode": "non_chat_original",
+      "peak_microyuan": 1944,
+      "pick": 3,
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 949,
+      "prompt_tokens": 1077,
+      "reasons": [
+        "schedule_review"
+      ],
+      "receipt_valid": true,
+      "reserve_microyuan": 19280,
+      "room": "GARDEN",
+      "slot": 1,
+      "target": null,
+      "time_estimate_microyuan": 1944,
+      "total_tokens": 1082,
+      "wire_bytes": 3796
+    }
+  ],
+  "rejected_old_4e_review": "d27e41ea1b8aff69b0f4ddbd9478208179f10ca37d78ac64c2e679ef9a78aa63",
+  "release": "e6f46f65dba0f952c45b3ef3fe7f845d9dc70d1b",
+  "review": "c4dbb939f3373adf8bea102d77a04014043faeacc2d1984021aaac64e6f218bd",
+  "stage": "P3.4B-2C-4E-R",
+  "status": "complete",
+  "timeline": [
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1302,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "read",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [
+        "A02"
+      ],
+      "choices": {
+        "A02": 3
+      },
+      "memory_checks": {
+        "A02": {
+          "actor": "A02",
+          "actually_dispatched": true,
+          "choice_adopted": true,
+          "farewell_kind": "heard",
+          "farewell_knowledge": "direct",
+          "in_final_earlier": false,
+          "in_final_episodes": true,
+          "in_m_people_last_interaction": false,
+          "in_recent": true,
+          "in_relay_sources": false,
+          "ledger_age_min_at_t_plus_1": 5,
+          "minute": 1304,
+          "other_in_people": false,
+          "people_field_present": true,
+          "raw_episode_present": true,
+          "real_outbound": true,
+          "receipt_valid": true,
+          "request_age_min_at_t": 4,
+          "retrieved": true,
+          "selected_choice": "continue",
+          "selected_target": null,
+          "trimmed_out": false,
+          "truncated": false,
+          "world_committed": true
+        }
+      },
+      "minute": 1304,
+      "modes": {
+        "A02": "non_chat_original"
+      },
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "read",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      },
+      "selected": {
+        "A02": "continue"
+      },
+      "targets": {
+        "A02": null
+      },
+      "wire_quotes": {
+        "A02": [
+          3796,
+          19280
+        ]
+      }
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1318,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "read",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1320,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "rest",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1350,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "LIVING_ROOM"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1360,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "move",
+          "destination_id": "BEDROOM_A03",
+          "location_id": null
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1361,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "GARDEN"
+        },
+        "A03": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1365,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "move",
+          "destination_id": "LIVING_ROOM",
+          "location_id": null
+        },
+        "A03": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1366,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "move",
+          "destination_id": "BEDROOM_A02",
+          "location_id": null
+        },
+        "A03": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1367,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "wait",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1382,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1829,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1846,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A03"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1854,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "move",
+          "destination_id": "LIVING_ROOM",
+          "location_id": null
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1855,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "move",
+          "destination_id": "KITCHEN_DINING",
+          "location_id": null
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1856,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "sleep",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "eat",
+          "destination_id": null,
+          "location_id": "KITCHEN_DINING"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1858,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "eat",
+          "destination_id": null,
+          "location_id": "KITCHEN_DINING"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    },
+    {
+      "actors": [],
+      "choices": {},
+      "memory_checks": {},
+      "minute": 1860,
+      "modes": {},
+      "mutual_a02_a03_after": false,
+      "positions_after": {
+        "A01": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A01"
+        },
+        "A02": {
+          "current_activity": "alone",
+          "destination_id": null,
+          "location_id": "BEDROOM_A02"
+        },
+        "A03": {
+          "current_activity": "eat",
+          "destination_id": null,
+          "location_id": "KITCHEN_DINING"
+        }
+      },
+      "selected": {},
+      "targets": {},
+      "wire_quotes": {}
+    }
+  ]
+}
