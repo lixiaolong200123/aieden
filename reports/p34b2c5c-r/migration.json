@@ -1,0 +1,41 @@
+{
+  "after": {
+    "historical": {
+      "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+      "evidence_binding": "7b80f98a4273be2aaaf9911d711ea17f6aa31f687082809575a64fa5394e6cd8",
+      "host_inventory_digest": "598de03ff4d7e63e073efc8a9f718ca889219cbe8a798ec5b008fbea76b1d127"
+    },
+    "historical_evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c",
+    "inventory": "9ab2f5628f24c4271528fb7354876fa6cf0678235a7f466aff68cf737055d0c0",
+    "migration_digest": "734c648a880b99c87ffb24cd9c1b1d43be1eaaf189bcee51ae27a310fe487a97",
+    "observed": {
+      "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+      "evidence_binding": "1e48ebfcf2e35536e2c5e6e5585c41561648d914ed2ce334b2ba54dacc9f0526",
+      "host_inventory_digest": "fb8dc48963055c85b53876a0e7243a045a7358247279796190ed3a04203c6200"
+    },
+    "observed_evidence": "0eb67a3828f2560a230d860374eee09fd13495b2d5ea2e65ab2d9e5c1f9e0ea4",
+    "reconstructed_historical_evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c"
+  },
+  "before": {
+    "historical": {
+      "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+      "evidence_binding": "7b80f98a4273be2aaaf9911d711ea17f6aa31f687082809575a64fa5394e6cd8",
+      "host_inventory_digest": "598de03ff4d7e63e073efc8a9f718ca889219cbe8a798ec5b008fbea76b1d127"
+    },
+    "historical_evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c",
+    "inventory": "9ab2f5628f24c4271528fb7354876fa6cf0678235a7f466aff68cf737055d0c0",
+    "migration_digest": "734c648a880b99c87ffb24cd9c1b1d43be1eaaf189bcee51ae27a310fe487a97",
+    "observed": {
+      "code_evidence_digest": "beb5cd96cc84f678041e4c004eb7cc8a872be78002f89f253c9c04befcabf2f5",
+      "evidence_binding": "1e48ebfcf2e35536e2c5e6e5585c41561648d914ed2ce334b2ba54dacc9f0526",
+      "host_inventory_digest": "fb8dc48963055c85b53876a0e7243a045a7358247279796190ed3a04203c6200"
+    },
+    "observed_evidence": "0eb67a3828f2560a230d860374eee09fd13495b2d5ea2e65ab2d9e5c1f9e0ea4",
+    "reconstructed_historical_evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c"
+  },
+  "legacy": {
+    "exception": "Conflict",
+    "location": "tools/eden_encounter_followup/history.py:598",
+    "status": "BLOCKED"
+  }
+}

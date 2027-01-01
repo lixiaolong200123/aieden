@@ -1,0 +1,37 @@
+{
+  "migration_digest": "734c648a880b99c87ffb24cd9c1b1d43be1eaaf189bcee51ae27a310fe487a97",
+  "policy": {
+    "allowed_diff": [
+      {
+        "after": 1798701770440697009,
+        "before": 1798508729118019204,
+        "field": "ctime_ns",
+        "path": "data/p34b2c3b-r-private/observation.json"
+      }
+    ],
+    "design_4dr": "33f00d9291ca12a6351a2d1a4886263a9bfacf60b6fb810a0f0f1245025f299e",
+    "design_4er": "c4dbb939f3373adf8bea102d77a04014043faeacc2d1984021aaac64e6f218bd",
+    "historical_evidence": "1e56c7b30e06e081e4ab976090d4711ed40394f2525390716d246e63349db20c",
+    "id": "5C-R/001",
+    "inode_size_mtime": [
+      116129987,
+      921,
+      1798508729118019204
+    ],
+    "inventory_4er": "fea391ff26ee70fcfcb186286b9ea5a3deb3609c16304486c18a5dd879289a4c",
+    "manifest_4er": "531474defcf5b79bdce070f59c486f66f1a9ac17dedb584b32d78b7582b59e01",
+    "mode": "100600",
+    "nlink": 1,
+    "observed_evidence": "0eb67a3828f2560a230d860374eee09fd13495b2d5ea2e65ab2d9e5c1f9e0ea4",
+    "scope": "offline-2105-first-batch-only",
+    "sha256": "dadf1d175d32d55a1b5b1bec8387b102583d30bdb4c30320f9d32f4777f008c2",
+    "sources": {
+      "A": "b88c81d18a95ec9b185aedcb20a52a72b5a71440",
+      "B": "c36a9c29eaf5c72856f0cb1300555a436fefb0dd",
+      "C": "802ccb5c81d9b973d0c07b476a3ed1f2cf8f88e7",
+      "E": "4bc3c0789ffa277f5b4e485881cfdaa2228d7a2d"
+    },
+    "target": "data/p34b2c3b-r-private/observation.json",
+    "validator_version": 1
+  }
+}

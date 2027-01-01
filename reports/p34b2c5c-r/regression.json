@@ -1,0 +1,108 @@
+{
+  "5A": {
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_action_taxonomy_matches_engine_symbols": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_all_14_synthetic_fixtures_pass": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_corrupted_temp_ledger_returns_blocked": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_frozen_1860_1980_observation_parity_and_bottleneck": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_network_and_key_sentinels_fail_closed": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_offline_cli_status_and_no_live_entry": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_report_redaction_guard": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_two_process_5a_replay_identical": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_verify/tests/test_crossday_5a.py::test_verified_4er_handoff_and_1860_boundary_equivalence": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    }
+  },
+  "5B": {
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_all_16_synthetic_fixtures_and_4_counterexamples": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_cli_offline_only_no_live_entry": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_corrupted_temp_ledger_returns_blocked": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_full_observation_parity_and_hook_off": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_network_and_key_sentinels_under_dummy_socks_proxy": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_redaction_guard": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_two_process_replay_identical": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_crossday_window/tests/test_crossday_5b.py::test_5b_verified_1980_handoff_and_continuity": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    }
+  },
+  "5C": {
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_01_cli_offline_only_and_refuses_live_flags": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_02_global_4e_5b_constants_untouched": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_03_all_synthetic_counterexamples_privacy_and_socks_isolation": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_04_dynamic_engineering_status_never_hardcodes_pass": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_05_network_and_key_sentinels_fail_closed_with_socks_proxy": {
+      "legacy": "passed",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_06_historical_2105_old_vs_new_gate_and_full_380_matrix": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_07_two_process_5c_replay_exact_match": {
+      "legacy": "blocked_pin",
+      "migrated": "passed"
+    },
+    "tools/eden_whisper_scope/tests/test_whisper_scope_5c.py::test_08_missing_host_ledger_blocks_history_but_allows_synthetic_tests": {
+      "legacy": "passed",
+      "migrated": "passed"
+    }
+  }
+}
